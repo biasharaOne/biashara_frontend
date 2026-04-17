@@ -21,7 +21,7 @@ export default function HomePage() {
            animate={{ opacity: 1, y: 0 }}
            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
-           <h1 className="text-4xl font-extrabold tracking-tight sm:text-7xl text-foreground text-balance">
+           <h1 className="text-4xl text-center font-extrabold tracking-tight sm:text-7xl text-foreground text-balance">
              {t('title')}
            </h1>
         </motion.div>
