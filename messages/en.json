@@ -1,8 +1,94 @@
 {
-  "Hero": {
-    "title": "Welcome to your business growth",
-    "subtitle": "Boutika Admin helps you manage your multi-tenant ecosystem with ease.",
-    "cta": "Get Started"
+  "hero": {
+    "title": "Manage Your Boutique with Ease",
+    "subtitle": "Complete inventory, sales, and customer management in one beautiful, intuitive platform. Streamline operations and grow your retail business.",
+    "cta": "Get Started",
+    "learnMore": "Learn More",
+    "trustedBy": "Trusted by boutique owners worldwide",
+    "scrollToExplore": "Scroll to explore",
+    "feature1": {
+      "title": "Real-time Inventory",
+      "description": "Track stock levels across locations in real-time with automated alerts"
+    },
+    "feature2": {
+      "title": "Smart Sales",
+      "description": "Manage orders, invoices, and payments all in one place"
+    },
+    "feature3": {
+      "title": "Business Intelligence",
+      "description": "Gain insights with beautiful analytics and comprehensive reports"
+    },
+    "about": {
+      "title": "Empowering Your Commerce",
+      "subtitle": "Boutika is more than just a management tool. It's your strategic partner in scaling your business across borders.",
+      "description": "Our platform is designed to eliminate the complexities of cross-border trade, allowing you to focus on what matters most: your customers and your products."
+    },
+    "details": {
+      "inventory": {
+        "title": "Master Your Stock",
+        "description": "Get real-time updates across multiple warehouses. Never lose track of a single item again with our intelligent tracking system."
+      },
+      "sales": {
+        "title": "Accelerate Your Revenue",
+        "description": "Seamlessly manage orders from multiple channels. Our smart optimization engine ensures the fastest path from order to fulfillment."
+      },
+      "analytics": {
+        "title": "Data-Driven Growth",
+        "description": "Transform raw numbers into actionable insights. Beautifully visualized charts give you a clear picture of your business health at a glance."
+      }
+    }
+  },
+  "footer": {
+    "contact": "Contact Support",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "company": "Company",
+    "support": "Support",
+    "social_title": "Social",
+    "help": "Help Center",
+    "all_rights": "© 2026 Boutika Platform. All rights reserved.",
+    "tagline": "Crafted with precision for African Commerce",
+    "social": {
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "last_updated": "Last updated: April 18, 2026",
+      "intro": "At Boutika, we take your privacy seriously. This policy describes how we collect, use, and handle your information when you use our platform.",
+      "section1": {
+        "title": "1. Information Collection",
+        "content": "We collect information you provide directly to us, such as when you create an account, update your profile, or communicate with us. This may include your email address, business name, and usage data."
+      },
+      "section2": {
+        "title": "2. Data Usage",
+        "content": "We use the information we collect to provide, maintain, and improve our services, to develop new ones, and to protect Boutika and our users."
+      },
+      "section3": {
+        "title": "3. Security",
+        "content": "We employ industry-standard encryption and security measures to protect your data from unauthorized access, alteration, or destruction."
+      }
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "last_updated": "Last updated: April 18, 2026",
+      "intro": "By accessing or using Boutika, you agree to be bound by these Terms of Service.",
+      "section1": {
+        "title": "1. Use of Service",
+        "content": "You are responsible for maintaining the confidentiality of your account and password. You agree to accept responsibility for all activities that occur under your account."
+      },
+      "section2": {
+        "title": "2. Intellectual Property",
+        "content": "The service and its original content, features, and functionality are and will remain the exclusive property of Boutika Platform."
+      },
+      "section3": {
+        "title": "3. Termination",
+        "content": "We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms."
+      }
+    }
   },
   "Auth": {
     "login": {

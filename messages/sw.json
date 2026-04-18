@@ -1,8 +1,94 @@
 {
-  "Hero": {
-    "title": "Karibu kwenye ukuaji wa biashara yako",
-    "subtitle": "Boutika Admin inakusaidia kudhibiti mfumo wako wa wapangaji wengi kwa urahisi.",
-    "cta": "Anza Sasa"
+  "hero": {
+    "title": "Simamia Duka Lako Kwa Urahisi",
+    "subtitle": "Usimamizi kamili wa inventory, mauzo, na wateja katika jukwaa moja nzuri na rahisi. Rahisisha utendaji na kumeza biashara yako.",
+    "cta": "Anza",
+    "learnMore": "Jifunze Zaidi",
+    "trustedBy": "Inathubutiwa na wanahisa wa maduka duniani",
+    "scrollToExplore": "Geuka ili kuchunguza",
+    "feature1": {
+      "title": "Inventory Halisi",
+      "description": "Fuatilia viwango vya stoku katika nchi zote na arifa za otomatiki"
+    },
+    "feature2": {
+      "title": "Mauzo Mahara",
+      "description": "Simamia amri, hesabu, na malipo katika mahali moja"
+    },
+    "feature3": {
+      "title": "Business Intelligence",
+      "description": "Pata habari na michoro nzuri na ripoti kamili"
+    },
+    "about": {
+      "title": "Imarisha Biashara Yako",
+      "subtitle": "Boutika ni zaidi ya chombo cha usimamizi tu. Ni mshirika wako wa kimkakati katika kukuza biashara yako mipaka yote.",
+      "description": "Jukwaa letu limeundwa ili kuondoa ugumu wa biashara ya mipakani, huku ikikuruhusu kuzingatia kile kinachohusika zaidi: wateja wako na bidhaa zako."
+    },
+    "details": {
+      "inventory": {
+        "title": "Miliki Stoku Yako",
+        "description": "Pata taarifa za wakati halisi katika maghala mengi. Usipoteze tena rekodi ya bidhaa yoyote kwa kutumia mfumo wetu wa ufuatiliaji wenye akili."
+      },
+      "sales": {
+        "title": "Ongeza Mapato Yako",
+        "description": "Simamia maagizo kutoka njia nyingi bila matatizo. Mfumo wetu wa ukuzaji unahakikisha njia ya haraka zaidi kutoka kwa agizo hadi utimizaji."
+      },
+      "analytics": {
+        "title": "Ukuaji Unaoongozwa na Data",
+        "description": "Badilisha namba ghafi kuwa maarifa yanayotambulika. Chati nzuri zilizoundwa zinakupa picha wazi ya afya ya biashara yako kwa haraka."
+      }
+    }
+  },
+  "footer": {
+    "contact": "Wasiliana na Huduma",
+    "privacy": "Sera ya Faragha",
+    "terms": "Masharti ya Huduma",
+    "company": "Kampuni",
+    "support": "Msaada",
+    "social_title": "Kijamii",
+    "help": "Kituo cha Msaada",
+    "all_rights": "© 2026 Jukwaa la Boutika. Haki zote zimehifadhiwa.",
+    "tagline": "Imeundwa kwa usahihi kwa biashara ya Kiafrika",
+    "social": {
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Sera ya Faragha",
+      "last_updated": "Ilisasishwa mwisho: Aprili 18, 2026",
+      "intro": "Katika Boutika, tunachukua faragha yako kwa uzito. Sera hii inaelezea jinsi tunavyokusanya, kutumia, na kushughulikia habari zako unapotumia jukwaa letu.",
+      "section1": {
+        "title": "1. Ukusanyaji wa Habari",
+        "content": "Tunakusanya habari unazotupatia moja kwa moja, kama vile unapofungua akaunti, kusasisha wasifu wako, au kuwasiliana nasi. Hii inaweza kujumuisha barua pepe yako, jina la biashara, na data ya matumizi."
+      },
+      "section2": {
+        "title": "2. Matumizi ya Data",
+        "content": "Tunatumia habari tunazokusanya kutoa, kudumisha, na kuboresha huduma zetu, kutengeneza mpya, na kulinda Boutika na watumiaji wetu."
+      },
+      "section3": {
+        "title": "3. Usalama",
+        "content": "Tunatumia usimbaji fiche wa kiwango cha tasnia na hatua za kiusalama kulinda data yako dhidi ya ufikiaji usioidhinishwa, mabadiliko, au uharibifu."
+      }
+    },
+    "terms": {
+      "title": "Masharti ya Huduma",
+      "last_updated": "Ilisasishwa mwisho: Aprili 18, 2026",
+      "intro": "Kwa kufikia au kutumia Boutika, unakubali kufungwa na Masharti haya ya Huduma.",
+      "section1": {
+        "title": "1. Matumizi ya Huduma",
+        "content": "Unawajibika kwa kudumisha usiri wa akaunti yako na nywila. Unakubali kuwajibika kwa shughuli zote zinazotokea chini ya akaunti yako."
+      },
+      "section2": {
+        "title": "2. Mali Inayomilikiwa",
+        "content": "Huduma na maudhui yake ya asili, vipengele, na utendaji ni na vitabaki kuwa mali ya kipekee ya Jukwaa la Boutika."
+      },
+      "section3": {
+        "title": "3. Usitishaji",
+        "content": "Tunaweza kusitisha au kusimamisha akaunti yako mara moja, bila ilani ya awali au dhima, kwa sababu yoyote ile, ikiwa ni pamoja na bila kizuizi ikiwa utakiuka Masharti."
+      }
+    }
   },
   "Auth": {
     "login": {

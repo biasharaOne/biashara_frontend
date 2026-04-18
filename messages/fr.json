@@ -1,8 +1,94 @@
 {
-  "Hero": {
-    "title": "Bienvenue dans la croissance de votre entreprise",
-    "subtitle": "Boutika Admin vous aide à gérer votre écosystème multi-tenant en toute simplicité.",
-    "cta": "Commencer"
+  "hero": {
+    "title": "Gérez Votre Boutique Facilement",
+    "subtitle": "Gestion complète de l'inventaire, des ventes et des clients en une seule plateforme belle et intuitive. Simplifiez vos opérations et développez votre activité.",
+    "cta": "Commencer",
+    "learnMore": "En Savoir Plus",
+    "trustedBy": "Fait confiance par les propriétaires de boutiques du monde entier",
+    "scrollToExplore": "Faites défiler pour explorer",
+    "feature1": {
+      "title": "Inventaire en Temps Réel",
+      "description": "Suivez les niveaux de stock sur tous les emplacements avec des alertes automatisées"
+    },
+    "feature2": {
+      "title": "Ventes Intelligentes",
+      "description": "Gérez les commandes, les factures et les paiements en un seul endroit"
+    },
+    "feature3": {
+      "title": "Business Intelligence",
+      "description": "Obtenez des informations avec de beaux graphiques et des rapports complets"
+    },
+    "about": {
+      "title": "Propulsez Votre Commerce",
+      "subtitle": "Boutika est plus qu'un simple outil de gestion. C'est votre partenaire stratégique pour développer votre entreprise au-delà des frontières.",
+      "description": "Notre plateforme est conçue pour éliminer les complexités du commerce transfrontalier, vous permettant de vous concentrer sur ce qui compte le plus : vos clients et vos produits."
+    },
+    "details": {
+      "inventory": {
+        "title": "Maîtrisez Votre Stock",
+        "description": "Obtenez des mises à jour en temps réel sur plusieurs entrepôts. Ne perdez plus jamais la trace d'un seul article grâce à notre système de suivi intelligent."
+      },
+      "sales": {
+        "title": "Accélérez Vos Revenus",
+        "description": "Gérez en toute transparence les commandes provenant de plusieurs canaux. Notre moteur d'optimisation intelligent garantit le chemin le plus rapide entre la commande et l'exécution."
+      },
+      "analytics": {
+        "title": "Croissance Basée sur les Données",
+        "description": "Transformez des chiffres bruts en informations exploitables. Des graphiques magnifiquement visualisés vous donnent une image claire de la santé de votre entreprise en un coup d'œil."
+      }
+    }
+  },
+  "footer": {
+    "contact": "Contacter le Support",
+    "privacy": "Politique de Confidentialité",
+    "terms": "Conditions d'Utilisation",
+    "company": "Entreprise",
+    "support": "Support",
+    "social_title": "Social",
+    "help": "Centre d'Aide",
+    "all_rights": "© 2026 Plateforme Boutika. Tous droits réservés.",
+    "tagline": "Conçu avec précision pour le commerce africain",
+    "social": {
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Politique de Confidentialité",
+      "last_updated": "Dernière mise à jour : 18 avril 2026",
+      "intro": "Chez Boutika, nous prenons votre vie privée au sérieux. Cette politique décrit comment nous collectons, utilisons et traitons vos informations lorsque vous utilisez notre plateforme.",
+      "section1": {
+        "title": "1. Collecte d'Informations",
+        "content": "Nous collectons les informations que vous nous fournissez directement, par exemple lorsque vous créez un compte, mettez à jour votre profil ou communiquez avec nous. Cela peut inclure votre adresse email, le nom de votre entreprise et des données d'utilisation."
+      },
+      "section2": {
+        "title": "2. Utilisation des Données",
+        "content": "Nous utilisons les informations que nous collectons pour fournir, maintenir et améliorer nos services, pour en développer de nouveaux et pour protéger Boutika et nos utilisateurs."
+      },
+      "section3": {
+        "title": "3. Sécurité",
+        "content": "Nous employons des mesures de cryptage et de sécurité conformes aux normes de l'industrie pour protéger vos données contre tout accès, altération ou destruction non autorisés."
+      }
+    },
+    "terms": {
+      "title": "Conditions d'Utilisation",
+      "last_updated": "Dernière mise à jour : 18 avril 2026",
+      "intro": "En accédant ou en utilisant Boutika, vous acceptez d'être lié par ces Conditions d'Utilisation.",
+      "section1": {
+        "title": "1. Utilisation du Service",
+        "content": "Vous êtes responsable du maintien de la confidentialité de votre compte et de votre mot de passe. Vous acceptez d'assumer la responsabilité de toutes les activités qui se produisent sous votre compte."
+      },
+      "section2": {
+        "title": "2. Propriété Intellectuelle",
+        "content": "Le service et son contenu original, ses caractéristiques et ses fonctionnalités sont et resteront la propriété exclusive de Boutika Platform."
+      },
+      "section3": {
+        "title": "3. Résiliation",
+        "content": "Nous pouvons résilier ou suspendre votre compte immédiatement, sans préavis ni responsabilité, pour quelque raison que ce soit, y compris, sans s'y limiter, si vous enfreignez les Conditions."
+      }
+    }
   },
   "Auth": {
     "login": {
