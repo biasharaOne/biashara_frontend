@@ -1,0 +1,79 @@
+version: "3.9"
+
+services:
+  nextjs:
+    build:
+      context: ..
+      dockerfile: ./compose/local/nextjs/Dockerfile
+      cache_from:
+        - boutika-admin:latest
+      target: base
+    container_name: boutika_admin_local_nextjs
+    
+    # Volume mounts for hot-reload
+    volumes:
+      - ..:/app                    # Mount entire project
+      - /app/node_modules         # Exclude node_modules from sync
+      - /app/.next                # Exclude build cache
+    
+    ports:
+      - "3000:3000"              # Next.js dev server
+      - "9229:9229"              # Node.js debugger (optional)
+    
+    environment:
+      # API Configuration
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+      
+      # Node Configuration
+      NODE_ENV: development
+      NODE_OPTIONS: "--max-old-space-size=512"
+      
+      # Next.js Configuration
+      NEXT_TELEMETRY_DISABLED: "1"
+      
+      # Application Configuration
+      LOG_LEVEL: debug
+      WAIT_FOR_API: "false"
+      
+      # Optional: OpenTelemetry (for tracing)
+      OTEL_ENABLED: "false"
+    
+    command: /start
+    
+    # Network configuration
+    networks:
+      - boutika_network
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits (development can be generous)
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1G
+        reservations:
+          cpus: "1"
+          memory: 512M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/_next/static/development"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+        labels: "service=nextjs,env=local"
+
+networks:
+  boutika_network:
+    name: boutika-backend_default  # Connect to backend network
+    external: true

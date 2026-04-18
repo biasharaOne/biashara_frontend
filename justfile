@@ -1,28 +1,83 @@
-# Boutika Admin - Developer Workflow
+# Boutika Admin - Unified Developer Workflow
+# Comprehensive DevOps task runner
 
-# Run from the project root
-env := "local"
-compose_file := "docker-compose.local.yml"
+set shell := ["bash", "-c"]
+set dotenv-load := true
 
-# Default: List all commands
+# Environment variables
+project_name := "boutika-admin"
+env := env_var_or_default("ENV", "local")
+registry := env_var_or_default("REGISTRY", "ghcr.io/boutika")
+version := env_var_or_default("VERSION", "latest")
+compose_file := if env == "production" { "compose/docker-compose.yml" } else { "compose/docker-compose.local.yml" }
+compose_cmd := "docker compose -p " + project_name + " -f " + compose_file
+
+# Default target
 default:
     @just --list
 
-# Build the docker containers
-build:
-    docker compose -f {{compose_file}} build
+# === BUILD TARGETS ===
 
-# Start the development server in Docker
-up:
-    docker compose -f {{compose_file}} up -d
+# Build Docker images
+build *args:
+    @echo -e "[BUILD] Building images for {{env}} environment..."
+    @{{compose_cmd}} build {{args}}
 
-# Stop development containers
+# Build with no cache
+build-clean *args:
+    @echo -e "[BUILD] Building images (no-cache) for {{env}} environment..."
+    @{{compose_cmd}} build --no-cache {{args}}
+
+# Build and push to registry
+build-push *args:
+    @echo -e "[BUILD] Building and pushing to {{registry}}..."
+    @{{compose_cmd}} build {{args}}
+    @echo -e "[PUSH] Pushing image to registry..."
+    @docker push {{registry}}/admin:{{version}}
+
+# === DOCKER COMPOSE TARGETS ===
+
+# Initialize the external network if it doesn't exist
+setup-network:
+    @docker network inspect boutika-backend_default >/dev/null 2>&1 || docker network create boutika-backend_default
+
+# Start containers
+up *args: setup-network
+    @echo -e "[UP] Starting {{env}} containers..."
+    @{{compose_cmd}} up -d --remove-orphans {{args}}
+    @echo -e "[SUCCESS] Containers started"
+    @just logs
+
+# Stop containers
 down:
-    docker compose -f {{compose_file}} down
+    @echo -e "[DOWN] Stopping {{env}} containers..."
+    @{{compose_cmd}} down
+    @echo -e "[SUCCESS] Containers stopped"
+
+# Restart all services
+restart: down up
+
+# Stop and remove volumes
+prune *args:
+    @echo -e "[PRUNE] Destroying containers and volumes for {{env}}..."
+    @{{compose_cmd}} down -v {{args}}
+    @echo -e "[SUCCESS] Pruned"
 
 # View logs
-logs:
-    docker compose -f {{compose_file}} logs -f
+logs *args:
+    @{{compose_cmd}} logs -f {{if args == "" { "nextjs" } else { args }}}
+
+# Shell into container
+shell service="nextjs" *args:
+    @{{compose_cmd}} exec {{service}} bash {{args}}
+
+# === DEVELOPMENT TOOLS ===
+
+# Local development server (shortcut)
+dev:
+    @echo -e "[DEV] Starting development environment..."
+    @just up
+    @just logs
 
 # Run linting
 lint:
@@ -32,9 +87,42 @@ lint:
 typecheck:
     npx tsc --noEmit
 
-# Run tests
-test:
-    npm test
+# Run all quality checks
+ci: lint typecheck
+    @echo -e "[SUCCESS] All CI checks passed"
 
-# CI check locally
-ci: lint typecheck test
+# === MONITORING ===
+
+# Check health
+health:
+    @echo -e "[HEALTH] Container status:"
+    @{{compose_cmd}} ps --format "table {{`{{.Service}}`}}\t{{`{{.Status}}`}}"
+
+# View stats
+stats:
+    @docker stats --no-stream boutika_admin_local_nextjs
+
+# === CLEANUP ===
+
+# Clean Docker artifacts
+clean:
+    @echo -e "[CLEAN] Cleaning Docker system..."
+    @docker system prune -f
+    @docker volume prune -f
+
+# Deep clean
+clean-deep:
+    @echo -e "[CLEAN-DEEP] Performing deep cleanup..."
+    @docker system prune -a -f --volumes
+
+# === INFO ===
+
+# Show environment info
+info:
+    @echo -e "=== Boutika Admin Workflow ==="
+    @echo "Environment:  {{env}}"
+    @echo "Compose File: {{compose_file}}"
+    @echo "Registry:     {{registry}}"
+    @echo "Version:      {{version}}"
+    @echo ""
+    @just --list

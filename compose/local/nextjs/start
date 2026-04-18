@@ -1,8 +1,16 @@
 #!/bin/bash
+# Development server with hot-reload
 
 set -o errexit
 set -o pipefail
 set -o nounset
 
-# Run the development server
-npm run dev
+echo "Starting Next.js development server..."
+
+# Check if next binary exists, if not, try to recover
+if [ ! -f "node_modules/.bin/next" ]; then
+    echo "[WARN] Next binary not found in node_modules. Attempting to recover..."
+    npm install --prefer-offline --no-audit
+fi
+
+exec npm run dev

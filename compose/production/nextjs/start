@@ -1,0 +1,9 @@
+#!/bin/bash
+# Production server with optimizations
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+echo "Starting Next.js production server..."
+exec npm run start
