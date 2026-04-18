@@ -3,5 +3,20 @@
     "title": "Bienvenue dans la croissance de votre entreprise",
     "subtitle": "Boutika Admin vous aide à gérer votre écosystème multi-tenant en toute simplicité.",
     "cta": "Commencer"
+  },
+  "Auth": {
+    "login": {
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous pour gérer votre écosystème",
+      "email": "Adresse email",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "forgot_password": "Mot de passe oublié ?",
+      "tenant": "ID du Locataire",
+      "errors": {
+        "invalid_credentials": "Email ou mot de passe invalide",
+        "required": "Ce champ est obligatoire"
+      }
+    }
   }
 }

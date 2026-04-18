@@ -1,0 +1,22 @@
+services:
+  nextjs:
+    build:
+      context: .
+      dockerfile: ./compose/local/nextjs/Dockerfile
+    container_name: boutika_admin_local_nextjs
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    command: /start
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+      - NODE_ENV=development
+    networks:
+      - boutika_network
+
+networks:
+  boutika_network:
+    external: true
+    name: boutika-backend_default

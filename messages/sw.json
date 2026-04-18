@@ -3,5 +3,20 @@
     "title": "Karibu kwenye ukuaji wa biashara yako",
     "subtitle": "Boutika Admin inakusaidia kudhibiti mfumo wako wa wapangaji wengi kwa urahisi.",
     "cta": "Anza Sasa"
+  },
+  "Auth": {
+    "login": {
+      "title": "Karibuni Tena",
+      "subtitle": "Ingia ili kudhibiti mfumo wako",
+      "email": "Barua pepe",
+      "password": "Nywila",
+      "submit": "Ingia",
+      "forgot_password": "Umesahau nywila?",
+      "tenant": "ID ya Mpangaji",
+      "errors": {
+        "invalid_credentials": "Barua pepe au nywila si sahihi",
+        "required": "Sehemu hii inahitajika"
+      }
+    }
   }
 }
