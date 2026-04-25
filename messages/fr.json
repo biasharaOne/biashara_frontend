@@ -91,6 +91,7 @@
     }
   },
   "Auth": {
+    "back": "Retour",
     "login": {
       "title": "Bon retour",
       "subtitle": "Connectez-vous pour gérer votre écosystème",
@@ -98,10 +99,72 @@
       "password": "Mot de passe",
       "submit": "Se connecter",
       "forgot_password": "Mot de passe oublié ?",
+      "register": "Créer un compte",
       "tenant": "ID du Locataire",
       "errors": {
         "invalid_credentials": "Email ou mot de passe invalide",
         "required": "Ce champ est obligatoire"
+      }
+    },
+    "forgot_password": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Entrez votre e-mail pour recevoir un lien de réinitialisation",
+      "email": "Adresse e-mail",
+      "submit": "Envoyer le lien",
+      "back_to_login": "Retour à la connexion",
+      "success_message": "Un lien de réinitialisation a été envoyé à votre adresse e-mail."
+    },
+    "reset_password_confirm": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Veuillez entrer votre nouveau mot de passe ci-dessous",
+      "new_password": "Nouveau mot de passe",
+      "confirm_password": "Confirmez le mot de passe",
+      "submit": "Réinitialiser",
+      "success_message": "Votre mot de passe a été réinitialisé avec succès."
+    },
+    "register": {
+      "title": "Créer un compte",
+      "subtitle": "Rejoignez l'écosystème Boutika",
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "confirm_password": "Confirmez le mot de passe",
+      "company_name": "Nom de l'entreprise",
+      "subdomain": "Sous-domaine",
+      "next": "Continuer",
+      "back": "Retour",
+      "submit": "Lancer l'écosystème",
+      "login_link": "Vous avez déjà un compte ? Connectez-vous",
+      "steps": {
+        "personal": "Infos Personnelles",
+        "business": "Détails de l'entreprise"
+      },
+      "errors": {
+        "password_mismatch": "Les mots de passe ne correspondent pas",
+        "subdomain_taken": "Ce sous-domaine est déjà pris",
+        "email_taken": "Cet e-mail est déjà enregistré"
+      }
+    },
+    "onboarding": {
+      "title": "Bienvenue sur Boutika",
+      "subtitle": "Configurons votre écosystème d'entreprise en quelques étapes simples.",
+      "steps": {
+        "basic": "Détails de l'entreprise",
+        "settings": "Préférences"
+      },
+      "form": {
+        "business_name": "Nom de l'Entreprise",
+        "phone": "Numéro de Téléphone Professionnel",
+        "business_email": "Email Professionnel",
+        "address": "Adresse Physique",
+        "currency": "Devise Principale",
+        "exchange_rate": "Taux de Change par Défaut",
+        "tax_id": "ID Fiscale (NIF)",
+        "commerce_reg": "Reg. du Commerce (RCCM)",
+        "website": "Site Web",
+        "next": "Continuer",
+        "back": "Retour",
+        "finish": "Terminer l'Installation"
       }
     }
   }
