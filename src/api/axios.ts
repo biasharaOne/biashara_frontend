@@ -2,25 +2,31 @@ import axios from 'axios';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTenantStore } from '@/store/useTenantStore';
 
+let csrfToken: string | null = null;
+
+export const setCsrfToken = (token: string) => {
+  csrfToken = token;
+};
+
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1/',
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Request interceptor: Inject Auth token and Tenant ID
+// Request interceptor: Inject Tenant ID and CSRF Token
 api.interceptors.request.use(
   (config) => {
-    const { accessToken } = useAuthStore.getState();
     const { tenantId } = useTenantStore.getState();
-
-    if (accessToken) {
-      config.headers.Authorization = `Bearer ${accessToken}`;
-    }
 
     if (tenantId) {
       config.headers['X-Tenant-ID'] = tenantId;
+    }
+
+    if (csrfToken) {
+      config.headers['X-CSRFToken'] = csrfToken;
     }
 
     return config;
@@ -28,39 +34,13 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor: Handle 401 Unauthorized for token refresh
+// Response interceptor: Handle 401 Unauthorized
 api.interceptors.response.use(
   (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
-
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true;
-      
-      try {
-        const { refreshToken, clearAuth, updateAccessToken } = useAuthStore.getState();
-        
-        if (!refreshToken) {
-          clearAuth();
-          return Promise.reject(error);
-        }
-
-        // Attempt refresh
-        const response = await axios.post(`${api.defaults.baseURL}/users/auth/token/refresh/`, {
-          refresh: refreshToken,
-        });
-
-        const newAccessToken = response.data.access;
-        updateAccessToken(newAccessToken);
-
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        return api(originalRequest);
-      } catch (refreshError) {
-        useAuthStore.getState().clearAuth();
-        return Promise.reject(refreshError);
-      }
+  (error) => {
+    if (error.response?.status === 401) {
+      useAuthStore.getState().clearAuth();
     }
-
     return Promise.reject(error);
   }
 );
