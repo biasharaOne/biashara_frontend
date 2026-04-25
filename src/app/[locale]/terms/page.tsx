@@ -5,10 +5,12 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowLeft, Scale } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useRouter } from '@/i18n/routing';
 
 export default function TermsPage() {
   const t = useTranslations('legal.terms');
   const common = useTranslations('footer');
+  const router = useRouter();
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground font-sans">
@@ -26,12 +28,15 @@ export default function TermsPage() {
           <span className="font-heading font-bold text-xl">Boutika</span>
         </Link>
         
-        <Link href="/">
-          <Button variant="ghost" size="sm" className="rounded-full gap-2">
-            <ArrowLeft className="size-4" />
-            Back to Home
-          </Button>
-        </Link>
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="rounded-full gap-2 font-bold uppercase tracking-widest text-[10px]"
+          onClick={() => router.back()}
+        >
+          <ArrowLeft className="size-4" />
+          Back
+        </Button>
       </nav>
 
       <main className="relative z-10 max-w-3xl mx-auto px-6 py-24">
