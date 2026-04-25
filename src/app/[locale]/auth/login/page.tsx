@@ -1,19 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/routing';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { useAuthStore } from '@/store/useAuthStore';
 import api from '@/api/axios';
+import { authService } from '@/api/auth';
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -25,6 +26,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const t = useTranslations('Auth.login');
+  const locale = useLocale();
   const router = useRouter();
   const setAuth = useAuthStore((state) => state.setAuth);
   const [isLoading, setIsLoading] = useState(false);
@@ -42,129 +44,154 @@ export default function LoginPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await api.post('/users/auth/login/', {
-        username: data.email, // dj-rest-auth uses username field by default for email
+      await authService.initializeCsrf();
+      const response = await api.post('users/auth/login/', {
+        email: data.email,
         password: data.password,
       });
 
-      const { access, refresh, user } = response.data;
-      setAuth(access, refresh, user);
-      
-      // Navigate to dashboard
-      router.push('/dashboard');
-    } catch (err) {
-      console.error('Login error:', err);
-      setError(t('errors.invalid_credentials'));
+      console.log(response);
+
+      const user = await authService.getUser();
+      setAuth({
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+        is_superuser: user.is_superuser,
+        tenant: user.tenant,
+        is_onboarded: user.is_onboarded,
+      });
+
+      // Role-based redirection logic
+      const userRole = user.role?.toUpperCase();
+      if (user.is_superuser) {
+        router.push('/admin');
+      } else if (userRole === 'ADMIN') {
+        router.push('/admin-dashboard');
+      } else if (userRole === 'OWNER') {
+        if (!user.is_onboarded) {
+          router.push('/onboarding');
+        } else {
+          router.push('/dashboard');
+        }
+      } else if (userRole === 'STAFF') {
+        router.push('/staff-dashboard');
+      } else {
+        router.push('/');
+      }
+    } catch (err: any) {
+      const message = err.response?.data?.non_field_errors?.[0] || t('errors.invalid_credentials');
+      setError(message);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12 relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-primary/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-neutral-900/5 rounded-full blur-[100px]" />
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-[500px] space-y-10 z-10"
+    >
+      <div className="space-y-6 text-center">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-heading font-bold tracking-tight bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-transparent">
+            {t('title')}
+          </h1>
+          <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto font-medium">
+            {t('subtitle')}
+          </p>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md z-10"
-      >
-        <Card className="border-border/40 bg-background/60 backdrop-blur-xl shadow-2xl">
-          <CardHeader className="space-y-1 text-center">
-            <CardTitle className="text-3xl font-bold tracking-tight">{t('title')}</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              {t('subtitle')}
-            </CardDescription>
-          </CardHeader>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <CardContent className="grid gap-6">
-              <AnimatePresence mode='wait'>
-                {error && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="p-3 text-sm font-medium text-destructive bg-destructive/10 rounded-lg text-center"
-                  >
-                    {error}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              
-              <div className="grid gap-2">
-                <Label htmlFor="tenant" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
-                  {t('tenant')}
-                </Label>
-                <Input
-                  id="tenant"
-                  type="text"
-                  placeholder="e.g. boutika-main"
-                  className="bg-background/50 border-border/60 focus:border-primary transition-all duration-300"
-                  {...register('tenant')}
-                />
-              </div>
+      <Card className="border-0 shadow-2xl bg-card/80 backdrop-blur-xl rounded-[2.5rem] overflow-hidden ring-1 ring-border/50">
+        <CardContent className="p-10 lg:p-12">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            <AnimatePresence mode="wait">
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="flex items-center gap-3 text-xs font-bold text-red-500 bg-red-500/5 p-4 rounded-2xl border border-red-500/10"
+                >
+                  <div className="size-1.5 rounded-full bg-red-500" />
+                  {error}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-              <div className="grid gap-2">
-                <Label htmlFor="email">{t('email')}</Label>
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-xs font-bold text-muted-foreground/50 uppercase tracking-[0.2em] pl-1">
+                  {t('email')}
+                </Label>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="name@example.com"
-                  className="bg-background/50"
+                  placeholder="name@company.com"
+                  className="h-14 border-0 border-b-2 border-border/50 bg-muted/30 rounded-2xl focus:bg-background focus:ring-0 focus:border-primary transition-all font-semibold text-lg placeholder:text-muted-foreground/20 px-6 shadow-sm"
                   {...register('email')}
                 />
                 {errors.email && (
-                  <p className="text-xs text-destructive">{errors.email.message}</p>
+                  <p className="text-[10px] text-red-500 font-bold pl-1 uppercase tracking-wider">{errors.email.message}</p>
                 )}
               </div>
 
-              <div className="grid gap-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password">{t('password')}</Label>
-                  <Button variant="link" className="px-0 font-normal text-xs h-auto text-muted-foreground hover:text-primary">
-                    {t('forgot_password')}
-                  </Button>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between pl-1">
+                  <Label htmlFor="password" className="text-xs font-bold text-muted-foreground/50 uppercase tracking-[0.2em]">
+                    {t('password')}
+                  </Label>
                 </div>
                 <Input
                   id="password"
                   type="password"
-                  className="bg-background/50"
+                  placeholder="••••••••"
+                  className="h-14 border-0 border-b-2 border-border/50 bg-muted/30 rounded-2xl focus:bg-background focus:ring-0 focus:border-primary transition-all font-semibold text-lg placeholder:text-muted-foreground/20 px-6 shadow-sm"
                   {...register('password')}
                 />
                 {errors.password && (
-                  <p className="text-xs text-destructive">{errors.password.message}</p>
+                  <p className="text-[10px] text-red-500 font-bold pl-1 uppercase tracking-wider">{errors.password.message}</p>
                 )}
               </div>
-            </CardContent>
-            <CardFooter className="flex flex-col gap-4">
+            </div>
+
+            <div className="space-y-6">
               <Button 
                 type="submit" 
-                className="w-full rounded-full py-6 font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all"
+                className="w-full h-14 rounded-full bg-primary text-primary-foreground hover:shadow-2xl hover:shadow-primary/30 active:scale-[0.98] transition-all duration-500 font-bold uppercase tracking-[0.2em] text-[10px] shadow-xl shadow-primary/20"
                 disabled={isLoading}
               >
                 {isLoading ? (
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-                    className="h-5 w-5 border-2 border-primary-foreground border-t-transparent rounded-full"
-                  />
+                  <div className="h-4 w-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
                 ) : (
                   t('submit')
                 )}
               </Button>
-            </CardFooter>
+
+              <div className="flex flex-col items-center space-y-4 pt-2">
+                <button 
+                  type="button" 
+                  onClick={() => router.push('/auth/register')}
+                  className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors duration-300"
+                >
+                  {t('register')}
+                </button>
+                <button 
+                  type="button" 
+                  onClick={() => router.push('/auth/forgot-password')}
+                  className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 hover:text-primary transition-colors duration-300"
+                >
+                  {t('forgot_password')}
+                </button>
+              </div>
+            </div>
           </form>
-        </Card>
-        
-        <p className="mt-8 text-center text-xs text-muted-foreground tracking-widest uppercase">
-          Powered by Boutika Platform
-        </p>
-      </motion.div>
-    </div>
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }
