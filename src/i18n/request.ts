@@ -4,8 +4,10 @@ import {routing} from './routing';
 
 export default getRequestConfig(async ({requestLocale}) => {
   const locale = await requestLocale;
+  console.log('I18N Request Locale:', locale);
 
   if (!locale || !routing.locales.includes(locale as typeof routing.locales[number])) {
+    console.warn('I18N Locale mismatch or missing, calling notFound()');
     notFound();
   }
 
