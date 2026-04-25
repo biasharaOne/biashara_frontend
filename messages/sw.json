@@ -91,6 +91,7 @@
     }
   },
   "Auth": {
+    "back": "Rudi Nyuma",
     "login": {
       "title": "Karibuni Tena",
       "subtitle": "Ingia ili kudhibiti mfumo wako",
@@ -98,10 +99,72 @@
       "password": "Nywila",
       "submit": "Ingia",
       "forgot_password": "Umesahau nywila?",
+      "register": "Fungua Akaunti",
       "tenant": "ID ya Mpangaji",
       "errors": {
         "invalid_credentials": "Barua pepe au nywila si sahihi",
         "required": "Sehemu hii inahitajika"
+      }
+    },
+    "forgot_password": {
+      "title": "Rudisha Nywila",
+      "subtitle": "Ingiza barua pepe yako ili upokee kiungo cha kurudisha nywila",
+      "email": "Anwani ya Barua Pepe",
+      "submit": "Tuma Kiungo",
+      "back_to_login": "Rudi Kwenye Kuingia",
+      "success_message": "Kiungo cha kurudisha nywila kimetumwa kwenye barua pepe yako."
+    },
+    "reset_password_confirm": {
+      "title": "Weka Nywila Mpya",
+      "subtitle": "Tafadhali ingiza nywila yako mpya hapa chini",
+      "new_password": "Nywila Mpya",
+      "confirm_password": "Thibitisha Nywila",
+      "submit": "Rudisha Nywila",
+      "success_message": "Nywila yako imerudishwa kwa mafanikio."
+    },
+    "register": {
+      "title": "Fungua Akaunti",
+      "subtitle": "Jiunge na mfumo wa Boutika",
+      "name": "Jina Kamili",
+      "email": "Anwani ya Barua Pepe",
+      "password": "Nywila",
+      "confirm_password": "Thibitisha Nywila",
+      "company_name": "Jina la Biashara",
+      "subdomain": "Kijidomeini",
+      "next": "Endelea",
+      "back": "Rudi",
+      "submit": "Anzisha Mfumo",
+      "login_link": "Tayari una akaunti? Ingia",
+      "steps": {
+        "personal": "Habari Binafsi",
+        "business": "Maelezo ya Biashara"
+      },
+      "errors": {
+        "password_mismatch": "Nywila hazilingani",
+        "subdomain_taken": "Kijidomeini hiki tayari kinatumiwa",
+        "email_taken": "Barua pepe hii tayari imesajiliwa"
+      }
+    },
+    "onboarding": {
+      "title": "Karibu Boutika",
+      "subtitle": "Hebu tusaidie kuweka biashara yako katika hatua chache rahisi.",
+      "steps": {
+        "basic": "Maelezo ya Biashara",
+        "settings": "Mapendeleo"
+      },
+      "form": {
+        "business_name": "Jina la Biashara",
+        "phone": "Nambari ya Simu ya Biashara",
+        "business_email": "Barua Pepe ya Biashara",
+        "address": "Anwani ya Kimwili",
+        "currency": "Sarafu Kuu",
+        "exchange_rate": "Kiwango cha Kubadilishia Fedha",
+        "tax_id": "ID ya Kodi (NIF)",
+        "commerce_reg": "Reg. ya Biashara (RCCM)",
+        "website": "Tovuti",
+        "next": "Endelea",
+        "back": "Rudi Nyuma",
+        "finish": "Kamilisha Usanidi"
       }
     }
   }
