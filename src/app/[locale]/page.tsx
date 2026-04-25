@@ -401,7 +401,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== PREMIUM FOOTER SECTION ===== */}
+      {/* ===== FOOTER SECTION ===== */}
       <footer className="w-full mt-32 border-t border-border/5 bg-muted/20 backdrop-blur-3xl pt-24 pb-12 px-6 overflow-hidden">
          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
             {/* Brand Column */}
