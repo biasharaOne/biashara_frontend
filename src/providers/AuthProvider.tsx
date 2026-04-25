@@ -1,0 +1,52 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useTenantStore } from '@/store/useTenantStore';
+import { authService } from '@/api/auth';
+import { SplashScreen } from '@/components/layout/SplashScreen';
+import { useQuery } from '@tanstack/react-query';
+
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  const { setAuth, clearAuth } = useAuthStore();
+  const { setTenantId } = useTenantStore();
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  // Initial session hydration
+  const { isLoading, isFetching } = useQuery({
+    queryKey: ['session'],
+    queryFn: async () => {
+      try {
+        const user = await authService.getUser();
+        if (user) {
+          setAuth({
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            role: user.role,
+            is_superuser: user.is_superuser,
+            tenant: user.tenant,
+            is_onboarded: user.is_onboarded,
+          });
+          setTenantId(user.tenant?.id || null);
+        }
+        return user;
+      } catch (error) {
+        clearAuth();
+        setTenantId(null);
+        throw error;
+      } finally {
+        setIsHydrated(true);
+      }
+    },
+    retry: false,
+    staleTime: Infinity, // The session is hydrated once per app load
+  });
+
+  // Wait for hydration or loading
+  if (!isHydrated || isLoading || isFetching) {
+    return <SplashScreen />;
+  }
+
+  return <>{children}</>;
+};
