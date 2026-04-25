@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Outfit, Figtree, Geist_Mono } from "next/font/google";
 import QueryProvider from '@/providers/query-provider';
+import { AuthProvider } from '@/providers/AuthProvider';
 import { ThemeProvider } from '../../providers/theme-provider';
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "../globals.css";
 
 const outfit = Outfit({
@@ -66,7 +68,11 @@ export default async function LocaleLayout({
         >
           <NextIntlClientProvider messages={messages} locale={locale} timeZone="Africa/Nairobi">
             <QueryProvider>
-              {children}
+              <TooltipProvider>
+                <AuthProvider>
+                  {children}
+                </AuthProvider>
+              </TooltipProvider>
             </QueryProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
