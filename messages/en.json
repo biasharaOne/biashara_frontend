@@ -91,6 +91,7 @@
     }
   },
   "Auth": {
+    "back": "Back",
     "login": {
       "title": "Welcome Back",
       "subtitle": "Sign in to manage your ecosystem",
@@ -98,10 +99,72 @@
       "password": "Password",
       "submit": "Sign In",
       "forgot_password": "Forgot password?",
+      "register": "Create Account",
       "tenant": "Tenant ID",
       "errors": {
         "invalid_credentials": "Invalid email or password",
         "required": "This field is required"
+      }
+    },
+    "forgot_password": {
+      "title": "Reset Password",
+      "subtitle": "Enter your email to receive a reset link",
+      "email": "Email Address",
+      "submit": "Send Reset Link",
+      "back_to_login": "Back to Sign In",
+      "success_message": "A password reset link has been sent to your email."
+    },
+    "reset_password_confirm": {
+      "title": "Set New Password",
+      "subtitle": "Please enter your new password below",
+      "new_password": "New Password",
+      "confirm_password": "Confirm Password",
+      "submit": "Reset Password",
+      "success_message": "Your password has been reset successfully."
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join the Boutika ecosystem",
+      "name": "Full Name",
+      "email": "Email Address",
+      "password": "Password",
+      "confirm_password": "Confirm Password",
+      "company_name": "Business Name",
+      "subdomain": "Subdomain",
+      "next": "Continue",
+      "back": "Back",
+      "submit": "Launch Ecosystem",
+      "login_link": "Already have an account? Sign in",
+      "steps": {
+        "personal": "Personal Info",
+        "business": "Business Details"
+      },
+      "errors": {
+        "password_mismatch": "Passwords do not match",
+        "subdomain_taken": "This subdomain is already taken",
+        "email_taken": "This email is already registered"
+      }
+    },
+    "onboarding": {
+      "title": "Welcome to Boutika",
+      "subtitle": "Let's set up your business ecosystem in a few simple steps.",
+      "steps": {
+        "basic": "Business Details",
+        "settings": "Preferences"
+      },
+      "form": {
+        "business_name": "Business Name",
+        "phone": "Business Phone Number",
+        "business_email": "Business Email",
+        "address": "Physical Address",
+        "currency": "Primary Currency",
+        "exchange_rate": "Default Exchange Rate",
+        "tax_id": "Tax ID (NIF)",
+        "commerce_reg": "Commerce Reg (RCCM)",
+        "website": "Website",
+        "next": "Continue",
+        "back": "Go Back",
+        "finish": "Complete Setup"
       }
     }
   }
