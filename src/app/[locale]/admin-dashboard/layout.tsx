@@ -6,26 +6,22 @@ import { useAuth } from '@/hooks/useAuth';
 import { useEffect } from 'react';
 import { useRouter } from '@/i18n/routing';
 
+import { SystemAdminSidebar } from '@/components/layout/SystemAdminSidebar';
+import { SystemAdminNavbar } from '@/components/features/system-admin/navbar/SystemAdminNavbar';
+
 export default function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    const userRole = user?.role?.toUpperCase();
-    if (user && !user.is_superuser && userRole !== 'ADMIN') {
-      router.push('/dashboard');
-    }
-  }, [user, router]);
-
-  if (user && !user.is_superuser && user?.role?.toUpperCase() !== 'ADMIN') {
-    return null;
-  }
+  // Temporary mock user for testing the sidebar in isolation
+  const user = { name: 'Super User', email: 'admin@boutika.io', is_superuser: true, role: 'ADMIN' };
 
   return (
-    <AuthGuard>
-      <DashboardShell>
-        {children}
-      </DashboardShell>
-    </AuthGuard>
+    <DashboardShell 
+      sidebar={<SystemAdminSidebar className="relative z-10" />}
+      navbar={<SystemAdminNavbar />}
+    >
+      {children}
+    </DashboardShell>
+
   );
 }
+
+

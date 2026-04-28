@@ -11,7 +11,15 @@ import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
-export function DashboardShell({ children }: { children: React.ReactNode }) {
+export function DashboardShell({ 
+  children, 
+  sidebar,
+  navbar
+}: { 
+  children: React.ReactNode; 
+  sidebar?: React.ReactNode; 
+  navbar?: React.ReactNode;
+}) {
   const pathname = usePathname();
   
   // Extract segment name for header
@@ -21,39 +29,44 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <div className="relative flex min-h-svh w-full bg-background font-sans overflow-hidden">
+
         {/* Background Blobs (Premium Aesthetic) */}
         <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] opacity-40 dark:opacity-20" />
           <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-neutral-500/5 rounded-full blur-[120px] opacity-40 dark:opacity-10" />
         </div>
 
-        <AppSidebar className="relative z-10" />
+        {sidebar || <AppSidebar className="relative z-10" />}
         
-        <SidebarInset className="relative z-10 flex flex-col bg-transparent">
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border/5 bg-background/40 px-6 backdrop-blur-xl transition-all duration-300">
-            <div className="flex items-center gap-4">
-              <SidebarTrigger className="-ml-1 hover:bg-primary/5 transition-colors" />
-              <div className="h-4 w-px bg-border/10 md:block hidden" />
-              <motion.h2 
-                key={pathname}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60 md:block hidden"
-              >
-                {title}
-              </motion.h2>
-            </div>
-            
-            <div className="flex items-center gap-4">
-              <div className="md:flex hidden items-center gap-2 rounded-full border border-border/10 bg-background/50 backdrop-blur-sm px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground transition-all hover:bg-background/80">
-                <div className="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse" />
-                System Active
+        <SidebarInset className="relative z-10 flex flex-col bg-transparent h-svh overflow-hidden">
+          {navbar || (
+            <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border/5 bg-background/40 px-6 backdrop-blur-xl transition-all duration-300">
+              <div className="flex items-center gap-4">
+                <SidebarTrigger className="-ml-1 hover:bg-primary/5 transition-colors" />
+                <div className="h-4 w-px bg-border/10 md:block hidden" />
+                <motion.h2 
+                  key={pathname}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60 md:block hidden"
+                >
+                  {title}
+                </motion.h2>
               </div>
-              <ThemeToggle />
-            </div>
-          </header>
+              
+              <div className="flex items-center gap-4">
+                <div className="md:flex hidden items-center gap-2 rounded-full border border-border/10 bg-background/50 backdrop-blur-sm px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground transition-all hover:bg-background/80">
+                  <div className="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse" />
+                  System Active
+                </div>
+                <ThemeToggle />
+              </div>
+            </header>
+          )}
+
 
           <main className="flex-1 overflow-y-auto">
+
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
