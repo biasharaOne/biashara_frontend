@@ -167,5 +167,41 @@
         "finish": "Terminer l'Installation"
       }
     }
+  },
+  "SystemAdminSidebar": {
+    "dashboard": "Tableau de bord",
+    "overview": "Vue d'ensemble",
+    "operations": "Opérations",
+    "tenants": "Locataires (Boutiques)",
+    "users": "Utilisateurs globaux",
+    "financials": "Finances",
+    "plans": "Plans d'abonnement",
+    "subscriptions": "Abonnements",
+    "system": "Système & Sécurité",
+    "health": "Santé du système",
+    "logs": "Sécurité & Journaux",
+    "controlPanel": "Panneau de contrôle",
+    "systemAdmin": "Admin système",
+    "signOut": "Déconnexion",
+    "upgrade": "Passer Pro",
+    "account": "Compte",
+    "billing": "Facturation",
+    "notifications": "Notifications"
+  },
+  "SystemAdminNavbar": {
+    "searchPlaceholder": "Rechercher...",
+    "searchShortcut": "Ctrl+K",
+    "noResults": "Aucun résultat trouvé.",
+    "jumpTo": "Aller à",
+    "recent": "Récent",
+    "tenants": "Locataires",
+    "users": "Utilisateurs",
+    "plans": "Plans",
+    "notifications": "Notifications",
+    "markAllRead": "Tout marquer comme lu",
+    "noNotifications": "Aucune notification non lue",
+    "profileSettings": "Paramètres du profil"
   }
 }
+
+

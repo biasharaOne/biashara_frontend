@@ -167,5 +167,41 @@
         "finish": "Kamilisha Usanidi"
       }
     }
+  },
+  "SystemAdminSidebar": {
+    "dashboard": "Matawi ya dhibiti",
+    "overview": "Maelezo ya jumla",
+    "operations": "Uendeshaji",
+    "tenants": "Wapangaji (Maduka)",
+    "users": "Watumiaji wa Dunia",
+    "financials": "Fedha",
+    "plans": "Mipango ya Usajili",
+    "subscriptions": "Usajili",
+    "system": "Mfumo na Usalama",
+    "health": "Afya ya Mfumo",
+    "logs": "Usalama na Magogo",
+    "controlPanel": "Jopo la Kudhibiti",
+    "systemAdmin": "Msimamizi wa Mfumo",
+    "signOut": "Ondoka",
+    "upgrade": "Boresha hadi Pro",
+    "account": "Akaunti",
+    "billing": "Malipo",
+    "notifications": "Arifa"
+  },
+  "SystemAdminNavbar": {
+    "searchPlaceholder": "Tafuta...",
+    "searchShortcut": "Ctrl+K",
+    "noResults": "Hakuna matokeo yaliyopatikana.",
+    "jumpTo": "Nenda Kwenye",
+    "recent": "Hivi karibuni",
+    "tenants": "Wapangaji",
+    "users": "Watumiaji",
+    "plans": "Mipango",
+    "notifications": "Arifa",
+    "markAllRead": "Weka zote kama zimesomwa",
+    "noNotifications": "Hakuna arifa ambazo hazijasomwa",
+    "profileSettings": "Mipangilio ya Wasifu"
   }
 }
+
+

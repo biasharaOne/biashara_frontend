@@ -167,5 +167,41 @@
         "finish": "Complete Setup"
       }
     }
+  },
+  "SystemAdminSidebar": {
+    "dashboard": "Dashboard",
+    "overview": "Overview",
+    "operations": "Operations",
+    "tenants": "Tenants (Shops)",
+    "users": "Global Users",
+    "financials": "Financials",
+    "plans": "Subscription Plans",
+    "subscriptions": "Subscriptions",
+    "system": "System & Security",
+    "health": "System Health",
+    "logs": "Security & Logs",
+    "controlPanel": "Control Panel",
+    "systemAdmin": "System Admin",
+    "signOut": "Sign Out",
+    "upgrade": "Upgrade to Pro",
+    "account": "Account",
+    "billing": "Billing",
+    "notifications": "Notifications"
+  },
+  "SystemAdminNavbar": {
+    "searchPlaceholder": "Search platform...",
+    "searchShortcut": "Ctrl+K",
+    "noResults": "No results found.",
+    "jumpTo": "Jump To",
+    "recent": "Recent",
+    "tenants": "Tenants",
+    "users": "Users",
+    "plans": "Plans",
+    "notifications": "Notifications",
+    "markAllRead": "Mark all as read",
+    "noNotifications": "No unread notifications",
+    "profileSettings": "Profile Settings"
   }
 }
+
+
