@@ -201,7 +201,75 @@
     "markAllRead": "Tout marquer comme lu",
     "noNotifications": "Aucune notification non lue",
     "profileSettings": "Paramètres du profil"
+  },
+  "SystemHealth": {
+    "title": "Santé du Système",
+    "description": "Diagnostics en temps réel pour l'infrastructure backend de Boutika.",
+    "allSystemsOperational": "Tous les Systèmes Opérationnels",
+    "platformHealthy": "La Plateforme est Saine",
+    "serviceDegradation": "Dégradation de Service Détectée",
+    "platformDegraded": "La Plateforme est Dégradée",
+    "database": "Nœud de Base de Données",
+    "databaseDesc": "Magasin de données relationnelles primaire (PostgreSQL).",
+    "redis": "Nœud Redis",
+    "redisDesc": "Courtage de messages en mémoire et mise en cache rapide.",
+    "cache": "Couche de Cache",
+    "cacheDesc": "Interface de mise en cache au niveau de l'application.",
+    "connected": "Opérationnel",
+    "disconnected": "Défaillant",
+    "lastUpdated": "Dernière mise à jour",
+    "refresh": "Actualiser le Statut",
+    "metricsTitle": "Métriques du Système",
+    "latency": "Latence (ms)",
+    "memory": "Utilisation de la Mémoire (%)",
+    "cpu": "Utilisation du CPU (%)",
+    "time": "Temps"
+  },
+  "AuditLogs": {
+    "title": "Logs d'Audit de Sécurité",
+    "description": "Piste d'activité à l'échelle du système et criminalistique de sécurité.",
+    "filters": {
+      "title": "Filtres",
+      "action": "Action",
+      "category": "Catégorie",
+      "severity": "Gravité",
+      "tenant": "Locataire",
+      "user": "Utilisateur",
+      "dateRange": "Plage de dates",
+      "reset": "Réinitialiser"
+    },
+    "table": {
+      "timestamp": "Horodatage",
+      "actor": "Acteur",
+      "action": "Action",
+      "target": "Cible",
+      "severity": "Gravité",
+      "details": "Détails",
+      "viewDetails": "Voir Détails"
+    },
+    "details": {
+      "title": "Détails du Journal",
+      "description": "Forensique complète pour cet événement.",
+      "actorInfo": "Informations Acteur",
+      "targetInfo": "Informations Cible",
+      "changeSet": "Ensemble de changements",
+      "context": "Contexte",
+      "before": "Avant",
+      "after": "Après",
+      "noChanges": "Aucune modification de données enregistrée.",
+      "ipAddress": "Adresse IP",
+      "userAgent": "Agent Utilisateur",
+      "requestId": "ID Requête"
+    },
+    "severities": {
+      "info": "Info",
+      "warning": "Avertissement",
+      "critical": "Critique"
+    }
   }
 }
+
+
+
 
 

@@ -201,7 +201,75 @@
     "markAllRead": "Weka zote kama zimesomwa",
     "noNotifications": "Hakuna arifa ambazo hazijasomwa",
     "profileSettings": "Mipangilio ya Wasifu"
+  },
+  "SystemHealth": {
+    "title": "Afya ya Mfumo",
+    "description": "Utambuzi wa wakati halisi wa miundombinu ya nyuma ya Boutika.",
+    "allSystemsOperational": "Mifumo Yote Inafanya Kazi",
+    "platformHealthy": "Jukwaa lina Afya",
+    "serviceDegradation": "Kushuka kwa Huduma Kumegunduliwa",
+    "platformDegraded": "Jukwaa limeshuka",
+    "database": "Hifadhidata",
+    "databaseDesc": "Hifadhi kuu ya data (PostgreSQL).",
+    "redis": "Kituo cha Redis",
+    "redisDesc": "Uuzaji wa ujumbe kwenye kumbukumbu na uhifadhi wa haraka.",
+    "cache": "Safu ya Akiba",
+    "cacheDesc": "Muunganisho wa akiba kwenye kiwango cha programu.",
+    "connected": "Inafanya kazi",
+    "disconnected": "Imefeli",
+    "lastUpdated": "Ilisasishwa mwisho",
+    "refresh": "Onyesha upya",
+    "metricsTitle": "Vipimo vya Mfumo",
+    "latency": "Kuchelewa (ms)",
+    "memory": "Matumizi ya Kumbukumbu (%)",
+    "cpu": "Matumizi ya CPU (%)",
+    "time": "Muda"
+  },
+  "AuditLogs": {
+    "title": "Kumbukumbu za Ukaguzi wa Usalama",
+    "description": "Ufuatiliaji wa shughuli za mfumo mzima na uchunguzi wa usalama.",
+    "filters": {
+      "title": "Vichujio",
+      "action": "Kitendo",
+      "category": "Kundi",
+      "severity": "Ukali",
+      "tenant": "Mpangaji",
+      "user": "Mtumiaji",
+      "dateRange": "Kiwango cha Tarehe",
+      "reset": "Weka upya"
+    },
+    "table": {
+      "timestamp": "Muda",
+      "actor": "Mhusika",
+      "action": "Kitendo",
+      "target": "Lengo",
+      "severity": "Ukali",
+      "details": "Maelezo",
+      "viewDetails": "Angalia Maelezo"
+    },
+    "details": {
+      "title": "Maelezo ya Kumbukumbu",
+      "description": "Uchunguzi kamili wa tukio hili.",
+      "actorInfo": "Taarifa za Mhusika",
+      "targetInfo": "Taarifa za Lengo",
+      "changeSet": "Seti ya Mabadiliko",
+      "context": "Muktadha",
+      "before": "Kabla",
+      "after": "Baada",
+      "noChanges": "Hakuna mabadiliko ya data yaliyorekodiwa.",
+      "ipAddress": "Anwani ya IP",
+      "userAgent": "Wakala wa Mtumiaji",
+      "requestId": "ID ya Ombi"
+    },
+    "severities": {
+      "info": "Taarifa",
+      "warning": "Onyo",
+      "critical": "Hatari"
+    }
   }
 }
+
+
+
 
 

@@ -201,7 +201,70 @@
     "markAllRead": "Mark all as read",
     "noNotifications": "No unread notifications",
     "profileSettings": "Profile Settings"
+  },
+  "SystemHealth": {
+    "title": "System Health",
+    "description": "Real-time diagnostics for Boutika backend infrastructure.",
+    "allSystemsOperational": "All Systems Operational",
+    "platformHealthy": "Platform is Healthy",
+    "serviceDegradation": "Service Degradation Detected",
+    "platformDegraded": "Platform is Degraded",
+    "database": "Database Node",
+    "databaseDesc": "Primary relational data store (PostgreSQL).",
+    "redis": "Redis Node",
+    "redisDesc": "In-memory message brokering and fast caching.",
+    "cache": "Cache Layer",
+    "cacheDesc": "Application-level caching interface.",
+    "connected": "Operational",
+    "disconnected": "Failing",
+    "lastUpdated": "Last updated",
+    "refresh": "Refresh Status",
+    "metricsTitle": "System Metrics",
+    "latency": "Latency (ms)",
+    "memory": "Memory Usage (%)",
+    "cpu": "CPU Usage (%)",
+    "time": "Time"
+  },
+  "AuditLogs": {
+    "title": "Security Audit Logs",
+    "description": "System-wide activity trail and security forensics.",
+    "filters": {
+      "title": "Filters",
+      "action": "Action",
+      "category": "Category",
+      "severity": "Severity",
+      "tenant": "Tenant",
+      "user": "User",
+      "dateRange": "Date Range",
+      "reset": "Reset Filters"
+    },
+    "table": {
+      "timestamp": "Timestamp",
+      "actor": "Actor",
+      "action": "Action",
+      "target": "Target",
+      "severity": "Severity",
+      "details": "Details",
+      "viewDetails": "View Details"
+    },
+    "details": {
+      "title": "Log Details",
+      "description": "Complete forensics for this event.",
+      "actorInfo": "Actor Information",
+      "targetInfo": "Target Information",
+      "changeSet": "Change Set",
+      "context": "Context",
+      "before": "Before",
+      "after": "After",
+      "noChanges": "No data modifications recorded.",
+      "ipAddress": "IP Address",
+      "userAgent": "User Agent",
+      "requestId": "Request ID"
+    },
+    "severities": {
+      "info": "Info",
+      "warning": "Warning",
+      "critical": "Critical"
+    }
   }
 }
-
-

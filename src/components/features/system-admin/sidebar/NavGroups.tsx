@@ -13,6 +13,8 @@ import {
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
+import { useSystemHealth } from '@/hooks/useSystemHealth';
+import { useAuditLogs } from '@/hooks/useAuditLogs';
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -26,6 +28,26 @@ import {
 export function NavGroups() {
   const t = useTranslations('SystemAdminSidebar');
   const pathname = usePathname();
+  const { data: healthData } = useSystemHealth();
+  
+  // Fetch latest critical logs to determine badge status
+  const { data: logData } = useAuditLogs({ page: 1 });
+
+  const isHealthy = healthData?.status === 'healthy';
+  const healthBadge = {
+    text: isHealthy ? 'OK' : 'DEG',
+    variant: (isHealthy ? 'default' : 'destructive') as 'default' | 'destructive' | 'secondary'
+  };
+
+  // Determine Log Badge based on severity of latest records
+  const criticalCount = logData?.results.filter(l => l.severity === 'CRITICAL').length || 0;
+  const warningCount = logData?.results.filter(l => l.severity === 'WARNING').length || 0;
+
+  const logsBadge = criticalCount > 0 
+    ? { text: 'CRIT', variant: 'destructive' as const }
+    : warningCount > 0
+    ? { text: 'WARN', variant: 'secondary' as const }
+    : undefined;
 
   const isItemActive = (itemUrl: string) => {
     if (itemUrl === '/admin-dashboard' && pathname === '/admin-dashboard') {
@@ -83,18 +105,19 @@ export function NavGroups() {
         {
           title: t('health'),
           icon: Activity,
-          url: '/admin/system/health',
-          badge: { text: 'OK', variant: 'default' as const },
+          url: '/admin-dashboard/system/health',
+          badge: healthBadge,
         },
         {
           title: t('logs'),
           icon: ShieldCheck,
-          url: '/admin/system/logs',
-          badge: { text: 'Warn', variant: 'destructive' as const },
+          url: '/admin-dashboard/system/logs',
+          badge: logsBadge,
         },
       ],
     },
   ];
+
 
   return (
     <>
@@ -128,12 +151,16 @@ export function NavGroups() {
                       {item.badge && (
                         <SidebarMenuBadge 
                           className={cn(
-                            "text-[10px] font-bold px-2 py-0.5 rounded-full select-none bg-sidebar-accent text-sidebar-accent-foreground border border-sidebar-border/50"
+                            "text-[10px] font-bold px-2 py-0.5 rounded-full select-none border",
+                            item.badge.variant === 'destructive' 
+                              ? "bg-red-500/10 text-red-500 border-red-500/20" 
+                              : "bg-sidebar-accent text-sidebar-accent-foreground border-sidebar-border/50"
                           )}
                         >
                           {item.badge.text}
                         </SidebarMenuBadge>
                       )}
+
 
                     </SidebarMenuButton>
                   </SidebarMenuItem>
