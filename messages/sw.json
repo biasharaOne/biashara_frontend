@@ -266,6 +266,67 @@
       "warning": "Onyo",
       "critical": "Hatari"
     }
+  },
+  "Tenants": {
+    "title": "Usimamizi wa Wapangaji",
+    "description": "Fuatilia na udhibiti mashirika, usajili, na rasilimali za jukwaa.",
+    "stats": {
+      "total": "Jumla ya Wapangaji",
+      "active": "Amilifu",
+      "suspended": "Imesimamishwa",
+      "storage": "Jumla ya Hifadhi"
+    },
+    "filters": {
+      "search": "Tafuta mashirika...",
+      "status": "Hali",
+      "plan": "Mpango",
+      "activeOnly": "Amilifu Pekee",
+      "suspendedOnly": "Zilizosimamishwa Pekee",
+      "reset": "Anza Upya"
+    },
+    "table": {
+      "organization": "Shirika",
+      "subdomain": "Kijitambulisho",
+      "plan": "Mpango",
+      "status": "Hali",
+      "usage": "Matumizi",
+      "created": "Ilijiunga",
+      "actions": "Vitendo"
+    },
+    "actions": {
+      "impersonate": "Iga Mtumiaji",
+      "viewAudit": "Angalia Kumbukumbu",
+      "suspend": "Simamisha Mpangaji",
+      "activate": "Amilisha Mpangaji",
+      "delete": "Ondoa",
+      "confirmDelete": "Je, una uhakika unataka kuondoa mpangaji huyu? Hii itazima ufikiaji wote kwa watumiaji wao."
+    },
+    "plans": {
+      "free": "Bure",
+      "basic": "Kawaida",
+      "premium": "Premium",
+      "enterprise": "Kampuni"
+    },
+    "details": {
+      "description": "Wasifu kamili wa shirika na hali ya mfumo."
+    },
+    "create": {
+      "title": "Zindua Shirika Jipya",
+      "description": "Unda nafasi ya kipekee kwa mfumo mpya wa boutique.",
+      "steps": {
+        "basic": "Shirika",
+        "admin": "Msimamizi",
+        "plan": "Usajili"
+      },
+      "form": {
+        "name": "Jina la Boutique",
+        "subdomain": "Kijikoa",
+        "admin_name": "Jina Kamili la Msimamizi",
+        "admin_email": "Anwani ya Barua Pepe ya Msimamizi",
+        "plan": "Mpango wa Usajili",
+        "currency": "Sarafu ya Msingi"
+      }
+    }
   }
 }
 

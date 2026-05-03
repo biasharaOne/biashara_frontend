@@ -49,7 +49,9 @@ export const authService = {
    * Requests a password reset link.
    */
   requestPasswordReset: async (email: string) => {
+    console.log('🔑 [authService] Requesting password reset for:', email);
     const response = await api.post('users/auth/password/reset/', { email });
+    console.log('✅ [authService] Reset request success:', response.data);
     return response.data;
   },
 
@@ -57,7 +59,19 @@ export const authService = {
    * Confirms password reset with uid, token and new password.
    */
   confirmPasswordReset: async (data: { uid: string; token: string; new_password1: string; new_password2: string }) => {
+    console.log('🔐 [authService] Confirming password reset for UID:', data.uid);
     const response = await api.post('users/auth/password/reset/confirm/', data);
+    console.log('✅ [authService] Password reset confirm success');
+    return response.data;
+  },
+
+  /**
+   * Exchanges an impersonation magic token for actual session tokens.
+   */
+  exchangeImpersonationToken: async (token: string) => {
+    console.log('🛡️ [authService] Exchanging impersonation token');
+    const response = await api.post('users/auth/impersonate/exchange/', { token });
+    console.log('✅ [authService] Token exchange success');
     return response.data;
   },
 

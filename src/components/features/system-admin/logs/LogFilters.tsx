@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { Search, RotateCcw, Filter, Calendar as CalendarIcon, User, Fingerprint } from 'lucide-react';
+import { Search, RotateCcw, Filter, Calendar as CalendarIcon, User, Fingerprint, Store } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -44,9 +44,9 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 items-end">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
         {/* Severity */}
-        <div className="space-y-1.5">
+        <div className="lg:col-span-2 space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
             {t('severity')}
           </label>
@@ -67,7 +67,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
         </div>
 
         {/* Category */}
-        <div className="space-y-1.5">
+        <div className="lg:col-span-2 space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
             {t('category')}
           </label>
@@ -89,7 +89,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
         </div>
 
         {/* Action */}
-        <div className="space-y-1.5">
+        <div className="lg:col-span-2 space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
             {t('action')}
           </label>
@@ -113,7 +113,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
         </div>
 
         {/* Operator Email */}
-        <div className="space-y-1.5">
+        <div className="lg:col-span-2 space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
             Operator Email
           </label>
@@ -129,7 +129,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
         </div>
 
         {/* Operator ID */}
-        <div className="space-y-1.5">
+        <div className="lg:col-span-2 space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
             Operator UUID
           </label>
@@ -144,8 +144,24 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
           </div>
         </div>
 
+        {/* Tenant ID */}
+        <div className="lg:col-span-2 space-y-1.5">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
+            Tenant UUID
+          </label>
+          <div className="relative">
+            <Store className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+            <Input 
+              placeholder="Tenant ID" 
+              className="pl-9 h-10 bg-background/50 border-muted-foreground/20 rounded-xl text-[11px]"
+              value={filters.tenant_id || ''}
+              onChange={(e) => onFilterChange({ ...filters, tenant_id: e.target.value || undefined, page: 1 } as AuditLogFilters)}
+            />
+          </div>
+        </div>
+
         {/* Date Range */}
-        <div className="space-y-1.5 lg:col-span-1">
+        <div className="lg:col-span-2 space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
             {t('dateRange')}
           </label>

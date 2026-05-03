@@ -48,11 +48,14 @@ export default function ResetPasswordConfirmPage() {
   });
 
   const onSubmit = async (data: ResetPasswordValues) => {
+    console.log('📝 [ResetPasswordConfirmPage] Submitting password reset confirm');
     setIsLoading(true);
     setError(null);
     try {
       const uid = routeParams.uid as string;
       const token = routeParams.token as string;
+      
+      console.log('🚀 [ResetPasswordConfirmPage] Using UID:', uid);
 
       await authService.confirmPasswordReset({
         uid,
@@ -61,11 +64,13 @@ export default function ResetPasswordConfirmPage() {
         new_password2: data.new_password2,
       });
 
+      console.log('✅ [ResetPasswordConfirmPage] Reset successful');
       setIsSuccess(true);
       setTimeout(() => {
         router.push('/auth/login');
       }, 3000);
     } catch (err: any) {
+      console.error('❌ [ResetPasswordConfirmPage] Reset failed:', err.response?.data || err.message);
       const message = err.response?.data?.detail || err.response?.data?.non_field_errors?.[0] || "An error occurred. Please try again.";
       setError(message);
     } finally {

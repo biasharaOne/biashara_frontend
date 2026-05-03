@@ -10,9 +10,17 @@ import { LogFilters } from './LogFilters';
 import { LogDetailSheet } from './LogDetailSheet';
 import { Button } from '@/components/ui/button';
 
+import { useSearchParams } from 'next/navigation';
+
 export function AuditLogsDashboard() {
   const t = useTranslations('AuditLogs');
-  const [filters, setFilters] = React.useState<AuditLogFilters>({ page: 1 });
+  const searchParams = useSearchParams();
+  const initialTenantId = searchParams.get('tenant_id');
+
+  const [filters, setFilters] = React.useState<AuditLogFilters>({ 
+    page: 1,
+    tenant_id: initialTenantId || undefined
+  });
   const [selectedLog, setSelectedLog] = React.useState<AuditLogEntry | null>(null);
   const [isDetailOpen, setIsDetailOpen] = React.useState(false);
 

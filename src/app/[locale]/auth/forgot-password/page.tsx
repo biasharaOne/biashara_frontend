@@ -36,13 +36,20 @@ export default function ForgotPasswordPage() {
   });
 
   const onSubmit = async (data: ForgotPasswordValues) => {
+    console.log('📝 [ForgotPasswordPage] Submitting password reset request for:', data.email);
     setIsLoading(true);
     setError(null);
     try {
+      console.log('🛡️ [ForgotPasswordPage] Initializing CSRF');
       await authService.initializeCsrf();
+      
+      console.log('🚀 [ForgotPasswordPage] Calling requestPasswordReset');
       await authService.requestPasswordReset(data.email);
+      
+      console.log('✅ [ForgotPasswordPage] Reset request successful');
       setIsSuccess(true);
     } catch (err: any) {
+      console.error('❌ [ForgotPasswordPage] Reset request failed:', err.response?.data || err.message);
       const message = err.response?.data?.email?.[0] || err.response?.data?.detail || "An error occurred. Please try again.";
       setError(message);
     } finally {

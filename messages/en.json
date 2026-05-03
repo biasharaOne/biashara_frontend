@@ -122,6 +122,15 @@
       "submit": "Reset Password",
       "success_message": "Your password has been reset successfully."
     },
+    "password_set": {
+      "title": "Welcome to Boutika!",
+      "subtitle": "Complete your registration by setting a secure password.",
+      "description": "An account has been created for your organization. Please set a secure password to activate your dashboard.",
+      "new_password": "Create Password",
+      "confirm_password": "Confirm Password",
+      "submit": "Set Password & Login",
+      "success_message": "Account activated! Redirecting you to login..."
+    },
     "register": {
       "title": "Create Account",
       "subtitle": "Join the Boutika ecosystem",
@@ -265,6 +274,67 @@
       "info": "Info",
       "warning": "Warning",
       "critical": "Critical"
+    }
+  },
+  "Tenants": {
+    "title": "Tenant Management",
+    "description": "Monitor and manage organizations, subscriptions, and platform resources.",
+    "stats": {
+      "total": "Total Tenants",
+      "active": "Active",
+      "suspended": "Suspended",
+      "storage": "Total Storage"
+    },
+    "filters": {
+      "search": "Search organizations...",
+      "status": "Status",
+      "plan": "Plan",
+      "activeOnly": "Active Only",
+      "suspendedOnly": "Suspended Only",
+      "reset": "Reset Filters"
+    },
+    "table": {
+      "organization": "Organization",
+      "subdomain": "Subdomain",
+      "plan": "Plan",
+      "status": "Status",
+      "usage": "Usage",
+      "created": "Joined",
+      "actions": "Actions"
+    },
+    "actions": {
+      "impersonate": "Impersonate",
+      "viewAudit": "View Audit Logs",
+      "suspend": "Suspend Tenant",
+      "activate": "Activate Tenant",
+      "delete": "Decommission",
+      "confirmDelete": "Are you sure you want to decommission this tenant? This will disable all access for their users."
+    },
+    "plans": {
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    },
+    "details": {
+      "description": "Full organization profile and system status."
+    },
+    "create": {
+      "title": "Launch New Organization",
+      "description": "Create a unique space for the new boutique ecosystem.",
+      "steps": {
+        "basic": "Organization",
+        "admin": "Administrator",
+        "plan": "Subscription"
+      },
+      "form": {
+        "name": "Boutique Name",
+        "subdomain": "Subdomain",
+        "admin_name": "Admin Full Name",
+        "admin_email": "Admin Email Address",
+        "plan": "Subscription Plan",
+        "currency": "Base Currency"
+      }
     }
   }
 }

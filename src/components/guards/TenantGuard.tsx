@@ -9,12 +9,18 @@ export const TenantGuard = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    if (user && !user.is_superuser && !user.tenant) {
+    const userRole = user?.role?.toUpperCase();
+    const isPlatformAdmin = userRole === 'ADMIN';
+
+    if (user && !user.is_superuser && !isPlatformAdmin && !user.tenant) {
       router.push('/onboarding');
     }
   }, [user, router]);
 
-  if (user && !user.is_superuser && !user.tenant) {
+  const userRole = user?.role?.toUpperCase();
+  const isPlatformAdmin = userRole === 'ADMIN';
+
+  if (user && !user.is_superuser && !isPlatformAdmin && !user.tenant) {
     return null;
   }
 

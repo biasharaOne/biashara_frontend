@@ -15,6 +15,7 @@ import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { useSystemHealth } from '@/hooks/useSystemHealth';
 import { useAuditLogs } from '@/hooks/useAuditLogs';
+import { useTenants } from '@/hooks/useTenants';
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -33,11 +34,19 @@ export function NavGroups() {
   // Fetch latest critical logs to determine badge status
   const { data: logData } = useAuditLogs({ page: 1 });
 
+  // Fetch tenant count for dynamic badge
+  const { data: tenantData } = useTenants({ page: 1 });
+
   const isHealthy = healthData?.status === 'healthy';
   const healthBadge = {
     text: isHealthy ? 'OK' : 'DEG',
     variant: (isHealthy ? 'default' : 'destructive') as 'default' | 'destructive' | 'secondary'
   };
+
+  const tenantsBadge = tenantData?.count ? {
+    text: tenantData.count.toString(),
+    variant: 'secondary' as const
+  } : undefined;
 
   // Determine Log Badge based on severity of latest records
   const criticalCount = logData?.results.filter(l => l.severity === 'CRITICAL').length || 0;
@@ -73,13 +82,13 @@ export function NavGroups() {
         {
           title: t('tenants'),
           icon: Store,
-          url: '/admin/tenants',
-          badge: { text: '12', variant: 'default' as const },
+          url: '/admin-dashboard/tenants',
+          badge: tenantsBadge,
         },
         {
           title: t('users'),
           icon: Users,
-          url: '/admin/users',
+          url: '/admin-dashboard/users',
         },
       ],
     },

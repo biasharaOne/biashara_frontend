@@ -63,21 +63,21 @@ export function NavSearch() {
             <CommandEmpty>{t('noResults')}</CommandEmpty>
             <CommandGroup heading={t('jumpTo')}>
               <CommandItem
-                onSelect={() => runCommand(() => router.push('/admin/tenants'))}
+                onSelect={() => runCommand(() => router.push('/admin-dashboard/tenants'))}
                 className="gap-3 p-3 rounded-lg cursor-pointer"
               >
                 <Store className="size-4 text-muted-foreground" />
                 <span>{t('tenants')}</span>
               </CommandItem>
               <CommandItem
-                onSelect={() => runCommand(() => router.push('/admin/users'))}
+                onSelect={() => runCommand(() => router.push('/admin-dashboard/users'))}
                 className="gap-3 p-3 rounded-lg cursor-pointer"
               >
                 <Users className="size-4 text-muted-foreground" />
                 <span>{t('users')}</span>
               </CommandItem>
               <CommandItem
-                onSelect={() => runCommand(() => router.push('/admin/billing/plans'))}
+                onSelect={() => runCommand(() => router.push('/admin-dashboard/billing/plans'))}
                 className="gap-3 p-3 rounded-lg cursor-pointer"
               >
                 <CreditCard className="size-4 text-muted-foreground" />

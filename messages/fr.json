@@ -122,6 +122,15 @@
       "submit": "Réinitialiser",
       "success_message": "Votre mot de passe a été réinitialisé avec succès."
     },
+    "password_set": {
+      "title": "Bienvenue sur Boutika !",
+      "subtitle": "Finalisez votre inscription en définissant un mot de passe sécurisé.",
+      "description": "Un compte a été créé pour votre organisation. Veuillez définir un mot de passe sécurisé pour activer votre tableau de bord.",
+      "new_password": "Créer un mot de passe",
+      "confirm_password": "Confirmer le mot de passe",
+      "submit": "Définir le mot de passe & Connexion",
+      "success_message": "Compte activé ! Redirection vers la page de connexion..."
+    },
     "register": {
       "title": "Créer un compte",
       "subtitle": "Rejoignez l'écosystème Boutika",
@@ -265,6 +274,67 @@
       "info": "Info",
       "warning": "Avertissement",
       "critical": "Critique"
+    }
+  },
+  "Tenants": {
+    "title": "Gestion des Locataires",
+    "description": "Surveillez et gérez les organisations, les abonnements et les ressources de la plateforme.",
+    "stats": {
+      "total": "Total Locataires",
+      "active": "Actifs",
+      "suspended": "Suspendus",
+      "storage": "Stockage Total"
+    },
+    "filters": {
+      "search": "Rechercher des organisations...",
+      "status": "Statut",
+      "plan": "Plan",
+      "activeOnly": "Actifs Uniquement",
+      "suspendedOnly": "Suspendus Uniquement",
+      "reset": "Réinitialiser"
+    },
+    "table": {
+      "organization": "Organisation",
+      "subdomain": "Sous-domaine",
+      "plan": "Plan",
+      "status": "Statut",
+      "usage": "Usage",
+      "created": "Rejoint",
+      "actions": "Actions"
+    },
+    "actions": {
+      "impersonate": "Impersonner",
+      "viewAudit": "Voir Logs d'Audit",
+      "suspend": "Suspendre le Locataire",
+      "activate": "Activer le Locataire",
+      "delete": "Déclasser",
+      "confirmDelete": "Êtes-vous sûr de vouloir déclasser ce locataire ? Cela désactivera tout accès pour ses utilisateurs."
+    },
+    "plans": {
+      "free": "Gratuit",
+      "basic": "Basique",
+      "premium": "Premium",
+      "enterprise": "Entreprise"
+    },
+    "details": {
+      "description": "Profil complet de l'organisation et statut du système."
+    },
+    "create": {
+      "title": "Lancer une Nouvelle Organisation",
+      "description": "Créez un espace unique pour le nouvel écosystème de boutique.",
+      "steps": {
+        "basic": "Organisation",
+        "admin": "Administrateur",
+        "plan": "Abonnement"
+      },
+      "form": {
+        "name": "Nom de la Boutique",
+        "subdomain": "Sous-domaine",
+        "admin_name": "Nom Complet de l'Administrateur",
+        "admin_email": "Adresse Email de l'Administrateur",
+        "plan": "Plan d'Abonnement",
+        "currency": "Devise de Base"
+      }
     }
   }
 }
