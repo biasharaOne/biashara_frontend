@@ -82,7 +82,7 @@ export function TenantsFilters({ filters, onFilterChange, onReset }: TenantsFilt
               page: 1 
             })}
           >
-            <SelectTrigger className="h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
+            <SelectTrigger className="w-full h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
               <SelectValue placeholder={(t('status') as string) || undefined} />
             </SelectTrigger>
             <SelectContent>
@@ -106,7 +106,7 @@ export function TenantsFilters({ filters, onFilterChange, onReset }: TenantsFilt
               page: 1 
             })}
           >
-            <SelectTrigger className="h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
+            <SelectTrigger className="w-full h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
               <SelectValue placeholder={(t('plan') as string) || undefined} />
             </SelectTrigger>
             <SelectContent>
