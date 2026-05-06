@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { Outfit, Figtree, Geist_Mono } from "next/font/google";
 import QueryProvider from '@/providers/query-provider';
 import { AuthProvider } from '@/providers/AuthProvider';
+import { SecurityGuard } from '@/components/auth/SecurityGuard';
 import { ThemeProvider } from '../../providers/theme-provider';
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "../globals.css";
@@ -70,7 +71,9 @@ export default async function LocaleLayout({
             <QueryProvider>
               <TooltipProvider>
                 <AuthProvider>
-                  {children}
+                  <SecurityGuard>
+                    {children}
+                  </SecurityGuard>
                 </AuthProvider>
               </TooltipProvider>
             </QueryProvider>
