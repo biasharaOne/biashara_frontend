@@ -15,6 +15,7 @@ export interface UserResponse {
   } | null;
   is_onboarded: boolean;
   is_superuser: boolean;
+  must_change_password: boolean;
 }
 
 export const authService = {
@@ -72,6 +73,14 @@ export const authService = {
     console.log('🛡️ [authService] Exchanging impersonation token');
     const response = await api.post('users/auth/impersonate/exchange/', { token });
     console.log('✅ [authService] Token exchange success');
+    return response.data;
+  },
+
+  /**
+   * Changes the current user's password.
+   */
+  changePassword: async (data: any) => {
+    const response = await api.post('users/auth/password/change/', data);
     return response.data;
   },
 
