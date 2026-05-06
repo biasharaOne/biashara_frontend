@@ -13,10 +13,17 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import { Tenant } from '@/hooks/useTenants';
 import { cn } from '@/lib/utils';
+import { useSearchParams } from 'next/navigation';
 
 export function TenantsDashboard() {
   const t = useTranslations('Tenants');
-  const [filters, setFilters] = React.useState<TenantFilters>({ page: 1 });
+  const searchParams = useSearchParams();
+  
+  const [filters, setFilters] = React.useState<TenantFilters>({ 
+    page: 1,
+    search: searchParams.get('search') || undefined,
+    uuid: searchParams.get('uuid') || searchParams.get('tenant_id') || undefined
+  });
   const [selectedTenant, setSelectedTenant] = React.useState<Tenant | null>(null);
   const [isDetailOpen, setIsDetailOpen] = React.useState(false);
 
