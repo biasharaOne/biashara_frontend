@@ -16,10 +16,12 @@ export function AuditLogsDashboard() {
   const t = useTranslations('AuditLogs');
   const searchParams = useSearchParams();
   const initialTenantId = searchParams.get('tenant_id');
+  const initialUserId = searchParams.get('user_id');
 
   const [filters, setFilters] = React.useState<AuditLogFilters>({ 
     page: 1,
-    tenant_id: initialTenantId || undefined
+    tenant_id: initialTenantId || undefined,
+    user_id: initialUserId || undefined
   });
   const [selectedLog, setSelectedLog] = React.useState<AuditLogEntry | null>(null);
   const [isDetailOpen, setIsDetailOpen] = React.useState(false);
