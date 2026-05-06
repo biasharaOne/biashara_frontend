@@ -27,6 +27,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             is_superuser: user.is_superuser,
             tenant: user.tenant,
             is_onboarded: user.is_onboarded,
+            must_change_password: user.must_change_password,
           });
           setTenantId(user.tenant?.id || null);
         }
