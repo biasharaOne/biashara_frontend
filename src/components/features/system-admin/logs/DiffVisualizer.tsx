@@ -27,27 +27,31 @@ export function DiffVisualizer({ changeSet }: DiffVisualizerProps) {
       </div>
       
       <div className="space-y-2">
-        {Object.entries(changeSet).map(([key, [before, after]]) => (
-          <div key={key} className="group flex flex-col gap-1">
-            <div className="px-4 text-[10px] font-bold text-muted-foreground/60 group-hover:text-muted-foreground transition-colors">
-              {key}
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className={cn(
-                "p-3 rounded-lg border text-sm font-mono overflow-hidden transition-colors",
-                "bg-red-500/5 border-red-500/10 text-red-600 dark:text-red-400"
-              )}>
-                {renderValue(before)}
+        {Object.entries(changeSet).map(([key, value]) => {
+          const [before, after] = Array.isArray(value) ? value : [null, value];
+          
+          return (
+            <div key={key} className="group flex flex-col gap-1">
+              <div className="px-4 text-[10px] font-bold text-muted-foreground/60 group-hover:text-muted-foreground transition-colors">
+                {key}
               </div>
-              <div className={cn(
-                "p-3 rounded-lg border text-sm font-mono overflow-hidden transition-colors",
-                "bg-green-500/5 border-green-500/10 text-green-600 dark:text-green-400"
-              )}>
-                {renderValue(after)}
+              <div className="grid grid-cols-2 gap-2">
+                <div className={cn(
+                  "p-3 rounded-lg border text-sm font-mono overflow-hidden transition-colors",
+                  "bg-red-500/5 border-red-500/10 text-red-600 dark:text-red-400"
+                )}>
+                  {renderValue(before)}
+                </div>
+                <div className={cn(
+                  "p-3 rounded-lg border text-sm font-mono overflow-hidden transition-colors",
+                  "bg-green-500/5 border-green-500/10 text-green-600 dark:text-green-400"
+                )}>
+                  {renderValue(after)}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
