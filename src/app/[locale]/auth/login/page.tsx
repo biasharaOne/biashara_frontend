@@ -15,6 +15,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useAuthStore } from '@/store/useAuthStore';
 import api from '@/api/axios';
 import { authService } from '@/api/auth';
+import { handleAuthRedirect } from '@/lib/auth-redirect';
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -61,25 +62,11 @@ export default function LoginPage() {
         is_superuser: user.is_superuser,
         tenant: user.tenant,
         is_onboarded: user.is_onboarded,
+        must_change_password: user.must_change_password,
       });
 
       // Role-based redirection logic
-      const userRole = user.role?.toUpperCase();
-      if (user.is_superuser) {
-        router.push('/admin');
-      } else if (userRole === 'ADMIN') {
-        router.push('/admin-dashboard');
-      } else if (userRole === 'OWNER') {
-        if (!user.is_onboarded) {
-          router.push('/onboarding');
-        } else {
-          router.push('/dashboard');
-        }
-      } else if (userRole === 'STAFF') {
-        router.push('/staff-dashboard');
-      } else {
-        router.push('/');
-      }
+      handleAuthRedirect(user, router);
     } catch (err: any) {
       const message = err.response?.data?.non_field_errors?.[0] || t('errors.invalid_credentials');
       setError(message);
