@@ -15,6 +15,7 @@ interface User {
     current_exchange_rate?: string;
   } | null;
   is_onboarded: boolean;
+  must_change_password: boolean;
 }
 
 interface AuthState {
