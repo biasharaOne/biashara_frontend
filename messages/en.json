@@ -175,6 +175,22 @@
         "back": "Go Back",
         "finish": "Complete Setup"
       }
+    },
+    "forcePasswordChange": {
+      "title": "Security Update Required",
+      "description": "Your account has been flagged for a mandatory security update. Please set a new secure password to continue accessing your dashboard.",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password",
+      "submitButton": "Update & Continue",
+      "processing": "Securing account...",
+      "successTitle": "Security Cleared!",
+      "successDescription": "Your password has been successfully updated. You now have full access to the platform.",
+      "successMessage": "Password updated successfully.",
+      "errorMessage": "Failed to update password. Please check your current password and try again.",
+      "passwordMismatch": "New passwords do not match.",
+      "redirecting": "Redirecting to your dashboard...",
+      "securityNotice": "This is a platform-wide enforcement. Your session will be re-validated upon submission."
     }
   },
   "SystemAdminSidebar": {
@@ -335,6 +351,54 @@
         "plan": "Subscription Plan",
         "currency": "Base Currency"
       }
+    }
+  },
+  "Users": {
+    "title": "Global User Management",
+    "description": "Cross-tenant user oversight, session control, and administrative tools.",
+    "stats": {
+      "total": "Total Users",
+      "activeToday": "Active (24h)",
+      "pending": "Pending Verification",
+      "staff": "Staff Admins"
+    },
+    "filters": {
+      "search": "Search by name or email...",
+      "role": "Filter by Role",
+      "tenant": "Filter by Tenant",
+      "status": "Status",
+      "activeOnly": "Active Only",
+      "deactivatedOnly": "Deactivated Only",
+      "reset": "Reset Filters"
+    },
+    "table": {
+      "user": "User",
+      "role": "Role",
+      "organization": "Organization",
+      "status": "Status",
+      "lastLogin": "Last Login",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "actions": {
+      "impersonate": "Impersonate User",
+      "verify": "Verify Email",
+      "resetPassword": "Reset Password",
+      "forcePasswordChange": "Force Password Change",
+      "killSessions": "Kill All Sessions",
+      "migrateRole": "Migrate Role",
+      "deactivate": "Deactivate Account",
+      "activate": "Activate Account",
+      "viewAudit": "View Audit Trail",
+      "exportCsv": "Export to CSV",
+      "confirmKill": "Are you sure you want to revoke all active sessions for this user? They will be instantly logged out of all devices.",
+      "confirmDeactivate": "Are you sure you want to deactivate this account? This will block all access to the platform."
+    },
+    "roles": {
+      "OWNER": "Business Owner",
+      "ADMIN": "Platform Admin",
+      "STAFF": "Business Staff",
+      "CUSTOMER": "Customer"
     }
   }
 }
