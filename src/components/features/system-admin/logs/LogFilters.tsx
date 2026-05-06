@@ -54,7 +54,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
             value={filters.severity || 'all'} 
             onValueChange={(val) => onFilterChange({ ...filters, severity: val === 'all' ? undefined : val, page: 1 } as AuditLogFilters)}
           >
-            <SelectTrigger className="h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
+            <SelectTrigger className="w-full h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
               <SelectValue placeholder={t('severity')} />
             </SelectTrigger>
             <SelectContent>
@@ -75,7 +75,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
             value={filters.category || 'all'} 
             onValueChange={(val) => onFilterChange({ ...filters, category: val === 'all' ? undefined : val, page: 1 } as AuditLogFilters)}
           >
-            <SelectTrigger className="h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
+            <SelectTrigger className="w-full h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
               <SelectValue placeholder={t('category')} />
             </SelectTrigger>
             <SelectContent>
@@ -97,7 +97,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
             value={filters.action || 'all'} 
             onValueChange={(val) => onFilterChange({ ...filters, action: val === 'all' ? undefined : val, page: 1 } as AuditLogFilters)}
           >
-            <SelectTrigger className="h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
+            <SelectTrigger className="w-full h-10 bg-background/50 border-muted-foreground/20 rounded-xl">
               <SelectValue placeholder={t('action')} />
             </SelectTrigger>
             <SelectContent>
