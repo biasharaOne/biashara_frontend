@@ -14,7 +14,8 @@ import {
   ChevronRight,
   User as UserIcon,
   Store,
-  Eye
+  Eye,
+  Zap
 } from 'lucide-react';
 import {
   Table,
@@ -150,7 +151,10 @@ export function UsersTable({
                         </span>
                       </div>
                     ) : (
-                      <span className="text-[10px] text-muted-foreground italic tracking-wide uppercase">Platform Level</span>
+                      <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 text-[9px] font-black uppercase tracking-widest gap-1.5 px-2 py-0.5 rounded-lg">
+                        <Zap className="size-3 fill-primary animate-pulse" />
+                        {t('boutikaTeam')}
+                      </Badge>
                     )}
                   </TableCell>
                   <TableCell>

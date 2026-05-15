@@ -367,8 +367,21 @@
     }
   },
   "Users": {
-    "title": "Global User Management",
-    "description": "Cross-tenant user oversight, session control, and administrative tools.",
+    "title": "Global User Directory",
+    "description": "Manage all users across the Boutika ecosystem, including platform staff and shop owners.",
+    "addEmployee": {
+      "title": "Onboard Platform Employee",
+      "description": "Create a global account for a new Boutika team member. An invitation will be sent via email.",
+      "nameLabel": "Full Name",
+      "emailLabel": "Email Address",
+      "roleLabel": "Platform Role",
+      "rolePlaceholder": "Select a role",
+      "roles": {
+        "staff": "Platform Staff",
+        "admin": "Platform Administrator"
+      },
+      "submitButton": "Send Invitation"
+    },
     "stats": {
       "total": "Total Users",
       "activeToday": "Active (24h)",
@@ -393,6 +406,7 @@
       "status": "Status",
       "lastLogin": "Last Login",
       "joined": "Joined",
+      "boutikaTeam": "Boutika Team",
       "actions": "Actions"
     },
     "actions": {

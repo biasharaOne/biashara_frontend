@@ -19,6 +19,7 @@ export interface User {
     name: string;
     subdomain: string;
   } | null;
+  is_platform_employee?: boolean;
 }
 
 export interface UsersResponse {
@@ -190,6 +191,22 @@ export const useUserActions = () => {
     }
   });
 
+  // Create Platform Employee
+  const createEmployee = useMutation({
+    mutationFn: async (data: { email: string; name: string; role: 'staff' | 'admin' }) => {
+      const response = await api.post('platform-admin/users/employees/', data);
+      return response.data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+      queryClient.invalidateQueries({ queryKey: ['users-stats'] });
+      toast.success(`Success! Invitation email sent to ${data.name}.`);
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.detail || 'Failed to onboard platform employee');
+    }
+  });
+
   return {
     toggleActivation,
     verifyUser,
@@ -198,5 +215,6 @@ export const useUserActions = () => {
     impersonateUser,
     revokeSessions,
     migrateRole,
+    createEmployee,
   };
 };

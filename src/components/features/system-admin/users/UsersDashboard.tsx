@@ -10,7 +10,9 @@ import { UsersFilters } from './UsersFilters';
 import { UsersTable } from './UsersTable';
 import { UserDetailSheet } from './UserDetailSheet';
 import { RoleMigrationDialog } from './RoleMigrationDialog';
+import { AddEmployeeDialog } from './AddEmployeeDialog';
 import { Button } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { User } from '@/hooks/useUsers';
 import { useSearchParams } from 'next/navigation';
@@ -34,6 +36,8 @@ export function UsersDashboard() {
 
   const [userToMigrate, setUserToMigrate] = React.useState<User | null>(null);
   const [isRoleDialogOpen, setIsRoleDialogOpen] = React.useState(false);
+
+  const [isAddEmployeeOpen, setIsAddEmployeeOpen] = React.useState(false);
   
   // Data Fetching
   const { data: usersData, isLoading: isUsersLoading, isFetching: isUsersFetching, refetch: refetchUsers } = useUsers(filters);
@@ -103,10 +107,19 @@ export function UsersDashboard() {
             Refresh
           </Button>
           <Button 
-            onClick={handleExport}
+            onClick={() => setIsAddEmployeeOpen(true)}
             variant="default"
             size="sm"
             className="gap-2 rounded-full shadow-lg hover:shadow-primary/20 transition-all px-6"
+          >
+            <Plus className="size-4" />
+            {t('addEmployee.title')}
+          </Button>
+          <Button 
+            onClick={handleExport}
+            variant="outline"
+            size="sm"
+            className="gap-2 rounded-full shadow-sm bg-background/50 backdrop-blur-sm px-6"
           >
             <Download className="size-4" />
             {t('actions.exportCsv')}
@@ -164,6 +177,11 @@ export function UsersDashboard() {
         user={userToMigrate} 
         open={isRoleDialogOpen} 
         onOpenChange={setIsRoleDialogOpen} 
+      />
+
+      <AddEmployeeDialog 
+        open={isAddEmployeeOpen} 
+        onOpenChange={setIsAddEmployeeOpen} 
       />
     </div>
   );
