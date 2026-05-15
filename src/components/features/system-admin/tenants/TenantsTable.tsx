@@ -61,17 +61,29 @@ export function TenantsTable({
   const { toggleActivation, impersonate, softDelete } = useTenantActions();
 
   const getPlanBadge = (plan?: string) => {
-    const p = plan?.split(' ')[0].toLowerCase() || 'free';
-    switch (p) {
-      case 'premium':
-        return <Badge className="bg-purple-500 hover:bg-purple-600 text-[9px] font-bold uppercase">Premium</Badge>;
-      case 'enterprise':
-        return <Badge className="bg-blue-600 hover:bg-blue-700 text-[9px] font-bold uppercase">Enterprise</Badge>;
-      case 'basic':
-        return <Badge variant="secondary" className="text-[9px] font-bold uppercase">Basic</Badge>;
-      default:
-        return <Badge variant="outline" className="text-[9px] font-bold uppercase text-muted-foreground">Free</Badge>;
+    if (!plan) return <Badge variant="outline" className="text-[9px] font-bold uppercase text-muted-foreground">Free</Badge>;
+    
+    const p = plan.toLowerCase();
+    
+    if (p.includes('premium')) {
+      return <Badge className="bg-purple-500 hover:bg-purple-600 text-[9px] font-bold uppercase shadow-sm shadow-purple-500/20">Premium</Badge>;
     }
+    if (p.includes('enterprise')) {
+      return <Badge className="bg-blue-600 hover:bg-blue-700 text-[9px] font-bold uppercase shadow-sm shadow-blue-600/20">Enterprise</Badge>;
+    }
+    if (p.includes('pro')) {
+      return <Badge className="bg-indigo-500 hover:bg-indigo-600 text-[9px] font-bold uppercase shadow-sm shadow-indigo-500/20">Pro</Badge>;
+    }
+    if (p.includes('basic')) {
+      return <Badge variant="secondary" className="text-[9px] font-bold uppercase">Basic</Badge>;
+    }
+
+    // Dynamic fallback for any other plan name
+    return (
+      <Badge variant="outline" className="text-[9px] font-bold uppercase border-primary/30 text-primary">
+        {plan}
+      </Badge>
+    );
   };
 
   const getStatusBadge = (active: boolean, deleted?: boolean) => {
@@ -211,7 +223,7 @@ export function TenantsTable({
                             </DropdownMenuItem>
                             <DropdownMenuItem 
                               className="gap-3 py-2.5 rounded-lg" 
-                              render={<Link href={`/admin-dashboard/system/logs?tenant_id=${tenant.id}`} />}
+                              render={<Link href={`/system-admin/system/logs?tenant_id=${tenant.id}`} />}
                             >
                               <Activity className="size-4 text-emerald-500" />
                               <div className="flex flex-col">

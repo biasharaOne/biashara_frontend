@@ -90,7 +90,7 @@ export function UserDetailSheet({ user, open, onOpenChange }: UserDetailSheetPro
                 variant="outline" 
                 className="rounded-xl gap-2 h-11"
                 nativeButton={false}
-                render={<Link href={`/admin-dashboard/system/logs?user_id=${user.id}`} />}
+                render={<Link href={`/system-admin/system/logs?user_id=${user.id}`} />}
               >
                 <History className="size-4 text-emerald-500" />
                 Forensic Trail
@@ -162,7 +162,7 @@ export function UserDetailSheet({ user, open, onOpenChange }: UserDetailSheetPro
                     size="icon" 
                     className="rounded-full h-8 w-8"
                     nativeButton={false}
-                    render={<Link href={`/admin-dashboard/tenants?search=${user.tenant.subdomain}`} />}
+                    render={<Link href={`/system-admin/tenants?search=${user.tenant.subdomain}`} />}
                   >
                     <ExternalLink className="size-4 opacity-40 hover:opacity-100" />
                   </Button>

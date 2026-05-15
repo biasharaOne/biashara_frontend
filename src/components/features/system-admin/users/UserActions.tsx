@@ -84,7 +84,7 @@ export function UserActions({ user, onViewDetails, onMigrateRole }: UserActionsP
 
           <DropdownMenuItem 
             className="gap-3 py-2.5 rounded-lg"
-            render={<Link href={`/admin-dashboard/system/logs?user_id=${user.id}`} />}
+            render={<Link href={`/system-admin/system/logs?user_id=${user.id}`} />}
           >
             <History className="size-4 text-emerald-500" />
             <div className="flex flex-col">

@@ -85,7 +85,7 @@ export function TenantDetailSheet({ tenant, open, onOpenChange }: TenantDetailSh
                 variant="outline" 
                 className="rounded-xl gap-2 h-11" 
                 nativeButton={false}
-                render={<Link href={`/admin-dashboard/system/logs?tenant_id=${tenant.id}`} />}
+                render={<Link href={`/system-admin/system/logs?tenant_id=${tenant.id}`} />}
               >
                 <Activity className="size-4 text-emerald-500" />
                 View Audit Logs

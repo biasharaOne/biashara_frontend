@@ -55,12 +55,13 @@ const fetchTenants = async (filters: TenantFilters): Promise<TenantsResponse> =>
   return response.data;
 };
 
-export const useTenants = (filters: TenantFilters) => {
-  return useQuery({
+export const useTenants = (filters: TenantFilters, options: any = {}) => {
+  return useQuery<TenantsResponse>({
     queryKey: ['tenants', filters],
     queryFn: () => fetchTenants(filters),
-    placeholderData: (previousData) => previousData,
-    staleTime: 10000,
+    placeholderData: (previousData: any) => previousData,
+    staleTime: 5000,
+    ...options
   });
 };
 

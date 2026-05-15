@@ -78,7 +78,7 @@
       "intro": "En accédant ou en utilisant Boutika, vous acceptez d'être lié par ces Conditions d'Utilisation.",
       "section1": {
         "title": "1. Utilisation du Service",
-        "content": "Vous êtes responsable du maintien de la confidentialité de votre compte et de votre mot de passe. Vous acceptez d'assumer la responsabilité de toutes les activités qui se produisent sous votre compte."
+        "content": "Vous êtes responsable du maintien de la confidentialité de votre compte et de votre mot de passe. Vous acceptez d'assumer la responsabilité de toutes les activités que vous effectuez sous votre compte."
       },
       "section2": {
         "title": "2. Propriété Intellectuelle",
@@ -175,6 +175,22 @@
         "back": "Retour",
         "finish": "Terminer l'Installation"
       }
+    },
+    "forcePasswordChange": {
+      "title": "Mise à jour de sécurité requise",
+      "description": "Votre compte a été signalé pour une mise à jour de sécurité obligatoire. Veuillez définir un nouveau mot de passe sécurisé pour continuer à accéder à votre tableau de bord.",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmNewPassword": "Confirmer le nouveau mot de passe",
+      "submitButton": "Mettre à jour & Continuer",
+      "processing": "Sécurisation du compte...",
+      "successTitle": "Sécurité validée !",
+      "successDescription": "Votre mot de passe a été mis à jour avec succès. Vous avez maintenant un accès complet à la plateforme.",
+      "successMessage": "Mot de passe mis à jour avec succès.",
+      "errorMessage": "Échec de la mise à jour du mot de passe. Veuillez vérifier votre mot de passe actuel et réessayer.",
+      "passwordMismatch": "Les nouveaux mots de passe ne correspondent pas.",
+      "redirecting": "Redirection vers votre tableau de bord...",
+      "securityNotice": "Il s'agit d'une application à l'échelle de la plateforme. Votre session sera re-validée lors de la soumission."
     }
   },
   "SystemAdminSidebar": {
@@ -336,10 +352,179 @@
         "currency": "Devise de Base"
       }
     }
+  },
+  "Users": {
+    "title": "Gestion Globale des Utilisateurs",
+    "description": "Surveillance des utilisateurs inter-locataires, contrôle des sessions et outils administratifs.",
+    "stats": {
+      "total": "Total Utilisateurs",
+      "activeToday": "Actif (24h)",
+      "pending": "En attente de vérification",
+      "staff": "Admins Staff"
+    },
+    "filters": {
+      "search": "Rechercher par nom ou email...",
+      "role": "Filtrer par Rôle",
+      "tenant": "Filtrer par Locataire",
+      "plan": "Filtrer par Plan",
+      "status": "Statut",
+      "allPlans": "Tous les Plans",
+      "activeOnly": "Actifs Uniquement",
+      "deactivatedOnly": "Désactivés Uniquement",
+      "reset": "Réinitialiser les Filtres"
+    },
+    "table": {
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "organization": "Organisation",
+      "status": "Statut",
+      "lastLogin": "Dernière Connexion",
+      "joined": "Rejoint le",
+      "actions": "Actions"
+    },
+    "actions": {
+      "impersonate": "Impersonner l'Utilisateur",
+      "verify": "Vérifier l'Email",
+      "resetPassword": "Réinitialiser le Mot de Passe",
+      "forcePasswordChange": "Forcer le Changement de Mot de Passe",
+      "killSessions": "Tuer Toutes les Sessions",
+      "migrateRole": "Migrer le Rôle",
+      "deactivate": "Désactiver le Compte",
+      "activate": "Activer le Compte",
+      "viewAudit": "Voir la Piste d'Audit",
+      "exportCsv": "Exporter en CSV",
+      "confirmKill": "Êtes-vous sûr de vouloir révoquer toutes les sessions actives pour cet utilisateur ? Il sera instantanément déconnecté de tous les appareils.",
+      "confirmDeactivate": "Êtes-vous sûr de vouloir désactiver ce compte ? Cela bloquera tout accès à la plateforme."
+    },
+    "roles": {
+      "OWNER": "Propriétaire d'Entreprise",
+      "ADMIN": "Admin Plateforme",
+      "STAFF": "Personnel d'Entreprise",
+      "CUSTOMER": "Client"
+    }
+  },
+  "Billing": {
+    "plans": {
+      "title": "Plans d'Abonnement",
+      "description": "Définissez et gérez les niveaux de prix, les quotas de ressources et les fonctionnalités de la plateforme.",
+      "addNew": "Ajouter un Plan",
+      "searchPlaceholder": "Rechercher des plans...",
+      "noPlansFound": "Aucun plan trouvé",
+      "tryAdjustingSearch": "Essayez d'ajuster votre recherche ou vos filtres.",
+      "actions": "Actions",
+      "editPlan": "Modifier le Plan",
+      "viewPlan": "Voir le Plan",
+      "archivePlan": "Archiver le Plan",
+      "restorePlan": "Restaurer le Plan",
+      "viewTenants": "Voir les Locataires",
+      "viewUsers": "Voir les Utilisateurs",
+      "maxUsers": "Utilisateurs Max",
+      "products": "Produits",
+      "activeSubscribers": "abonnés actifs",
+      "slugLockedNotice": "Le slug ne peut pas être modifié pour les plans avec des abonnés actifs",
+      "filters": "Filtres",
+      "status": "Statut",
+      "all": "Tous",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "enabled": "Activé",
+      "disabled": "Désactivé",
+      "archived": "Archivé",
+      "archiveConfirmTitle": "Archiver le Plan ?",
+      "archiveConfirmDescription": "Cela masquera le plan pour les nouveaux abonnés. Les abonnés existants ne seront pas affectés.",
+      "restoreConfirmTitle": "Restaurer le Plan ?",
+      "restoreConfirmDescription": "Cela rendra le plan à nouveau disponible pour les nouveaux abonnements.",
+      "cascadeWarning": "Attention : Ce plan a {count} abonnés actifs. L'archiver entraînera leur migration immédiate vers le Plan Gratuit. Cette action ne peut pas être annulée.",
+      "cancel": "Annuler",
+      "clearAll": "Effacer les Filtres",
+      "month": "mo",
+      "form": {
+        "basicInfo": "Informations de Base",
+        "pricing": "Prix & Essai",
+        "quotas": "Quotas de Ressources",
+        "features": "Modules & Fonctionnalités",
+        "visibility": "Visibilité & Gouvernance",
+        "name": "Nom du Plan",
+        "slug": "Slug",
+        "description": "Description",
+        "priceMonthly": "Prix Mensuel",
+        "priceYearly": "Prix Annuel",
+        "currency": "Devise",
+        "trialDays": "Jours d'Essai",
+        "isPublic": "Plan Public",
+        "isActive": "Statut Actif",
+        "publicDesc": "Visible par les nouveaux clients lors de l'inscription.",
+        "activeDesc": "Le plan est actuellement disponible dans le système."
+      }
+    }
+  },
+  "Subscriptions": {
+    "title": "Gestion des Abonnements",
+    "description": "Surveillez les plans actifs, validez les paiements manuels et traitez les demandes de mise à niveau des locataires.",
+    "stats": {
+      "active": "Abonnés Actifs",
+      "pending": "Mises à Niveau en Attente",
+      "pastDue": "Paiements en Retard",
+      "revenue": "MRR (Manuel)"
+    },
+    "tabs": {
+      "active": "Abonnements Actifs",
+      "requests": "Demandes de Mise à Niveau"
+    },
+    "table": {
+      "tenant": "Organisation",
+      "plan": "Plan Actuel",
+      "status": "Statut",
+      "expiry": "Expire le",
+      "actions": "Actions",
+      "oldPlan": "Ancien Plan",
+      "newPlan": "Plan Demandé",
+      "requestedAt": "Demandé le"
+    },
+    "status": {
+      "ACTIVE": "Actif",
+      "TRIALING": "Essai",
+      "PAST_DUE": "En Retard",
+      "SUSPENDED": "Suspendu",
+      "PENDING": "En Attente",
+      "APPROVED": "Approuvé",
+      "REJECTED": "Rejeté"
+    },
+    "actions": {
+      "validate": "Valider le Paiement",
+      "block": "Bloquer l'Accès",
+      "unblock": "Débloquer l'Accès",
+      "history": "Historique des Paiements",
+      "approve": "Approuver la Mise à Niveau",
+      "reject": "Rejeter la Demande",
+      "viewDetails": "Voir Détails"
+    },
+    "validation": {
+      "title": "Validation Manuelle du Paiement",
+      "description": "Enregistrez un paiement manuel pour activer ou prolonger un abonnement.",
+      "amount": "Montant Reçu",
+      "method": "Méthode de Paiement",
+      "reference": "Référence de Transaction",
+      "days": "Prolongation (Jours)",
+      "notes": "Notes Internes",
+      "methods": {
+        "BANK_TRANSFER": "Virement Bancaire",
+        "CASH": "Espèces",
+        "MOBILE_MONEY": "Mobile Money",
+        "OTHER": "Autre"
+      }
+    },
+    "history": {
+      "title": "Historique des Paiements",
+      "description": "Paiements manuels historiques pour {tenant}.",
+      "noPayments": "Aucun enregistrement de paiement trouvé pour cet abonnement."
+    },
+    "upgrade": {
+      "approveTitle": "Approuver la Demande de Mise à Niveau",
+      "approveDescription": "La confirmation de cette demande mettra immédiatement à jour le plan de l'organisation et de tout son personnel.",
+      "rejectTitle": "Rejeter la Demande de Mise à Niveau",
+      "rejectDescription": "Veuillez fournir une raison pour le rejet de cette demande de mise à niveau."
+    },
+    "cancel": "Annuler"
   }
 }
-
-
-
-
-

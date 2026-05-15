@@ -17,7 +17,7 @@ export function NavBreadcrumbs() {
   const pathname = usePathname();
   const t = useTranslations('SystemAdminSidebar');
 
-  // Strip locale prefix from pathname (e.g., /en/admin-dashboard -> /admin-dashboard)
+  // Strip locale prefix from pathname (e.g., /en/system-admin -> /system-admin)
   const segments = pathname.split('/').filter(Boolean).slice(1);
 
   if (segments.length === 0) return null;
@@ -26,7 +26,7 @@ export function NavBreadcrumbs() {
     <Breadcrumb className="hidden md:flex">
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<Link href="/admin-dashboard" />}>
+          <BreadcrumbLink render={<Link href="/system-admin" />}>
             {t('dashboard')}
           </BreadcrumbLink>
         </BreadcrumbItem>

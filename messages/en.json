@@ -225,7 +225,20 @@
     "notifications": "Notifications",
     "markAllRead": "Mark all as read",
     "noNotifications": "No unread notifications",
-    "profileSettings": "Profile Settings"
+    "profileSettings": "Profile Settings",
+    "adminMode": "Admin Mode",
+    "systemConsole": "System Console",
+    "overviewDesc": "Main overview & orchestration",
+    "healthDesc": "Real-time telemetry & nodes",
+    "nodes": "Node Management",
+    "tenantsDesc": "Organization Registry",
+    "usersDesc": "Global User Directory",
+    "provisionDesc": "Provision New Tenant",
+    "billingDesc": "Billing & Economics",
+    "plansDesc": "Revenue Tiers",
+    "subscriptionsDesc": "Active Subscriptions",
+    "infraDesc": "Infrastructure",
+    "logsDesc": "Global Audit Trail"
   },
   "SystemHealth": {
     "title": "System Health",
@@ -366,7 +379,9 @@
       "search": "Search by name or email...",
       "role": "Filter by Role",
       "tenant": "Filter by Tenant",
+      "plan": "Filter by Plan",
       "status": "Status",
+      "allPlans": "All Plans",
       "activeOnly": "Active Only",
       "deactivatedOnly": "Deactivated Only",
       "reset": "Reset Filters"
@@ -400,5 +415,129 @@
       "STAFF": "Business Staff",
       "CUSTOMER": "Customer"
     }
+  },
+  "Billing": {
+    "plans": {
+      "title": "Subscription Plans",
+      "description": "Define and manage pricing tiers, quotas, and feature flags.",
+      "addNew": "New Plan",
+      "searchPlaceholder": "Search by name or slug...",
+      "noPlansFound": "No plans found",
+      "tryAdjustingSearch": "Try adjusting your search filters.",
+      "actions": "Actions",
+      "editPlan": "Edit Plan",
+      "viewPlan": "View Plan",
+      "archivePlan": "Archive Plan",
+      "restorePlan": "Restore Plan",
+      "viewTenants": "View Tenants",
+      "viewUsers": "View Users",
+      "maxUsers": "Max Users",
+      "products": "Products",
+      "activeSubscribers": "active subscribers",
+      "slugLockedNotice": "Slug cannot be changed for plans with active subscribers",
+      "filters": "Filters",
+      "status": "Status",
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "archived": "Archived",
+      "archiveConfirmTitle": "Archive Plan?",
+      "archiveConfirmDescription": "This will hide the plan from new subscribers. Existing subscribers will not be affected.",
+      "restoreConfirmTitle": "Restore Plan?",
+      "restoreConfirmDescription": "This will make the plan available for new subscriptions again.",
+      "cascadeWarning": "Warning: This plan has {count} active subscribers. Archiving it will immediately migrate all of them to the Free Plan. This action cannot be undone.",
+      "cancel": "Cancel",
+      "clearAll": "Clear Filters",
+      "month": "mo",
+      "form": {
+        "basicInfo": "Basic Information",
+        "pricing": "Pricing & Trial",
+        "quotas": "Resource Quotas",
+        "features": "Feature Flags",
+        "visibility": "Visibility & Governance",
+        "name": "Plan Name",
+        "slug": "Slug",
+        "description": "Description",
+        "priceMonthly": "Monthly Price",
+        "priceYearly": "Yearly Price",
+        "currency": "Currency",
+        "trialDays": "Trial Period (Days)",
+        "isPublic": "Public Visibility",
+        "isActive": "Active Status",
+        "publicDesc": "Visible on the public pricing page",
+        "activeDesc": "Available for new subscriptions"
+      }
+    }
+  },
+  "Subscriptions": {
+    "title": "Subscription Management",
+    "description": "Monitor active plans, validate manual payments, and process tenant upgrade requests.",
+    "stats": {
+      "active": "Active Subscribers",
+      "pending": "Pending Upgrades",
+      "pastDue": "Past Due",
+      "revenue": "MRR (Manual)"
+    },
+    "tabs": {
+      "active": "Active Subscriptions",
+      "requests": "Upgrade Requests"
+    },
+    "table": {
+      "tenant": "Organization",
+      "plan": "Current Plan",
+      "status": "Status",
+      "expiry": "Expires At",
+      "actions": "Actions",
+      "oldPlan": "Old Plan",
+      "newPlan": "Requested Plan",
+      "requestedAt": "Requested At"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "TRIALING": "Trialing",
+      "PAST_DUE": "Past Due",
+      "SUSPENDED": "Suspended",
+      "PENDING": "Pending Approval",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "actions": {
+      "validate": "Validate Payment",
+      "block": "Block Access",
+      "unblock": "Unblock Access",
+      "history": "Payment History",
+      "approve": "Approve Upgrade",
+      "reject": "Reject Request",
+      "viewDetails": "View Details"
+    },
+    "validation": {
+      "title": "Manual Payment Validation",
+      "description": "Record a manual payment to activate or extend a subscription.",
+      "amount": "Amount Received",
+      "method": "Payment Method",
+      "reference": "Transaction Reference",
+      "days": "Extension (Days)",
+      "notes": "Internal Notes",
+      "methods": {
+        "BANK_TRANSFER": "Bank Transfer",
+        "CASH": "Cash",
+        "MOBILE_MONEY": "Mobile Money",
+        "OTHER": "Other"
+      }
+    },
+    "history": {
+      "title": "Payment History",
+      "description": "Historical manual payments for {tenant}.",
+      "noPayments": "No payment records found for this subscription."
+    },
+    "upgrade": {
+      "approveTitle": "Approve Upgrade Request",
+      "approveDescription": "Confirming this request will immediately upgrade the organization's plan and all its staff members.",
+      "rejectTitle": "Reject Upgrade Request",
+      "rejectDescription": "Please provide a reason for rejecting this upgrade request."
+    },
+    "cancel": "Cancel"
   }
 }

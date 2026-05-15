@@ -177,14 +177,14 @@ export default function CreateTenantPage() {
 
           <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Button 
-              onClick={() => router.push('/admin-dashboard/tenants')} 
+              onClick={() => router.push('/system-admin/tenants')} 
               className="h-12 rounded-full font-bold order-2 sm:order-1"
               variant="outline"
             >
               Back to List
             </Button>
             <Button 
-              onClick={() => router.push(`/admin-dashboard/system/logs?tenant_id=${createdTenant.id}`)} 
+              onClick={() => router.push(`/system-admin/system/logs?tenant_id=${createdTenant.id}`)} 
               className="h-12 rounded-full font-bold order-1 sm:order-2 gap-2 shadow-lg shadow-primary/20"
             >
               <Activity className="size-4" />

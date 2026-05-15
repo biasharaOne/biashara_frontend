@@ -33,12 +33,13 @@ const fetchSystemHealth = async (): Promise<SystemHealthData> => {
   }
 };
 
-export const useSystemHealth = () => {
-  return useQuery({
+export const useSystemHealth = (options: any = {}) => {
+  return useQuery<SystemHealthData>({
     queryKey: ['system-health'],
     queryFn: fetchSystemHealth,
     refetchInterval: 30000,
     staleTime: 10000,
+    ...options
   });
 };
 

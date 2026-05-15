@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { Search, RotateCcw, UserCircle, Store, Shield } from 'lucide-react';
+import { Search, RotateCcw, UserCircle, Store, Shield, CreditCard } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/select';
 import { UserFilters } from '@/hooks/useUsers';
 import { useTenants } from '@/hooks/useTenants';
+import { usePlans } from '@/hooks/usePlans';
 
 interface UsersFiltersProps {
   filters: UserFilters;
@@ -25,8 +26,9 @@ export function UsersFilters({ filters, onFilterChange, onReset }: UsersFiltersP
   const t = useTranslations('Users.filters');
   const tr = useTranslations('Users.roles');
   
-  // Fetch tenants for the organization filter
+  // Fetch tenants and plans for filters
   const { data: tenantsData } = useTenants({ page: 1 });
+  const { plans: plansData } = usePlans({ is_deleted: false });
 
   return (
     <div className="flex flex-col gap-6 p-6 rounded-2xl border bg-card/50 shadow-sm backdrop-blur-sm">
@@ -41,7 +43,7 @@ export function UsersFilters({ filters, onFilterChange, onReset }: UsersFiltersP
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
         {/* Role Filter */}
         <div className="space-y-1.5">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
@@ -94,6 +96,36 @@ export function UsersFilters({ filters, onFilterChange, onReset }: UsersFiltersP
                 {tenantsData?.results?.map((tenant) => (
                   <SelectItem key={tenant.id} value={tenant.id}>
                     {tenant.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {/* Plan Filter */}
+        <div className="space-y-1.5">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">
+            {t('plan')}
+          </label>
+          <div className="relative">
+            <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground z-10" />
+            <Select 
+              value={filters.plan_id || 'all'} 
+              onValueChange={(val) => onFilterChange({ 
+                ...filters, 
+                plan_id: (!val || val === 'all') ? undefined : val, 
+                page: 1 
+              })}
+            >
+              <SelectTrigger className="w-full h-10 bg-background/50 border-muted-foreground/20 rounded-xl pl-9">
+                <SelectValue placeholder={t('plan')} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t('allPlans')}</SelectItem>
+                {plansData?.map((plan: any) => (
+                  <SelectItem key={plan.id} value={plan.id}>
+                    {plan.name}
                   </SelectItem>
                 ))}
               </SelectContent>

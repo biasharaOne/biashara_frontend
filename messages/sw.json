@@ -61,7 +61,7 @@
       "intro": "Katika Boutika, tunachukua faragha yako kwa uzito. Sera hii inaelezea jinsi tunavyokusanya, kutumia, na kushughulikia habari zako unapotumia jukwaa letu.",
       "section1": {
         "title": "1. Ukusanyaji wa Habari",
-        "content": "Tunakusanya habari unazotupatia moja kwa moja, kama vile unapofungua akaunti, kusasisha wasifu wako, au kuwasiliana nasi. Hii inaweza kujumuisha barua pepe yako, jina la biashara, na data ya matumizi."
+        "content": "Tunakusanya habari unazotupatia moja kwa umoja, kama vile unapofungua akaunti, kusasisha wasifu wako, au kuwasiliana nasi. Hii inaweza kujumuisha barua pepe yako, jina la biashara, na data ya matumizi."
       },
       "section2": {
         "title": "2. Matumizi ya Data",
@@ -166,6 +166,22 @@
         "back": "Rudi Nyuma",
         "finish": "Kamilisha Usanidi"
       }
+    },
+    "forcePasswordChange": {
+      "title": "Sasisho la Usalama Linahitajika",
+      "description": "Akaunti yako imewekwa alama kwa sasisho la lazima la usalama. Tafadhali weka nywila mpya ili kuendelea kutumia dashibodi yako.",
+      "currentPassword": "Nywila ya Sasa",
+      "newPassword": "Nywila Mpya",
+      "confirmNewPassword": "Thibitisha Nywila Mpya",
+      "submitButton": "Sasisha na Uendelee",
+      "processing": "Kulinda akaunti...",
+      "successTitle": "Usalama Umethibitishwa!",
+      "successDescription": "Nywila yako imesasishwa kwa mafanikio. Sasa una ufikiaji kamili wa jukwaa.",
+      "successMessage": "Nywila imesasishwa kwa mafanikio.",
+      "errorMessage": "Imeshindwa kusasisha nywila. Tafadhali angalia nywila yako ya sasa na ujaribu tena.",
+      "passwordMismatch": "Nywila mpya hazilingani.",
+      "redirecting": "Inakupeleka kwenye dashibodi yako...",
+      "securityNotice": "Hii ni hatua ya usalama ya mfumo mzima. Kipindi chako kitathibitishwa tena baada ya kutuma."
     }
   },
   "SystemAdminSidebar": {
@@ -327,10 +343,179 @@
         "currency": "Sarafu ya Msingi"
       }
     }
+  },
+  "Users": {
+    "title": "Usimamizi wa Watumiaji wa Dunia",
+    "description": "Usimamizi wa watumiaji wa wapangaji wote, udhibiti wa vipindi, na zana za usimamizi.",
+    "stats": {
+      "total": "Jumla ya Watumiaji",
+      "activeToday": "Amilifu (24h)",
+      "pending": "Inasubiri Uhakiki",
+      "staff": "Wasimamizi wa Staff"
+    },
+    "filters": {
+      "search": "Tafuta kwa jina au barua pepe...",
+      "role": "Chuja kwa Jukumu",
+      "tenant": "Chuja kwa Mpangaji",
+      "plan": "Chuja kwa Mpango",
+      "status": "Hali",
+      "allPlans": "Mipango Yote",
+      "activeOnly": "Amilifu Pekee",
+      "deactivatedOnly": "Zilizozimwa Pekee",
+      "reset": "Anza Upya Vichujio"
+    },
+    "table": {
+      "user": "Mtumiaji",
+      "role": "Jukumu",
+      "organization": "Shirika",
+      "status": "Hali",
+      "lastLogin": "Kuingia Mwisho",
+      "joined": "Alijiunga",
+      "actions": "Vitendo"
+    },
+    "actions": {
+      "impersonate": "Iga Mtumiaji",
+      "verify": "Hakiki Barua Pepe",
+      "resetPassword": "Rudisha Nywila",
+      "forcePasswordChange": "Lazimisha Badiliko la Nywila",
+      "killSessions": "Funga Vipindi Vyote",
+      "migrateRole": "Hamisha Jukumu",
+      "deactivate": "Zima Akaunti",
+      "activate": "Amilisha Akaunti",
+      "viewAudit": "Angalia Kumbukumbu za Ukaguzi",
+      "exportCsv": "Hamisha kwenda CSV",
+      "confirmKill": "Je, una uhakika unataka kufunga vipindi vyote amilifu vya mtumiaji huyu? Watatolewa mara moja kwenye vifaa vyote.",
+      "confirmDeactivate": "Je, una uhakika unataka kuzima akaunti hii? Hii itazuia ufikiaji wote kwenye jukwaa."
+    },
+    "roles": {
+      "OWNER": "Mmiliki wa Biashara",
+      "ADMIN": "Msimamizi wa Jukwaa",
+      "STAFF": "Mfanyakazi wa Biashara",
+      "CUSTOMER": "Mteja"
+    }
+  },
+  "Billing": {
+    "plans": {
+      "title": "Mipango ya Usajili",
+      "description": "Sanidi na udhibiti viwango vya bei, upungufu wa rasilimali na vipengele vya jukwaa.",
+      "addNew": "Ongeza Mpango",
+      "searchPlaceholder": "Tafuta mipango...",
+      "noPlansFound": "Hakuna mipango iliyopatikana",
+      "tryAdjustingSearch": "Jaribu kurekebisha utafutaji wako au vichujio.",
+      "actions": "Vitendo",
+      "editPlan": "Badilisha Mpango",
+      "viewPlan": "Angalia Mpango",
+      "archivePlan": "Hifadhi Mpango",
+      "restorePlan": "Rejesha Mpango",
+      "viewTenants": "Angalia Wapangaji",
+      "viewUsers": "Angalia Watumiaji",
+      "maxUsers": "Watumiaji Max",
+      "products": "Bidhaa",
+      "activeSubscribers": "wasajili amilifu",
+      "slugLockedNotice": "Slug haiwezi kubadilishwa kwa mipango yenye wasajili amilifu",
+      "filters": "Vichujio",
+      "status": "Hali",
+      "all": "Zote",
+      "active": "Amilifu",
+      "inactive": "Isiyoamilifu",
+      "enabled": "Imewezeshwa",
+      "disabled": "Imezimwa",
+      "archived": "Iliyoratibiwa",
+      "archiveConfirmTitle": "Hifadhi Mpango?",
+      "archiveConfirmDescription": "Hii itaficha mpango kwa wasajili wapya. Wasajili wa sasa hawataathirika.",
+      "restoreConfirmTitle": "Rejesha Mpango?",
+      "restoreConfirmDescription": "Hii itafanya mpango upatikane tena kwa usajili mpya.",
+      "cascadeWarning": "Onyo: Mpango huu una wasajili amilifu {count}. Kuuhifadhi kutawahamisha wote mara moja kwenye Mpango wa Bure. Hatua hii haiwezi kutenguliwa.",
+      "cancel": "Ghairi",
+      "clearAll": "Futa Vichujio",
+      "month": "mwezi",
+      "form": {
+        "basicInfo": "Habari za Msingi",
+        "pricing": "Bei na Jaribio",
+        "quotas": "Viwango vya Rasilimali",
+        "features": "Moduli na Vipengele",
+        "visibility": "Uonekano na Utawala",
+        "name": "Jina la Mpango",
+        "slug": "Slug",
+        "description": "Maelezo",
+        "priceMonthly": "Bei ya Mwezi",
+        "priceYearly": "Bei ya Mwaka",
+        "currency": "Sarafu",
+        "trialDays": "Siku za Jaribio",
+        "isPublic": "Mpango wa Umma",
+        "isActive": "Hali Amilifu",
+        "publicDesc": "Inaonekana kwa wateja wapya wakati wa usajili.",
+        "activeDesc": "Mpango kwa sasa unapatikana katika mfumo."
+      }
+    }
+  },
+  "Subscriptions": {
+    "title": "Usimamizi wa Usajili",
+    "description": "Fuatilia mipango amilifu, hakiki malipo ya mwongozo, na shughulikia maombi ya uboreshaji wa wapangaji.",
+    "stats": {
+      "active": "Wasajili Amilifu",
+      "pending": "Uboreshaji Unaosubiri",
+      "pastDue": "Malipo Yaliyochelewa",
+      "revenue": "MRR (Mwongozo)"
+    },
+    "tabs": {
+      "active": "Usajili Amilifu",
+      "requests": "Maombi ya Uboreshaji"
+    },
+    "table": {
+      "tenant": "Shirika",
+      "plan": "Mpango wa Sasa",
+      "status": "Hali",
+      "expiry": "Inaisha Tarehe",
+      "actions": "Vitendo",
+      "oldPlan": "Mpango wa Zamani",
+      "newPlan": "Mpango Uliombwa",
+      "requestedAt": "Iliombwa Tarehe"
+    },
+    "status": {
+      "ACTIVE": "Amilifu",
+      "TRIALING": "Jaribio",
+      "PAST_DUE": "Iliyochelewa",
+      "SUSPENDED": "Imesimamishwa",
+      "PENDING": "Inasubiri",
+      "APPROVED": "Iliidhinishwa",
+      "REJECTED": "Ilikataliwa"
+    },
+    "actions": {
+      "validate": "Hakiki Malipo",
+      "block": "Zuia Ufikiaji",
+      "unblock": "Ruhusu Ufikiaji",
+      "history": "Historia ya Malipo",
+      "approve": "Idhinisha Uboreshaji",
+      "reject": "Kataa Ombi",
+      "viewDetails": "Angalia Maelezo"
+    },
+    "validation": {
+      "title": "Uhakiki wa Malipo ya Mwongozo",
+      "description": "Rekodi malipo ya mwongozo ili kuamsha au kurefusha usajili.",
+      "amount": "Kiasi Kilichopokelewa",
+      "method": "Njia ya Malipo",
+      "reference": "Rejea ya Muamala",
+      "days": "Ugani (Siku)",
+      "notes": "Maelezo ya Ndani",
+      "methods": {
+        "BANK_TRANSFER": "Uhamisho wa Benki",
+        "CASH": "Pesa Taslimu",
+        "MOBILE_MONEY": "Pesa ya Simu",
+        "OTHER": "Nyingine"
+      }
+    },
+    "history": {
+      "title": "Historia ya Malipo",
+      "description": "Malipo ya kihistoria ya mwongozo kwa ajili ya {tenant}.",
+      "noPayments": "Hakuna rekodi za malipo zilizopatikana kwa usajili huu."
+    },
+    "upgrade": {
+      "approveTitle": "Idhinisha Ombi la Uboreshaji",
+      "approveDescription": "Kuthibitisha ombi hili kutaboresha mara moja mpango wa shirika na wafanyakazi wake wote.",
+      "rejectTitle": "Kataa Ombi la Uboreshaji",
+      "rejectDescription": "Tafadhali toa sababu ya kukataa ombi hili la uboreshaji."
+    },
+    "cancel": "Ghairi"
   }
 }
-
-
-
-
-

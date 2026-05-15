@@ -39,6 +39,7 @@ export interface UserFilters {
   search?: string;
   role?: string;
   tenant_id?: string;
+  plan_id?: string;
   is_active?: boolean;
   page?: number;
 }
@@ -48,6 +49,7 @@ const fetchUsers = async (filters: UserFilters): Promise<UsersResponse> => {
   if (filters.search) params.append('search', filters.search);
   if (filters.role) params.append('role', filters.role);
   if (filters.tenant_id) params.append('tenant_id', filters.tenant_id);
+  if (filters.plan_id) params.append('plan_id', filters.plan_id);
   if (filters.is_active !== undefined) params.append('is_active', filters.is_active.toString());
   if (filters.page) params.append('page', filters.page.toString());
 

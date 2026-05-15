@@ -8,7 +8,8 @@ import {
   CreditCard, 
   Receipt, 
   Activity, 
-  ShieldCheck 
+  ShieldCheck,
+  Settings
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
@@ -29,28 +30,34 @@ import {
 export function NavGroups() {
   const t = useTranslations('SystemAdminSidebar');
   const pathname = usePathname();
-  const { data: healthData } = useSystemHealth();
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const { data: healthData } = useSystemHealth({ enabled: isMounted });
   
   // Fetch latest critical logs to determine badge status
-  const { data: logData } = useAuditLogs({ page: 1 });
+  const { data: logData } = useAuditLogs({ page: 1 }, { enabled: isMounted });
 
   // Fetch tenant count for dynamic badge
-  const { data: tenantData } = useTenants({ page: 1 });
+  const { data: tenantData } = useTenants({ page: 1 }, { enabled: isMounted });
 
   const isHealthy = healthData?.status === 'healthy';
-  const healthBadge = {
+  const healthBadge = isMounted && healthData ? {
     text: isHealthy ? 'OK' : 'DEG',
     variant: (isHealthy ? 'default' : 'destructive') as 'default' | 'destructive' | 'secondary'
-  };
+  } : undefined;
 
-  const tenantsBadge = tenantData?.count ? {
+  const tenantsBadge = isMounted && tenantData?.count ? {
     text: tenantData.count.toString(),
     variant: 'secondary' as const
   } : undefined;
 
   // Determine Log Badge based on severity of latest records
-  const criticalCount = logData?.results.filter(l => l.severity === 'CRITICAL').length || 0;
-  const warningCount = logData?.results.filter(l => l.severity === 'WARNING').length || 0;
+  const criticalCount = isMounted ? logData?.results.filter(l => l.severity === 'CRITICAL').length || 0 : 0;
+  const warningCount = isMounted ? logData?.results.filter(l => l.severity === 'WARNING').length || 0 : 0;
 
   const logsBadge = criticalCount > 0 
     ? { text: 'CRIT', variant: 'destructive' as const }
@@ -59,20 +66,35 @@ export function NavGroups() {
     : undefined;
 
   const isItemActive = (itemUrl: string) => {
-    if (itemUrl === '/admin-dashboard' && pathname === '/admin-dashboard') {
+    if (itemUrl === '/system-admin' && pathname === '/system-admin') {
       return true;
     }
-    return pathname.startsWith(itemUrl) && itemUrl !== '/admin-dashboard';
+    return pathname.startsWith(itemUrl) && itemUrl !== '/system-admin';
   };
 
-  const groups = [
+  interface NavItem {
+    title: string;
+    icon: any;
+    url: string;
+    badge?: {
+      text: string;
+      variant: 'default' | 'destructive' | 'secondary';
+    };
+  }
+
+  interface NavGroup {
+    label: string;
+    items: NavItem[];
+  }
+
+  const groups: NavGroup[] = [
     {
       label: t('dashboard'),
       items: [
         {
           title: t('overview'),
           icon: LayoutDashboard,
-          url: '/admin-dashboard',
+          url: '/system-admin',
         },
       ],
     },
@@ -82,13 +104,13 @@ export function NavGroups() {
         {
           title: t('tenants'),
           icon: Store,
-          url: '/admin-dashboard/tenants',
+          url: '/system-admin/tenants',
           badge: tenantsBadge,
         },
         {
           title: t('users'),
           icon: Users,
-          url: '/admin-dashboard/users',
+          url: '/system-admin/users',
         },
       ],
     },
@@ -98,12 +120,12 @@ export function NavGroups() {
         {
           title: t('plans'),
           icon: CreditCard,
-          url: '/admin/billing/plans',
+          url: '/system-admin/billing/plans',
         },
         {
           title: t('subscriptions'),
           icon: Receipt,
-          url: '/admin/billing/subscriptions',
+          url: '/system-admin/billing/subscriptions',
           badge: { text: 'New', variant: 'secondary' as const },
         },
       ],
@@ -114,14 +136,24 @@ export function NavGroups() {
         {
           title: t('health'),
           icon: Activity,
-          url: '/admin-dashboard/system/health',
+          url: '/system-admin/system/health',
           badge: healthBadge,
         },
         {
           title: t('logs'),
           icon: ShieldCheck,
-          url: '/admin-dashboard/system/logs',
+          url: '/system-admin/system/logs',
           badge: logsBadge,
+        },
+      ],
+    },
+    {
+      label: 'Governance',
+      items: [
+        {
+          title: 'Platform Settings',
+          icon: Settings,
+          url: '/system-admin/settings',
         },
       ],
     },

@@ -26,6 +26,7 @@ export function UsersDashboard() {
     search: searchParams.get('search') || undefined,
     role: searchParams.get('role') || undefined,
     tenant_id: searchParams.get('tenant_id') || undefined,
+    plan_id: searchParams.get('plan_id') || undefined,
     is_active: searchParams.get('is_active') === 'true' ? true : searchParams.get('is_active') === 'false' ? false : undefined
   });
   const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
@@ -63,6 +64,7 @@ export function UsersDashboard() {
     if (filters.search) params.append('search', filters.search);
     if (filters.role) params.append('role', filters.role);
     if (filters.tenant_id) params.append('tenant_id', filters.tenant_id);
+    if (filters.plan_id) params.append('plan_id', filters.plan_id);
     if (filters.is_active !== undefined) params.append('is_active', filters.is_active.toString());
 
     const exportUrl = `${getApiUrl('platform-admin/users/export/')}?${params.toString()}`;

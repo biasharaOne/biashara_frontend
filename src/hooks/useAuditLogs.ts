@@ -58,11 +58,12 @@ const fetchAuditLogs = async (filters: AuditLogFilters): Promise<AuditLogsRespon
   return response.data;
 };
 
-export const useAuditLogs = (filters: AuditLogFilters) => {
-  return useQuery({
+export const useAuditLogs = (filters: AuditLogFilters, options: any = {}) => {
+  return useQuery<AuditLogsResponse>({
     queryKey: ['audit-logs', filters],
     queryFn: () => fetchAuditLogs(filters),
-    placeholderData: (previousData) => previousData,
+    placeholderData: (previousData: any) => previousData,
     staleTime: 5000,
+    ...options
   });
 };

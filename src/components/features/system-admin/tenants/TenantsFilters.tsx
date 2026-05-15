@@ -112,6 +112,7 @@ export function TenantsFilters({ filters, onFilterChange, onReset }: TenantsFilt
             <SelectContent>
               <SelectItem value="all">All Plans</SelectItem>
               <SelectItem value="free">Free</SelectItem>
+              <SelectItem value="pro">Pro</SelectItem>
               <SelectItem value="basic">Basic</SelectItem>
               <SelectItem value="premium">Premium</SelectItem>
               <SelectItem value="enterprise">Enterprise</SelectItem>

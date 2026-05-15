@@ -22,7 +22,8 @@ export function TenantsDashboard() {
   const [filters, setFilters] = React.useState<TenantFilters>({ 
     page: 1,
     search: searchParams.get('search') || undefined,
-    uuid: searchParams.get('uuid') || searchParams.get('tenant_id') || undefined
+    uuid: searchParams.get('uuid') || searchParams.get('tenant_id') || undefined,
+    plan: searchParams.get('plan') || searchParams.get('plan_id') || undefined
   });
   const [selectedTenant, setSelectedTenant] = React.useState<Tenant | null>(null);
   const [isDetailOpen, setIsDetailOpen] = React.useState(false);
@@ -79,7 +80,7 @@ export function TenantsDashboard() {
             Refresh
           </Button>
           <Link 
-            href="/admin-dashboard/tenants/new"
+            href="/system-admin/tenants/new"
             className={cn(
               buttonVariants({ size: 'sm' }),
               "gap-2 rounded-full shadow-lg hover:shadow-primary/20 transition-all px-6"

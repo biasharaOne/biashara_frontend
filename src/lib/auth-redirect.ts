@@ -15,7 +15,7 @@ export const handleAuthRedirect = (user: UserRedirectInfo, router: AppRouterInst
   if (user.is_superuser) {
     router.push('/admin');
   } else if (userRole === 'ADMIN') {
-    router.push('/admin-dashboard');
+    router.push('/system-admin');
   } else if (userRole === 'OWNER') {
     if (!user.is_onboarded) {
       router.push('/onboarding');
