@@ -71,7 +71,18 @@ export default function ResetPasswordConfirmPage() {
       }, 3000);
     } catch (err: any) {
       console.error('❌ [ResetPasswordConfirmPage] Reset failed:', err.response?.data || err.message);
-      const message = err.response?.data?.detail || err.response?.data?.non_field_errors?.[0] || "An error occurred. Please try again.";
+      
+      const data = err.response?.data;
+      let message = "An error occurred. Please try again.";
+      
+      if (data) {
+        if (data.details?.token) message = `Token Error: ${data.details.token[0]}`;
+        else if (data.token) message = `Token Error: ${data.token[0]}`;
+        else if (data.detail) message = data.detail;
+        else if (data.non_field_errors) message = data.non_field_errors[0];
+        else if (data.message) message = data.message;
+      }
+      
       setError(message);
     } finally {
       setIsLoading(false);

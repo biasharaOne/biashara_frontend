@@ -61,7 +61,10 @@ export const authService = {
    */
   confirmPasswordReset: async (data: { uid: string; token: string; new_password1: string; new_password2: string }) => {
     console.log('🔐 [authService] Confirming password reset for UID:', data.uid);
-    const response = await api.post('users/auth/password/reset/confirm/', data);
+    const response = await api.post('users/auth/password/reset/confirm/', {
+      ...data,
+      uidb64: data.uid // Some backends expect uidb64
+    });
     console.log('✅ [authService] Password reset confirm success');
     return response.data;
   },
