@@ -34,7 +34,7 @@ const formSchema = z.object({
     message: "Please enter a valid email address.",
   }),
   role: z.enum(['staff', 'admin'], {
-    errorMap: () => ({ message: "Please select a role." }),
+    message: "Please select a role.",
   }),
 });
 
