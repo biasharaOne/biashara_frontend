@@ -52,10 +52,10 @@ export default function PasswordSetConfirmPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const uid = routeParams.uid as string;
-      const token = routeParams.token as string;
+      const uid = decodeURIComponent(routeParams.uid as string);
+      const token = decodeURIComponent(routeParams.token as string);
       
-      console.log('🚀 [PasswordSetConfirmPage] Using UID:', uid);
+      console.log('🚀 [PasswordSetConfirmPage] Using decoded UID:', uid);
 
       await authService.confirmPasswordReset({
         uid,
