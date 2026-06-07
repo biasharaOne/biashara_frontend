@@ -9,8 +9,8 @@ import { LogTable } from './LogTable';
 import { LogFilters } from './LogFilters';
 import { LogDetailSheet } from './LogDetailSheet';
 import { Button } from '@/components/ui/button';
-
 import { useSearchParams } from 'next/navigation';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 export function AuditLogsDashboard() {
   const t = useTranslations('AuditLogs');
@@ -68,45 +68,37 @@ export function AuditLogsDashboard() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 p-6 sm:p-10">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
-            <ShieldAlert className="size-8" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              {t('title')}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t('description')}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="gap-2 rounded-full shadow-sm bg-background/50 backdrop-blur-sm"
-          >
-            <RefreshCcw className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExport}
-            disabled={!data?.results || data.results.length === 0}
-            className="gap-2 rounded-full shadow-sm"
-          >
-            <Download className="size-4" />
-            Export CSV
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-6">
+      {/* Header */}
+      <PageHeader
+        icon={ShieldAlert}
+        title={t('title')}
+        description={t('description')}
+        actions={
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="gap-2"
+            >
+              <RefreshCcw className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleExport}
+              disabled={!data?.results || data.results.length === 0}
+              className="gap-2"
+            >
+              <Download className="size-4" />
+              Export CSV
+            </Button>
+          </>
+        }
+      />
 
 
       <motion.div

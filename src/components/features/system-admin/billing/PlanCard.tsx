@@ -30,6 +30,7 @@ import { Separator } from '@/components/ui/separator';
 import { SubscriptionPlan } from '@/api/plans';
 import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
+import { StatusBadge } from '@/components/shared/StatusBadge';
 
 interface PlanCardProps {
   plan: SubscriptionPlan;
@@ -160,13 +161,12 @@ export function PlanCard({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Badge variant={plan.is_active ? "outline" : "secondary"} className="text-[10px] font-bold h-5 px-1.5 border-primary/20 text-primary">
-              {plan.is_active ? t('active') : t('inactive')}
-            </Badge>
+            <StatusBadge 
+              status={plan.is_active ? 'ACTIVE' : 'INACTIVE'} 
+              label={plan.is_active ? t('active') : t('inactive')} 
+            />
             {isArchived && (
-              <Badge variant="destructive" className="text-[10px] font-bold h-5 px-1.5 border-destructive/20 text-destructive">
-                {t('archived')}
-              </Badge>
+              <StatusBadge status="ARCHIVED" label={t('archived')} />
             )}
           </div>
         </div>

@@ -13,7 +13,6 @@ import {
   RefreshCcw,
   Layout
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -21,51 +20,65 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { toast } from 'sonner';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { useSystemSettings, SystemSettings } from '@/hooks/useSystemSettings';
 
 export default function SystemSettingsPage() {
   const t = useTranslations('SystemAdminSidebar');
-  const [isSaving, setIsSaving] = React.useState(false);
+  const { settings, isLoading, isError, updateSettings } = useSystemSettings();
+  
+  // Local state for form values
+  const [formData, setFormData] = React.useState<SystemSettings | null>(null);
+
+  // Sync server state to local state when loaded
+  React.useEffect(() => {
+    if (settings) {
+      setFormData(settings);
+    }
+  }, [settings]);
 
   const handleSave = () => {
-    setIsSaving(true);
-    setTimeout(() => {
-      setIsSaving(false);
-      toast.success('System settings updated successfully');
-    }, 1000);
+    if (formData) {
+      updateSettings.mutate(formData);
+    }
   };
 
-  return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 p-6 sm:p-10">
-      {/* Header */}
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
-            <Settings className="size-8" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              Platform Governance
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Configure global platform parameters, security, and orchestrations.
-            </p>
-          </div>
-        </div>
+  const updateField = (field: keyof SystemSettings, value: any) => {
+    setFormData(prev => prev ? { ...prev, [field]: value } : null);
+  };
 
-        <div className="flex items-center gap-3">
+  if (isLoading || !formData) {
+    return (
+      <div className="space-y-6">
+        <div className="h-20 w-full animate-pulse rounded-xl bg-muted/50" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="h-64 w-full animate-pulse rounded-2xl bg-muted/50" />
+          <div className="h-64 w-full animate-pulse rounded-2xl bg-muted/50" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <PageHeader
+        icon={Settings}
+        title="Platform Governance"
+        description="Configure global platform parameters, security, and orchestrations."
+        actions={
           <Button
             variant="default"
             size="sm"
             onClick={handleSave}
-            disabled={isSaving}
-            className="gap-2 rounded-full shadow-lg transition-all px-6"
+            disabled={updateSettings.isPending}
+            className="gap-2 transition-all"
           >
-            {isSaving ? <RefreshCcw className="size-4 animate-spin" /> : <Save className="size-4" />}
+            {updateSettings.isPending ? <RefreshCcw className="size-4 animate-spin" /> : <Save className="size-4" />}
             Save Changes
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       <Tabs defaultValue="general" className="space-y-8">
         <TabsList className="bg-background border p-1 rounded-full w-fit">
@@ -85,7 +98,7 @@ export default function SystemSettingsPage() {
 
         <TabsContent value="general" className="space-y-6 outline-none">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card className="rounded-2xl border-none shadow-sm bg-card/50 backdrop-blur-sm">
+            <Card className="rounded-xl border shadow-sm bg-card">
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Layout className="size-5 text-blue-500" />
@@ -99,7 +112,10 @@ export default function SystemSettingsPage() {
                     <Label className="text-sm font-bold">Maintenance Mode</Label>
                     <p className="text-xs text-muted-foreground">Disable frontend access for all tenants during maintenance.</p>
                   </div>
-                  <Switch />
+                  <Switch 
+                    checked={formData.maintenance_mode}
+                    onCheckedChange={(checked) => updateField('maintenance_mode', checked)}
+                  />
                 </div>
                 <Separator className="bg-border/50" />
                 <div className="flex items-center justify-between">
@@ -107,12 +123,15 @@ export default function SystemSettingsPage() {
                     <Label className="text-sm font-bold">Public Registration</Label>
                     <p className="text-xs text-muted-foreground">Allow new organizations to register through the public portal.</p>
                   </div>
-                  <Switch defaultChecked />
+                  <Switch 
+                    checked={formData.public_registration}
+                    onCheckedChange={(checked) => updateField('public_registration', checked)}
+                  />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-none shadow-sm bg-card/50 backdrop-blur-sm">
+            <Card className="rounded-xl border shadow-sm bg-card">
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Globe className="size-5 text-emerald-500" />
@@ -123,11 +142,21 @@ export default function SystemSettingsPage() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label>Default Platform Currency</Label>
-                  <Input placeholder="USD" className="rounded-xl" />
+                  <Input 
+                    value={formData.default_currency}
+                    onChange={(e) => updateField('default_currency', e.target.value)}
+                    placeholder="USD" 
+                    className="rounded-lg" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label>Support Email Alias</Label>
-                  <Input placeholder="support@boutika.io" className="rounded-xl" />
+                  <Input 
+                    value={formData.support_email}
+                    onChange={(e) => updateField('support_email', e.target.value)}
+                    placeholder="support@boutika.io" 
+                    className="rounded-lg" 
+                  />
                 </div>
               </CardContent>
             </Card>
@@ -135,7 +164,7 @@ export default function SystemSettingsPage() {
         </TabsContent>
 
         <TabsContent value="security" className="space-y-6 outline-none">
-          <Card className="rounded-2xl border-none shadow-sm bg-card/50 backdrop-blur-sm max-w-2xl">
+          <Card className="rounded-xl border shadow-sm bg-card max-w-2xl">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Lock className="size-5 text-orange-500" />
@@ -149,7 +178,10 @@ export default function SystemSettingsPage() {
                   <Label className="text-sm font-bold">Force MFA for Admins</Label>
                   <p className="text-xs text-muted-foreground">Require Multi-Factor Authentication for all staff accounts.</p>
                 </div>
-                <Switch defaultChecked />
+                <Switch 
+                  checked={formData.force_mfa_admins}
+                  onCheckedChange={(checked) => updateField('force_mfa_admins', checked)}
+                />
               </div>
               <Separator className="bg-border/50" />
               <div className="flex items-center justify-between">
@@ -157,18 +189,26 @@ export default function SystemSettingsPage() {
                   <Label className="text-sm font-bold">Session IP Locking</Label>
                   <p className="text-xs text-muted-foreground">Invalidate sessions if the actor's IP address changes.</p>
                 </div>
-                <Switch />
+                <Switch 
+                  checked={formData.session_ip_locking}
+                  onCheckedChange={(checked) => updateField('session_ip_locking', checked)}
+                />
               </div>
               <div className="space-y-2 pt-4">
                 <Label>Admin Password Expiry (Days)</Label>
-                <Input type="number" defaultValue={90} className="rounded-xl max-w-[200px]" />
+                <Input 
+                  type="number" 
+                  value={formData.admin_password_expiry_days}
+                  onChange={(e) => updateField('admin_password_expiry_days', parseInt(e.target.value) || 0)}
+                  className="rounded-lg max-w-[200px]" 
+                />
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="notifications" className="space-y-6 outline-none">
-          <Card className="rounded-2xl border-none shadow-sm bg-card/50 backdrop-blur-sm max-w-2xl">
+          <Card className="rounded-xl border shadow-sm bg-card max-w-2xl">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Mail className="size-5 text-indigo-500" />
@@ -179,11 +219,21 @@ export default function SystemSettingsPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>Primary Alert Email</Label>
-                <Input placeholder="alerts@boutika.io" className="rounded-xl" />
+                <Input 
+                  value={formData.primary_alert_email}
+                  onChange={(e) => updateField('primary_alert_email', e.target.value)}
+                  placeholder="alerts@boutika.io" 
+                  className="rounded-lg" 
+                />
               </div>
               <div className="space-y-2">
                 <Label>Slack Webhook URL</Label>
-                <Input placeholder="https://hooks.slack.com/services/..." className="rounded-xl" />
+                <Input 
+                  value={formData.slack_webhook_url}
+                  onChange={(e) => updateField('slack_webhook_url', e.target.value)}
+                  placeholder="https://hooks.slack.com/services/..." 
+                  className="rounded-lg" 
+                />
               </div>
             </CardContent>
           </Card>

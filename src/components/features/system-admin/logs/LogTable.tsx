@@ -2,13 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { 
-  Eye, 
-  ChevronLeft, 
-  ChevronRight, 
-  Search,
-  MoreVertical
-} from 'lucide-react';
+import { Eye, Search } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -21,6 +15,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AuditLogEntry } from '@/hooks/useAuditLogs';
 import { cn } from '@/lib/utils';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { DataTablePagination } from '@/components/shared/DataTablePagination';
 
 interface LogTableProps {
   logs: AuditLogEntry[];
@@ -88,18 +84,12 @@ export function LogTable({
           <TableBody>
             {logs.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="h-72 text-center">
-                  <div className="flex flex-col items-center justify-center gap-3 py-12">
-                    <div className="flex size-16 items-center justify-center rounded-2xl bg-muted/30 text-muted-foreground/30 shadow-inner">
-                      <Search className="size-8" />
-                    </div>
-                    <div className="max-w-[200px] space-y-1">
-                      <p className="text-sm font-semibold text-foreground">No logs found</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        Try adjusting your filters or clearing the date range to find what you're looking for.
-                      </p>
-                    </div>
-                  </div>
+                <TableCell colSpan={6} className="p-0">
+                  <EmptyState
+                    icon={Search}
+                    title="No logs found"
+                    description="Try adjusting your filters or clearing the date range."
+                  />
                 </TableCell>
               </TableRow>
             ) : (
@@ -148,32 +138,13 @@ export function LogTable({
         </Table>
       </div>
 
-      <div className="flex items-center justify-between px-2 py-4">
-        <p className="text-xs text-muted-foreground">
-          Showing <strong>{logs.length}</strong> of <strong>{totalCount}</strong> entries
-        </p>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => onPageChange(Math.max(1, page - 1))}
-            disabled={page === 1}
-            className="h-8 w-8 rounded-full"
-          >
-            <ChevronLeft className="size-4" />
-          </Button>
-          <span className="text-xs font-medium px-2">Page {page}</span>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => onPageChange(page + 1)}
-            disabled={logs.length < 20} // Assuming 20 is the page size
-            className="h-8 w-8 rounded-full"
-          >
-            <ChevronRight className="size-4" />
-          </Button>
-        </div>
-      </div>
+      <DataTablePagination
+        page={page}
+        totalCount={totalCount}
+        pageSize={20}
+        visibleCount={logs.length}
+        onPageChange={onPageChange}
+      />
     </div>
   );
 }

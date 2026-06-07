@@ -2,13 +2,8 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { 
-  Store, 
-  CheckCircle2, 
-  AlertCircle, 
-  Database 
-} from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Store, CheckCircle2, AlertCircle, Database } from 'lucide-react';
+import { MetricCard } from '@/components/shared/MetricCard';
 
 interface TenantStatsProps {
   total: number;
@@ -32,58 +27,44 @@ export function TenantStats({ total, active, suspended, storage }: TenantStatsPr
       label: t('total'),
       value: total,
       icon: Store,
-      color: 'text-blue-500',
-      bg: 'bg-blue-500/10',
+      color: 'text-blue-600 dark:text-blue-400',
+      bg: 'bg-blue-50 dark:bg-blue-950/30',
     },
     {
       label: t('active'),
       value: active,
       icon: CheckCircle2,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10',
+      color: 'text-emerald-600 dark:text-emerald-400',
+      bg: 'bg-emerald-50 dark:bg-emerald-950/30',
     },
     {
       label: t('suspended'),
       value: suspended,
       icon: AlertCircle,
-      color: 'text-orange-500',
-      bg: 'bg-orange-500/10',
+      color: 'text-orange-600 dark:text-orange-400',
+      bg: 'bg-orange-50 dark:bg-orange-950/30',
     },
     {
       label: t('storage'),
       value: formatStorage(storage),
       icon: Database,
-      color: 'text-purple-500',
-      bg: 'bg-purple-500/10',
+      color: 'text-purple-600 dark:text-purple-400',
+      bg: 'bg-purple-50 dark:bg-purple-950/30',
     },
   ];
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat, i) => (
-        <motion.div
+        <MetricCard
           key={stat.label}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.1 }}
-          className="relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-md"
-        >
-          <div className="flex items-center gap-4">
-            <div className={`flex size-12 items-center justify-center rounded-xl ${stat.bg} ${stat.color}`}>
-              <stat.icon className="size-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                {stat.label}
-              </p>
-              <h3 className="text-2xl font-bold tracking-tight">
-                {stat.value}
-              </h3>
-            </div>
-          </div>
-          {/* Subtle background decoration */}
-          <stat.icon className={`absolute -right-4 -bottom-4 size-24 opacity-5 ${stat.color}`} />
-        </motion.div>
+          icon={stat.icon}
+          label={stat.label}
+          value={stat.value}
+          color={stat.color}
+          bg={stat.bg}
+          index={i}
+        />
       ))}
     </div>
   );

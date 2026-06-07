@@ -15,10 +15,8 @@ import {
   Clock,
   ArrowRight,
   Database,
-  Globe,
   Settings,
   ChevronRight,
-  TrendingDown
 } from 'lucide-react';
 import { 
   useSubscriptionStats, 
@@ -26,18 +24,19 @@ import {
   PulseEvent
 } from '@/hooks/useSubscriptions';
 import { useTenants } from '@/hooks/useTenants';
-import { Link, useRouter } from '@/i18n/routing';
+import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { MetricCard } from '@/components/shared/MetricCard';
 
 export default function SystemAdminDashboardPage() {
   const t = useTranslations('SystemAdminSidebar');
   const ts = useTranslations('Tenants.stats');
-  const router = useRouter();
   
   const { data: stats, isLoading: statsLoading, refetch: refetchStats } = useSubscriptionStats();
   const { data: pulseEvents, isLoading: pulseLoading, refetch: refetchPulse } = usePlatformPulse();
@@ -66,17 +65,17 @@ export default function SystemAdminDashboardPage() {
 
   if (statsLoading || pulseLoading || tenantsLoading) {
     return (
-      <div className="mx-auto w-full max-w-7xl space-y-8 p-6 sm:p-10">
+      <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <Skeleton className="h-10 w-64 rounded-xl" />
-          <Skeleton className="h-10 w-32 rounded-full" />
+          <Skeleton className="h-10 w-64" />
+          <Skeleton className="h-9 w-28" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 rounded-2xl" />)}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-24 rounded-xl" />)}
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <Skeleton className="lg:col-span-8 h-96 rounded-2xl" />
-          <Skeleton className="lg:col-span-4 h-96 rounded-2xl" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <Skeleton className="lg:col-span-8 h-80 rounded-xl" />
+          <Skeleton className="lg:col-span-4 h-80 rounded-xl" />
         </div>
       </div>
     );
@@ -88,168 +87,129 @@ export default function SystemAdminDashboardPage() {
       value: currencyFormatter.format(stats?.monthly_recurring_revenue || 0),
       trend: stats?.revenue_delta_percent || 0,
       icon: TrendingUp,
-      color: 'text-blue-500',
-      bg: 'bg-blue-500/10',
+      color: 'text-blue-600 dark:text-blue-400',
+      bg: 'bg-blue-50 dark:bg-blue-950/30',
     },
     {
       label: ts('total'),
       value: tenantsData?.count || 0,
       trend: stats?.tenant_growth_count || 0,
       icon: Users,
-      color: 'text-indigo-500',
-      bg: 'bg-indigo-500/10',
+      color: 'text-indigo-600 dark:text-indigo-400',
+      bg: 'bg-indigo-50 dark:bg-indigo-950/30',
     },
     {
       label: 'Platform Health',
       value: `${stats?.platform_health_score || 0}%`,
       trend: (stats?.platform_health_score || 0) > 90 ? 0.5 : -1.2,
       icon: Activity,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10',
+      color: 'text-emerald-600 dark:text-emerald-400',
+      bg: 'bg-emerald-50 dark:bg-emerald-950/30',
     },
     {
       label: 'Growth Velocity',
       value: `+${stats?.tenant_growth_count || 0}`,
       trend: 12.5,
       icon: Zap,
-      color: 'text-amber-500',
-      bg: 'bg-amber-500/10',
+      color: 'text-amber-600 dark:text-amber-400',
+      bg: 'bg-amber-50 dark:bg-amber-950/30',
     }
   ];
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 p-6 sm:p-10">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
-            <LayoutDashboard className="size-8" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              {t('overview')}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              System-wide monitoring and administrative oversight.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRefresh}
-            className="gap-2 rounded-full shadow-sm bg-background/50 backdrop-blur-sm"
-          >
-            <RefreshCcw className="size-4" />
-            Refresh
-          </Button>
-          <Link href="/system-admin/settings">
+      <PageHeader
+        icon={LayoutDashboard}
+        title={t('overview')}
+        description="System-wide monitoring and administrative oversight."
+        actions={
+          <>
             <Button
-              variant="default"
+              variant="outline"
               size="sm"
-              className="gap-2 rounded-full shadow-lg transition-all px-6"
+              onClick={handleRefresh}
+              className="gap-2"
             >
-              <Settings className="size-4" />
-              System Control
+              <RefreshCcw className="size-4" />
+              Refresh
             </Button>
-          </Link>
-        </div>
-      </div>
+            <Link href="/system-admin/settings">
+              <Button variant="default" size="sm" className="gap-2">
+                <Settings className="size-4" />
+                System Control
+              </Button>
+            </Link>
+          </>
+        }
+      />
 
       {/* KPI Stats */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((kpi, i) => (
-          <motion.div
+          <MetricCard
             key={kpi.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            className="relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-md group"
-          >
-            <div className="flex items-center gap-4">
-              <div className={cn("flex size-12 items-center justify-center rounded-xl transition-transform group-hover:scale-110", kpi.bg, kpi.color)}>
-                <kpi.icon className="size-6" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider truncate">
-                  {kpi.label}
-                </p>
-                <div className="flex items-baseline gap-2">
-                  <h3 className="text-2xl font-bold tracking-tight">
-                    {kpi.value}
-                  </h3>
-                  {kpi.trend !== 0 && (
-                    <span className={cn(
-                      "text-[10px] font-bold flex items-center",
-                      kpi.trend > 0 ? "text-emerald-500" : "text-red-500"
-                    )}>
-                      {kpi.trend > 0 ? <TrendingUp className="size-3 mr-0.5" /> : <TrendingDown className="size-3 mr-0.5" />}
-                      {Math.abs(kpi.trend)}%
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-            <kpi.icon className={cn("absolute -right-4 -bottom-4 size-24 opacity-5 transition-transform group-hover:scale-110", kpi.color)} />
-          </motion.div>
+            icon={kpi.icon}
+            label={kpi.label}
+            value={kpi.value}
+            trend={kpi.trend}
+            color={kpi.color}
+            bg={kpi.bg}
+            index={i}
+          />
         ))}
       </div>
 
-      {/* Narrative Alert */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.4 }}
-        className="rounded-2xl border bg-primary/5 p-8 relative overflow-hidden"
-      >
-        <div className="absolute top-0 right-0 p-8 opacity-5">
-          <Zap className="size-24 text-primary" />
-        </div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <Badge variant="default" className="rounded-full px-3 py-0.5 text-[10px] font-black uppercase tracking-widest bg-primary text-primary-foreground">
-                Intelligence
-              </Badge>
-              <span className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest">
-                Latest Platform Analysis
-              </span>
+      {/* Status Narrative */}
+      {stats?.status_narrative && (
+        <div className="rounded-xl border bg-card p-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 mt-0.5">
+                <Zap className="size-4 text-primary" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Badge variant="secondary" className="text-[10px] font-bold uppercase tracking-wider">
+                    Intelligence
+                  </Badge>
+                  <span className="text-xs text-muted-foreground">Latest Platform Analysis</span>
+                </div>
+                <p className="text-sm font-medium text-foreground leading-relaxed max-w-2xl">
+                  {stats.status_narrative}
+                </p>
+              </div>
             </div>
-            <p className="text-xl font-medium text-foreground leading-relaxed max-w-4xl">
-              {stats?.status_narrative || "System telemetry is currently within normal operating parameters. Ecosystem resonance is stabilized."}
-            </p>
+            <Button variant="outline" size="sm" className="gap-2 shrink-0">
+              Detail Analytics <ArrowRight className="size-3.5" />
+            </Button>
           </div>
-          <Button variant="outline" className="rounded-full bg-background/50 hover:bg-background transition-all gap-2">
-            Detail Analytics <ArrowRight className="size-4" />
-          </Button>
         </div>
-      </motion.div>
+      )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Action Stream / Pulse */}
-        <div className="lg:col-span-8 space-y-6">
-          <div className="flex items-center justify-between px-2">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <Zap className="size-5 text-primary" />
+        <div className="lg:col-span-8 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold flex items-center gap-2 text-foreground">
+              <Zap className="size-4 text-primary" />
               Platform Pulse
             </h2>
-            <Button variant="ghost" size="sm" className="text-xs font-bold text-primary gap-1">
-              View History <ChevronRight className="size-4" />
+            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground gap-1">
+              View History <ChevronRight className="size-3.5" />
             </Button>
           </div>
           
-          <Card className="rounded-2xl border-none shadow-sm bg-card/50 backdrop-blur-sm overflow-hidden">
+          <Card className="rounded-xl overflow-hidden">
             <CardContent className="p-0">
-              <div className="divide-y divide-border/50">
+              <div className="divide-y divide-border">
                 <AnimatePresence mode="popLayout">
                   {pulseArray.length === 0 ? (
-                    <div className="py-20 text-center space-y-4">
-                      <div className="size-16 rounded-full bg-muted/30 flex items-center justify-center mx-auto">
-                        <Clock className="size-8 text-muted-foreground/30" />
+                    <div className="py-16 text-center space-y-3">
+                      <div className="size-12 rounded-xl border border-dashed border-border bg-muted/30 flex items-center justify-center mx-auto">
+                        <Clock className="size-5 text-muted-foreground/50" />
                       </div>
-                      <p className="text-sm font-medium text-muted-foreground">Ecosystem in Equilibrium</p>
+                      <p className="text-sm text-muted-foreground">Ecosystem in Equilibrium</p>
                     </div>
                   ) : (
                     pulseArray.map((event, i) => (
@@ -257,35 +217,40 @@ export default function SystemAdminDashboardPage() {
                         key={event.id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="group flex items-center justify-between p-6 hover:bg-muted/30 transition-colors"
+                        className="group flex items-center justify-between px-5 py-4 hover:bg-muted/30 transition-colors"
                       >
                         <div className="flex items-center gap-4">
                           <div className={cn(
-                            "size-12 rounded-xl flex items-center justify-center shrink-0",
-                            event.priority === 'P0' ? "bg-red-500/10 text-red-500" : 
-                            event.priority === 'P1' ? "bg-orange-500/10 text-orange-500" : "bg-blue-500/10 text-blue-500"
+                            "size-9 rounded-lg flex items-center justify-center shrink-0",
+                            event.priority === 'P0' ? "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400" : 
+                            event.priority === 'P1' ? "bg-orange-50 text-orange-600 dark:bg-orange-950/30 dark:text-orange-400" : 
+                            "bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400"
                           )}>
-                            {event.event_type === 'UPGRADE' && <ArrowUpCircle className="size-6" />}
-                            {event.event_type === 'ALERT' && <ShieldAlert className="size-6" />}
-                            {event.event_type === 'REVENUE' && <Zap className="size-6" />}
-                            {event.event_type === 'TENANT' && <Activity className="size-6" />}
+                            {event.event_type === 'UPGRADE' && <ArrowUpCircle className="size-4" />}
+                            {event.event_type === 'ALERT' && <ShieldAlert className="size-4" />}
+                            {event.event_type === 'REVENUE' && <Zap className="size-4" />}
+                            {event.event_type === 'TENANT' && <Activity className="size-4" />}
                           </div>
-                          <div className="space-y-1">
+                          <div className="space-y-0.5">
                             <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                 {event.source}
                               </span>
                               <span className="size-1 rounded-full bg-border" />
-                              <span className="text-[10px] font-bold text-muted-foreground/60">
+                              <span className="text-[10px] text-muted-foreground">
                                 {format(new Date(event.timestamp), 'HH:mm')}
                               </span>
                             </div>
-                            <p className="text-sm font-bold text-foreground/90 group-hover:text-primary transition-colors">
+                            <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                               {event.message}
                             </p>
                           </div>
                         </div>
-                        <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-all rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-primary/10 hover:text-primary">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-xs font-medium"
+                        >
                           Resolve
                         </Button>
                       </motion.div>
@@ -297,58 +262,61 @@ export default function SystemAdminDashboardPage() {
           </Card>
         </div>
 
-        {/* Secondary Info / Plan Distribution */}
-        <div className="lg:col-span-4 space-y-6">
-          <div className="flex items-center justify-between px-2">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <Database className="size-5 text-purple-500" />
+        {/* Plan Distribution */}
+        <div className="lg:col-span-4 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold flex items-center gap-2 text-foreground">
+              <Database className="size-4 text-muted-foreground" />
               Segmentation
             </h2>
           </div>
           
-          <Card className="rounded-2xl border-none shadow-sm bg-card/50 backdrop-blur-sm p-8 space-y-8">
-            {stats?.plan_distribution?.map((plan: any) => (
-              <div key={plan.plan_id} className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <span className="text-sm font-bold text-foreground/80">{plan.plan_name}</span>
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest">{plan.count} Nodes</p>
+          <Card className="rounded-xl">
+            <CardContent className="p-5 space-y-5">
+              {stats?.plan_distribution?.length ? (
+                stats.plan_distribution.map((plan: any) => (
+                  <div key={plan.plan_id} className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-sm font-medium text-foreground">{plan.plan_name}</span>
+                        <p className="text-[10px] text-muted-foreground">{plan.count} tenants</p>
+                      </div>
+                      <span className="text-sm font-bold text-foreground">
+                        {Math.round((plan.count / (tenantsData?.count || 1)) * 100)}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                      <motion.div 
+                        initial={{ width: 0 }}
+                        animate={{ width: `${(plan.count / (tenantsData?.count || 1)) * 100}%` }}
+                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+                        className={cn(
+                          "h-full rounded-full",
+                          plan.plan_name.toLowerCase().includes('enterprise') ? "bg-blue-500" :
+                          plan.plan_name.toLowerCase().includes('premium') ? "bg-purple-500" :
+                          plan.plan_name.toLowerCase().includes('pro') ? "bg-indigo-500" :
+                          "bg-foreground/30"
+                        )}
+                      />
+                    </div>
                   </div>
-                  <span className="text-sm font-black text-primary">
-                    {Math.round((plan.count / (tenantsData?.count || 1)) * 100)}%
-                  </span>
+                ))
+              ) : (
+                <div className="py-8 text-center">
+                  <p className="text-xs text-muted-foreground">No distribution data available</p>
                 </div>
-                <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
-                  <motion.div 
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(plan.count / (tenantsData?.count || 1)) * 100}%` }}
-                    transition={{ duration: 1.5, ease: "easeOut" }}
-                    className={cn(
-                      "h-full rounded-full",
-                      plan.plan_name.toLowerCase().includes('pro') ? "bg-indigo-500" :
-                      plan.plan_name.toLowerCase().includes('enterprise') ? "bg-purple-500" :
-                      "bg-primary"
-                    )}
-                  />
+              )}
+              
+              <div className="pt-4 border-t border-border">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-muted-foreground">Ecosystem Utilization</span>
+                  <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Optimized</span>
                 </div>
-              </div>
-            )) || (
-              <div className="py-12 text-center text-xs text-muted-foreground italic">
-                Awaiting distribution telemetry...
-              </div>
-            )}
-            
-            <div className="pt-4 border-t border-border/50">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold text-muted-foreground">Ecosystem Utilization</span>
-                <span className="text-xs font-black text-emerald-500">Optimized</span>
-              </div>
-              <div className="p-4 rounded-xl bg-muted/30 border border-border/50">
-                <p className="text-[10px] font-medium text-muted-foreground leading-relaxed">
-                  Resource allocation across regional nodes is currently within 15% of projected capacity. No scaling actions required.
+                <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">
+                  Resource allocation across regional nodes is within 15% of projected capacity.
                 </p>
               </div>
-            </div>
+            </CardContent>
           </Card>
         </div>
       </div>

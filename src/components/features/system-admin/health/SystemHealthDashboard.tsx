@@ -3,13 +3,12 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { Database, Zap, Layers, RefreshCw } from 'lucide-react';
-import { motion } from 'framer-motion';
-
 import { useSystemHealth } from '@/hooks/useSystemHealth';
 import { GlobalStatusBanner } from './GlobalStatusBanner';
 import { ServiceStatusCard } from './ServiceStatusCard';
 import { MetricsCharts } from './MetricsCharts';
 import { Button } from '@/components/ui/button';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 export function SystemHealthDashboard() {
   const t = useTranslations('SystemHealth');
@@ -55,33 +54,30 @@ export function SystemHealthDashboard() {
   const overallStatus = data?.status || 'degraded';
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 p-6 sm:p-10">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {t('title')}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t('description')}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <span className="text-xs text-muted-foreground">
-            {t('lastUpdated')}: <strong className="font-medium text-foreground">{formattedTime}</strong>
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="gap-2 rounded-full shadow-sm"
-          >
-            <RefreshCw className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
-            {t('refresh')}
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-6">
+      {/* Header */}
+      <PageHeader
+        icon={Database}
+        title={t('title')}
+        description={t('description')}
+        actions={
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-muted-foreground hidden sm:inline">
+              {t('lastUpdated')}: <strong className="font-medium text-foreground">{formattedTime}</strong>
+            </span>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="gap-2"
+            >
+              <RefreshCw className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
+              {t('refresh')}
+            </Button>
+          </div>
+        }
+      />
 
       <GlobalStatusBanner status={overallStatus} isLoading={isLoading && !data} />
 

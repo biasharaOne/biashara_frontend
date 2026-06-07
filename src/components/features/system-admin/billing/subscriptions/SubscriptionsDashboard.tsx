@@ -3,12 +3,10 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { CreditCard, History, CheckCircle2, AlertCircle, Clock, Search, Zap } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { useSubscriptions, useUpgradeRequests, useSubscriptionStats } from '@/hooks/useSubscriptions';
 import { usePlans } from '@/hooks/usePlans';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -18,6 +16,8 @@ import {
 } from "@/components/ui/select";
 import { SubscriptionTable } from '@/components/features/system-admin/billing/subscriptions/SubscriptionTable';
 import { UpgradeRequestsTable } from '@/components/features/system-admin/billing/subscriptions/UpgradeRequestsTable';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { MetricCard } from '@/components/shared/MetricCard';
 
 export function SubscriptionsDashboard() {
   const t = useTranslations('Subscriptions');
@@ -103,42 +103,26 @@ export function SubscriptionsDashboard() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 p-6 sm:p-10">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
-            <CreditCard className="size-8" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              {t('title')}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t('description')}
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        icon={CreditCard}
+        title={t('title')}
+        description={t('description')}
+      />
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {stats.map((stat, i) => (
-          <motion.div
+          <MetricCard
             key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            className="flex items-center gap-4 rounded-2xl border bg-card/50 p-4 shadow-sm backdrop-blur-sm"
-          >
-            <div className={`flex size-12 items-center justify-center rounded-xl ${stat.bg} ${stat.color}`}>
-              <stat.icon className="size-6" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-              <h3 className="text-2xl font-bold">{stat.value}</h3>
-            </div>
-          </motion.div>
+            icon={stat.icon}
+            label={stat.label}
+            value={stat.value}
+            color={stat.color}
+            bg={stat.bg}
+            index={i}
+          />
         ))}
       </div>
 

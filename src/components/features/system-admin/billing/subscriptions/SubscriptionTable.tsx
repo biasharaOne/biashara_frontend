@@ -10,8 +10,7 @@ import {
   History, 
   ExternalLink,
   Unlock,
-  ChevronLeft,
-  ChevronRight
+  CreditCard
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { 
@@ -37,6 +36,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ManualValidationDialog } from '@/components/features/system-admin/billing/subscriptions/ManualValidationDialog';
 import { PaymentHistorySheet } from '@/components/features/system-admin/billing/subscriptions/PaymentHistorySheet';
 import { SubscriptionDetailSheet } from '@/components/features/system-admin/billing/subscriptions/SubscriptionDetailSheet';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { DataTablePagination } from '@/components/shared/DataTablePagination';
 
 interface SubscriptionTableProps {
   subscriptions: Subscription[];
@@ -103,8 +104,12 @@ export function SubscriptionTable({
         <TableBody>
           {subscriptions.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
-                No active subscriptions found.
+              <TableCell colSpan={5} className="p-0">
+                <EmptyState
+                  icon={CreditCard}
+                  title="No subscriptions found"
+                  description="Try adjusting your filters or search query."
+                />
               </TableCell>
             </TableRow>
           ) : (
@@ -228,35 +233,13 @@ export function SubscriptionTable({
         }}
       />
 
-      {/* Pagination */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 border-t border-muted-foreground/10 bg-muted/20">
-        <p className="text-xs text-muted-foreground order-2 sm:order-1 text-center sm:text-left">
-          Showing <strong>{subscriptions.length}</strong> of <strong>{totalCount}</strong> subscriptions
-        </p>
-        <div className="flex items-center gap-2 order-1 sm:order-2">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => onPageChange(Math.max(1, page - 1))}
-            disabled={page === 1}
-            className="h-8 w-8 rounded-full shadow-sm bg-background/50"
-          >
-            <ChevronLeft className="size-4" />
-          </Button>
-          <div className="bg-background/50 px-4 py-1 rounded-full border border-muted-foreground/10">
-            <span className="text-[10px] font-bold uppercase tracking-wider">Page {page}</span>
-          </div>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => onPageChange(page + 1)}
-            disabled={!hasNextPage}
-            className="h-8 w-8 rounded-full shadow-sm bg-background/50"
-          >
-            <ChevronRight className="size-4" />
-          </Button>
-        </div>
-      </div>
+      <DataTablePagination
+        page={page}
+        totalCount={totalCount}
+        pageSize={10}
+        visibleCount={subscriptions.length}
+        onPageChange={onPageChange}
+      />
     </div>
   );
 }
