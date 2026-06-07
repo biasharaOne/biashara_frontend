@@ -2,10 +2,10 @@
 
 import * as React from 'react';
 import { useTheme } from 'next-themes';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { routing, usePathname, useRouter } from '@/i18n/routing';
 import { useTransition } from 'react';
-import { Monitor, Moon, Sun, Languages } from 'lucide-react';
+import { Monitor, Moon, Sun, Languages, Loader2 } from 'lucide-react';
 
 export function SystemPreferencesForm() {
   const { theme, setTheme } = useTheme();
@@ -13,6 +13,9 @@ export function SystemPreferencesForm() {
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+  const t = useTranslations('Settings.preferences');
+
+  const supportedLocales = routing.locales.filter(l => ['en', 'fr'].includes(l));
 
   const handleLanguageChange = (nextLocale: string) => {
     if (nextLocale === locale) return;
@@ -28,9 +31,9 @@ export function SystemPreferencesForm() {
         <div className="p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-1">
-              <h3 className="font-semibold text-lg tracking-tight">Appearance</h3>
+              <h3 className="font-semibold text-lg tracking-tight">{t('appearance')}</h3>
               <p className="text-sm text-muted-foreground">
-                Customize the UI theme of your dashboard.
+                {t('appearanceDesc')}
               </p>
             </div>
 
@@ -44,7 +47,7 @@ export function SystemPreferencesForm() {
                 }`}
               >
                 <Sun className="h-4 w-4" />
-                Light
+                {t('light')}
               </button>
               <button
                 onClick={() => setTheme('dark')}
@@ -55,7 +58,7 @@ export function SystemPreferencesForm() {
                 }`}
               >
                 <Moon className="h-4 w-4" />
-                Dark
+                {t('dark')}
               </button>
               <button
                 onClick={() => setTheme('system')}
@@ -66,14 +69,14 @@ export function SystemPreferencesForm() {
                 }`}
               >
                 <Monitor className="h-4 w-4" />
-                System
+                {t('system')}
               </button>
             </div>
           </div>
         </div>
         <div className="bg-muted/30 border-t border-border px-6 py-4">
           <p className="text-sm text-muted-foreground">
-            Automatically applies to this device only.
+            {t('themeNote')}
           </p>
         </div>
       </div>
@@ -83,14 +86,14 @@ export function SystemPreferencesForm() {
         <div className="p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-1">
-              <h3 className="font-semibold text-lg tracking-tight">Language Settings</h3>
+              <h3 className="font-semibold text-lg tracking-tight">{t('language')}</h3>
               <p className="text-sm text-muted-foreground">
-                Select your preferred language for the dashboard interface.
+                {t('languageDesc')}
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              {routing.locales.map((cur) => (
+              {supportedLocales.map((cur) => (
                 <button
                   key={cur}
                   onClick={() => handleLanguageChange(cur)}
@@ -101,8 +104,8 @@ export function SystemPreferencesForm() {
                       : 'border-border bg-transparent text-muted-foreground hover:border-border/80 hover:bg-accent/50 hover:text-foreground'
                   } ${isPending ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
-                  <Languages className="h-4 w-4" />
-                  {cur === 'en' ? 'English' : cur === 'fr' ? 'Français' : cur.toUpperCase()}
+                  {isPending && locale !== cur ? <Loader2 className="h-4 w-4 animate-spin" /> : <Languages className="h-4 w-4" />}
+                  {cur === 'en' ? t('english') : cur === 'fr' ? t('french') : cur.toUpperCase()}
                 </button>
               ))}
             </div>
@@ -110,7 +113,7 @@ export function SystemPreferencesForm() {
         </div>
         <div className="bg-muted/30 border-t border-border px-6 py-4">
           <p className="text-sm text-muted-foreground">
-            Updates immediately and changes your URL.
+            {t('langNote')}
           </p>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { useTranslations } from 'next-intl';
 
 import {
   Form,
@@ -26,13 +27,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const formSchema = z.object({
-  base_currency: z.string().min(3),
-  current_exchange_rate: z.string().or(z.number()),
-});
-
 export function FinancialSettingsForm() {
   const { tenantDetails, updateSettings, isUpdatingSettings } = useTenantSettings();
+  const t = useTranslations('Settings.financials');
+
+  const formSchema = z.object({
+    base_currency: z.string().min(3),
+    current_exchange_rate: z.string().or(z.number()),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,9 +63,9 @@ export function FinancialSettingsForm() {
   return (
     <Card className="border-0 shadow-none">
       <CardHeader className="px-0">
-        <CardTitle>Financial & Localization</CardTitle>
+        <CardTitle>{t('title')}</CardTitle>
         <CardDescription>
-          Manage your base currency and exchange rates.
+          {t('description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
@@ -75,11 +77,11 @@ export function FinancialSettingsForm() {
               name="base_currency"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Management Currency</FormLabel>
+                  <FormLabel>{t('currency')}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a currency" />
+                        <SelectValue placeholder={t('currencyPlaceholder')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -89,7 +91,7 @@ export function FinancialSettingsForm() {
                     </SelectContent>
                   </Select>
                   <FormDescription>
-                    Your primary currency for accounting and analytics.
+                    {t('currencyDesc')}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -101,12 +103,12 @@ export function FinancialSettingsForm() {
               name="current_exchange_rate"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Exchange Rate (1 USD to CDF)</FormLabel>
+                  <FormLabel>{t('rate')}</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.01" {...field} />
                   </FormControl>
                   <FormDescription>
-                    Used by the POS to accept multi-currency payments on the fly.
+                    {t('rateDesc')}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -114,7 +116,7 @@ export function FinancialSettingsForm() {
             />
 
             <Button type="submit" disabled={isUpdatingSettings}>
-              {isUpdatingSettings ? 'Saving...' : 'Save Financial Settings'}
+              {isUpdatingSettings ? t('saving') : t('save')}
             </Button>
           </form>
         </Form>

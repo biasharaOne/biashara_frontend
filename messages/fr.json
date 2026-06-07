@@ -526,5 +526,67 @@
       "rejectDescription": "Veuillez fournir une raison pour le rejet de cette demande de mise à niveau."
     },
     "cancel": "Annuler"
+  },
+  "Settings": {
+    "title": "Paramètres",
+    "description": "Gérez votre profil d'entreprise, vos finances et les configurations de votre boutique.",
+    "tabs": {
+      "profile": "Profil de l'entreprise",
+      "financials": "Finances",
+      "pos": "Point de Vente",
+      "preferences": "Préférences"
+    },
+    "profile": {
+      "title": "Profil de l'entreprise",
+      "description": "Mettez à jour vos informations publiques et les détails du registre officiel.",
+      "name": "Nom de l'entreprise",
+      "namePlaceholder": "Boutika Électronique",
+      "email": "Email public",
+      "emailPlaceholder": "contact@entreprise.com",
+      "emailDesc": "Affiché sur les factures et reçus.",
+      "phone": "Téléphone de contact",
+      "website": "Site web",
+      "address": "Adresse de l'entreprise",
+      "taxId": "Numéro d'Identification Fiscale (NIF)",
+      "commerceReg": "Registre du Commerce (RCCM)",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement..."
+    },
+    "financials": {
+      "title": "Finances & Localisation",
+      "description": "Gérez votre devise de base et les taux de change.",
+      "currency": "Devise de gestion",
+      "currencyPlaceholder": "Sélectionnez une devise",
+      "currencyDesc": "Votre devise principale pour la comptabilité et les analyses.",
+      "rate": "Taux de change (1 USD vers local)",
+      "rateDesc": "Utilisé par le POS pour accepter des paiements multi-devises à la volée.",
+      "save": "Enregistrer les paramètres financiers",
+      "saving": "Enregistrement..."
+    },
+    "pos": {
+      "title": "Point de Vente (POS)",
+      "description": "Personnalisez le comportement du système POS de votre magasin.",
+      "autoPrint": "Impression automatique des reçus",
+      "autoPrintDesc": "Envoyer automatiquement le reçu à l'imprimante après une transaction réussie.",
+      "negative": "Autoriser l'inventaire négatif",
+      "negativeDesc": "Avertissement: Permet au POS de vendre des articles même si le stock est inférieur à zéro.",
+      "footer": "Texte de pied de page du reçu",
+      "footerDesc": "Ce texte apparaîtra au bas de tous les reçus imprimés.",
+      "save": "Enregistrer les paramètres du POS",
+      "saving": "Enregistrement..."
+    },
+    "preferences": {
+      "appearance": "Apparence",
+      "appearanceDesc": "Personnalisez le thème de l'interface de votre tableau de bord.",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système",
+      "themeNote": "S'applique automatiquement à cet appareil uniquement.",
+      "language": "Paramètres de langue",
+      "languageDesc": "Sélectionnez votre langue préférée pour l'interface du tableau de bord.",
+      "langNote": "Se met à jour immédiatement et modifie votre URL.",
+      "english": "Anglais",
+      "french": "Français"
+    }
   }
 }

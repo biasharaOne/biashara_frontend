@@ -9,9 +9,11 @@ import { FinancialSettingsForm } from './components/FinancialSettingsForm';
 import { POSSettingsForm } from './components/POSSettingsForm';
 import { SystemPreferencesForm } from './components/SystemPreferencesForm';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { useTranslations } from 'next-intl';
 
 export default function SettingsPage() {
   const { isLoading } = useTenantSettings();
+  const t = useTranslations('Settings');
 
   if (isLoading) {
     return (
@@ -24,8 +26,8 @@ export default function SettingsPage() {
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <PageHeader 
-        title="Settings" 
-        description="Manage your business profile, financials, and store configurations."
+        title={t('title')} 
+        description={t('description')}
         icon={Settings}
       />
 
@@ -36,28 +38,28 @@ export default function SettingsPage() {
             className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
           >
             <Store className="mr-2 h-4 w-4" />
-            Business Profile
+            {t('tabs.profile')}
           </TabsTrigger>
           <TabsTrigger 
             value="financials" 
             className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
           >
             <Wallet className="mr-2 h-4 w-4" />
-            Financials
+            {t('tabs.financials')}
           </TabsTrigger>
           <TabsTrigger 
             value="pos" 
             className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
           >
             <Calculator className="mr-2 h-4 w-4" />
-            Point of Sale
+            {t('tabs.pos')}
           </TabsTrigger>
           <TabsTrigger 
             value="preferences" 
             className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
           >
             <MonitorCog className="mr-2 h-4 w-4" />
-            Preferences
+            {t('tabs.preferences')}
           </TabsTrigger>
         </TabsList>
 

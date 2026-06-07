@@ -553,5 +553,67 @@
       "rejectDescription": "Please provide a reason for rejecting this upgrade request."
     },
     "cancel": "Cancel"
+  },
+  "Settings": {
+    "title": "Settings",
+    "description": "Manage your business profile, financials, and store configurations.",
+    "tabs": {
+      "profile": "Business Profile",
+      "financials": "Financials",
+      "pos": "Point of Sale",
+      "preferences": "Preferences"
+    },
+    "profile": {
+      "title": "Business Profile",
+      "description": "Update your public-facing business information and official registry details.",
+      "name": "Business Name",
+      "namePlaceholder": "Boutika Electronics",
+      "email": "Public Email",
+      "emailPlaceholder": "contact@business.com",
+      "emailDesc": "Displayed on invoices and receipts.",
+      "phone": "Contact Phone",
+      "website": "Website",
+      "address": "Business Address",
+      "taxId": "Tax ID (NIF)",
+      "commerceReg": "Commerce Registry (RCCM)",
+      "save": "Save Changes",
+      "saving": "Saving..."
+    },
+    "financials": {
+      "title": "Financial & Localization",
+      "description": "Manage your base currency and exchange rates.",
+      "currency": "Management Currency",
+      "currencyPlaceholder": "Select a currency",
+      "currencyDesc": "Your primary currency for accounting and analytics.",
+      "rate": "Exchange Rate (1 USD to local)",
+      "rateDesc": "Used by the POS to accept multi-currency payments on the fly.",
+      "save": "Save Financial Settings",
+      "saving": "Saving..."
+    },
+    "pos": {
+      "title": "Point of Sale (POS)",
+      "description": "Customize the behavior of your store's POS system.",
+      "autoPrint": "Auto-Print Receipts",
+      "autoPrintDesc": "Automatically send the receipt to the printer after a transaction.",
+      "negative": "Allow Negative Inventory",
+      "negativeDesc": "Warning: Allows the POS to sell items even if stock falls below zero.",
+      "footer": "Receipt Footer Text",
+      "footerDesc": "This text will appear at the bottom of all printed receipts.",
+      "save": "Save POS Settings",
+      "saving": "Saving..."
+    },
+    "preferences": {
+      "appearance": "Appearance",
+      "appearanceDesc": "Customize the UI theme of your dashboard.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "themeNote": "Automatically applies to this device only.",
+      "language": "Language Settings",
+      "languageDesc": "Select your preferred language for the dashboard interface.",
+      "langNote": "Updates immediately and changes your URL.",
+      "english": "English",
+      "french": "Français"
+    }
   }
 }

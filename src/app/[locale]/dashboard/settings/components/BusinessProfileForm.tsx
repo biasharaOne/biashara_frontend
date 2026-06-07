@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { useTranslations } from 'next-intl';
 
 import {
   Form,
@@ -20,18 +21,19 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-const formSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
-  email: z.string().email('Invalid email address.').or(z.literal('')),
-  phone: z.string().optional(),
-  website: z.string().url('Invalid URL.').or(z.literal('')).optional(),
-  address: z.string().optional(),
-  tax_id: z.string().optional(),
-  commerce_reg: z.string().optional(),
-});
-
 export function BusinessProfileForm() {
   const { tenantDetails, businessProfile, updateProfile, updateSettings, isUpdatingProfile, isUpdatingSettings } = useTenantSettings();
+  const t = useTranslations('Settings.profile');
+
+  const formSchema = z.object({
+    name: z.string().min(2, 'Name must be at least 2 characters.'),
+    email: z.string().email('Invalid email address.').or(z.literal('')),
+    phone: z.string().optional(),
+    website: z.string().url('Invalid URL.').or(z.literal('')).optional(),
+    address: z.string().optional(),
+    tax_id: z.string().optional(),
+    commerce_reg: z.string().optional(),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -82,9 +84,9 @@ export function BusinessProfileForm() {
   return (
     <Card className="border-0 shadow-none">
       <CardHeader className="px-0">
-        <CardTitle>Business Profile</CardTitle>
+        <CardTitle>{t('title')}</CardTitle>
         <CardDescription>
-          Update your public-facing business information and official registry details.
+          {t('description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
@@ -96,9 +98,9 @@ export function BusinessProfileForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Business Name</FormLabel>
+                  <FormLabel>{t('name')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Boutika Electronics" {...field} />
+                    <Input placeholder={t('namePlaceholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -111,11 +113,11 @@ export function BusinessProfileForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Public Email</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="contact@business.com" {...field} />
+                      <Input type="email" placeholder={t('emailPlaceholder')} {...field} />
                     </FormControl>
-                    <FormDescription>Displayed on invoices and receipts.</FormDescription>
+                    <FormDescription>{t('emailDesc')}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -126,7 +128,7 @@ export function BusinessProfileForm() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Contact Phone</FormLabel>
+                    <FormLabel>{t('phone')}</FormLabel>
                     <FormControl>
                       <Input placeholder="+243 812 345 678" {...field} />
                     </FormControl>
@@ -141,7 +143,7 @@ export function BusinessProfileForm() {
               name="website"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Website</FormLabel>
+                  <FormLabel>{t('website')}</FormLabel>
                   <FormControl>
                     <Input placeholder="https://www.business.com" {...field} />
                   </FormControl>
@@ -155,7 +157,7 @@ export function BusinessProfileForm() {
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Business Address</FormLabel>
+                  <FormLabel>{t('address')}</FormLabel>
                   <FormControl>
                     <Textarea 
                       placeholder="123 Boulevard du 30 Juin, Kinshasa" 
@@ -174,7 +176,7 @@ export function BusinessProfileForm() {
                 name="tax_id"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tax ID (NIF)</FormLabel>
+                    <FormLabel>{t('taxId')}</FormLabel>
                     <FormControl>
                       <Input placeholder="Numéro d'Identification Fiscale" {...field} />
                     </FormControl>
@@ -188,7 +190,7 @@ export function BusinessProfileForm() {
                 name="commerce_reg"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Commerce Registry (RCCM)</FormLabel>
+                    <FormLabel>{t('commerceReg')}</FormLabel>
                     <FormControl>
                       <Input placeholder="Registre de Commerce" {...field} />
                     </FormControl>
@@ -199,7 +201,7 @@ export function BusinessProfileForm() {
             </div>
 
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? 'Saving...' : 'Save Changes'}
+              {isSaving ? t('saving') : t('save')}
             </Button>
           </form>
         </Form>

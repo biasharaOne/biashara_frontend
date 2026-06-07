@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { useTranslations } from 'next-intl';
 
 import {
   Form,
@@ -20,14 +21,15 @@ import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 
-const formSchema = z.object({
-  pos_auto_print_receipt: z.boolean(),
-  pos_allow_negative_inventory: z.boolean(),
-  pos_receipt_footer: z.string().optional(),
-});
-
 export function POSSettingsForm() {
   const { tenantDetails, updateSettings, isUpdatingSettings } = useTenantSettings();
+  const t = useTranslations('Settings.pos');
+
+  const formSchema = z.object({
+    pos_auto_print_receipt: z.boolean(),
+    pos_allow_negative_inventory: z.boolean(),
+    pos_receipt_footer: z.string().optional(),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,9 +61,9 @@ export function POSSettingsForm() {
   return (
     <Card className="border-0 shadow-none">
       <CardHeader className="px-0">
-        <CardTitle>Point of Sale (POS)</CardTitle>
+        <CardTitle>{t('title')}</CardTitle>
         <CardDescription>
-          Customize the behavior of your store's POS system.
+          {t('description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
@@ -75,9 +77,9 @@ export function POSSettingsForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base">Auto-Print Receipts</FormLabel>
+                      <FormLabel className="text-base">{t('autoPrint')}</FormLabel>
                       <FormDescription>
-                        Automatically send the receipt to the printer after a successful transaction.
+                        {t('autoPrintDesc')}
                       </FormDescription>
                     </div>
                     <FormControl>
@@ -96,9 +98,9 @@ export function POSSettingsForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base text-destructive">Allow Negative Inventory</FormLabel>
+                      <FormLabel className="text-base text-destructive">{t('negative')}</FormLabel>
                       <FormDescription>
-                        Warning: Allows the POS to sell items even if stock falls below zero.
+                        {t('negativeDesc')}
                       </FormDescription>
                     </div>
                     <FormControl>
@@ -117,7 +119,7 @@ export function POSSettingsForm() {
               name="pos_receipt_footer"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Receipt Footer Text</FormLabel>
+                  <FormLabel>{t('footer')}</FormLabel>
                   <FormControl>
                     <Textarea 
                       placeholder="Thank you for shopping with us! No refunds after 7 days." 
@@ -126,14 +128,14 @@ export function POSSettingsForm() {
                     />
                   </FormControl>
                   <FormDescription>
-                    This text will appear at the bottom of all printed receipts.
+                    {t('footerDesc')}
                   </FormDescription>
                 </FormItem>
               )}
             />
 
             <Button type="submit" disabled={isUpdatingSettings}>
-              {isUpdatingSettings ? 'Saving...' : 'Save POS Settings'}
+              {isUpdatingSettings ? t('saving') : t('save')}
             </Button>
           </form>
         </Form>
