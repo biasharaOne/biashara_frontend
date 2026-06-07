@@ -3,10 +3,11 @@
 import * as React from 'react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Store, Wallet, Calculator, Settings } from 'lucide-react';
+import { Store, Wallet, Calculator, Settings, MonitorCog } from 'lucide-react';
 import { BusinessProfileForm } from './components/BusinessProfileForm';
 import { FinancialSettingsForm } from './components/FinancialSettingsForm';
 import { POSSettingsForm } from './components/POSSettingsForm';
+import { SystemPreferencesForm } from './components/SystemPreferencesForm';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
 
 export default function SettingsPage() {
@@ -51,6 +52,13 @@ export default function SettingsPage() {
             <Calculator className="mr-2 h-4 w-4" />
             Point of Sale
           </TabsTrigger>
+          <TabsTrigger 
+            value="preferences" 
+            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+          >
+            <MonitorCog className="mr-2 h-4 w-4" />
+            Preferences
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile" className="mt-6 border-none p-0 outline-none">
@@ -63,6 +71,10 @@ export default function SettingsPage() {
 
         <TabsContent value="pos" className="mt-6 border-none p-0 outline-none">
           <POSSettingsForm />
+        </TabsContent>
+
+        <TabsContent value="preferences" className="mt-6 border-none p-0 outline-none">
+          <SystemPreferencesForm />
         </TabsContent>
       </Tabs>
     </div>
