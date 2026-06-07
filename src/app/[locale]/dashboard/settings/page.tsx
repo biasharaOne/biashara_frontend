@@ -24,7 +24,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 overflow-x-hidden">
       <PageHeader 
         title={t('title')} 
         description={t('description')}
@@ -32,7 +32,7 @@ export default function SettingsPage() {
       />
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none p-0 h-auto gap-6">
+        <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none p-0 h-auto gap-4 md:gap-6 flex-row flex-nowrap overflow-x-auto no-scrollbar">
           <TabsTrigger 
             value="profile" 
             className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"

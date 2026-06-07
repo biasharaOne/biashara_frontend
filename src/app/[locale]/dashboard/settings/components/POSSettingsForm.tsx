@@ -59,7 +59,7 @@ export function POSSettingsForm() {
   };
 
   return (
-    <Card className="border-0 shadow-none">
+    <Card className="border-0 p-4 md:p-8 lg:p-12 shadow-none">
       <CardHeader className="px-0">
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>

@@ -28,7 +28,7 @@ export function SystemPreferencesForm() {
     <div className="space-y-8 max-w-4xl">
       {/* Theme Card */}
       <div className="rounded-xl border border-border bg-card text-card-foreground shadow-sm overflow-hidden">
-        <div className="p-6 md:p-8">
+        <div className="p-4 md:p-6 lg:p-8">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-1">
               <h3 className="font-semibold text-lg tracking-tight">{t('appearance')}</h3>
@@ -37,36 +37,33 @@ export function SystemPreferencesForm() {
               </p>
             </div>
 
-            <div className="flex bg-muted/50 p-1 rounded-lg border border-border/50">
+            <div className="flex flex-wrap sm:flex-nowrap bg-muted/50 p-1 rounded-lg border border-border/50 gap-1 sm:gap-0">
               <button
                 onClick={() => setTheme('light')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  theme === 'light'
+                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${theme === 'light'
                     ? 'bg-background shadow-sm text-foreground'
                     : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
-                }`}
+                  }`}
               >
                 <Sun className="h-4 w-4" />
                 {t('light')}
               </button>
               <button
                 onClick={() => setTheme('dark')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  theme === 'dark'
+                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${theme === 'dark'
                     ? 'bg-background shadow-sm text-foreground'
                     : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
-                }`}
+                  }`}
               >
                 <Moon className="h-4 w-4" />
                 {t('dark')}
               </button>
               <button
                 onClick={() => setTheme('system')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  theme === 'system'
+                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${theme === 'system'
                     ? 'bg-background shadow-sm text-foreground'
                     : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
-                }`}
+                  }`}
               >
                 <Monitor className="h-4 w-4" />
                 {t('system')}
@@ -83,7 +80,7 @@ export function SystemPreferencesForm() {
 
       {/* Language Card */}
       <div className="rounded-xl border border-border bg-card text-card-foreground shadow-sm overflow-hidden">
-        <div className="p-6 md:p-8">
+        <div className="p-4 md:p-6 lg:p-8">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-1">
               <h3 className="font-semibold text-lg tracking-tight">{t('language')}</h3>
@@ -98,11 +95,10 @@ export function SystemPreferencesForm() {
                   key={cur}
                   onClick={() => handleLanguageChange(cur)}
                   disabled={isPending}
-                  className={`flex items-center justify-center gap-2 px-6 py-3 rounded-lg border text-sm font-medium transition-all ${
-                    locale === cur
+                  className={`flex items-center justify-center gap-2 px-6 py-3 rounded-lg border text-sm font-medium transition-all ${locale === cur
                       ? 'border-primary bg-primary/5 text-primary'
                       : 'border-border bg-transparent text-muted-foreground hover:border-border/80 hover:bg-accent/50 hover:text-foreground'
-                  } ${isPending ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    } ${isPending ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                   {isPending && locale !== cur ? <Loader2 className="h-4 w-4 animate-spin" /> : <Languages className="h-4 w-4" />}
                   {cur === 'en' ? t('english') : cur === 'fr' ? t('french') : cur.toUpperCase()}
