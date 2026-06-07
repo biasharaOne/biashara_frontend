@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Store, Wallet, Calculator } from 'lucide-react';
+import { Store, Wallet, Calculator, Settings } from 'lucide-react';
 import { BusinessProfileForm } from './components/BusinessProfileForm';
 import { FinancialSettingsForm } from './components/FinancialSettingsForm';
 import { POSSettingsForm } from './components/POSSettingsForm';
@@ -25,6 +25,7 @@ export default function SettingsPage() {
       <PageHeader 
         title="Settings" 
         description="Manage your business profile, financials, and store configurations."
+        icon={Settings}
       />
 
       <Tabs defaultValue="profile" className="space-y-6">

@@ -21,8 +21,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 
 const formSchema = z.object({
-  pos_auto_print_receipt: z.boolean().default(false),
-  pos_allow_negative_inventory: z.boolean().default(false),
+  pos_auto_print_receipt: z.boolean(),
+  pos_allow_negative_inventory: z.boolean(),
   pos_receipt_footer: z.string().optional(),
 });
 
