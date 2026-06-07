@@ -59,15 +59,17 @@ export const authService = {
   /**
    * Confirms password reset with uid, token and new password.
    */
-  confirmPasswordReset: async (data: { uid: string; token: string; new_password1: string; new_password2: string }) => {
+  confirmPasswordReset: async (data: { uid: string; token: string; password1: string; password2: string }) => {
     console.log('🔐 [authService] Confirming password reset for UID:', data.uid);
-    // We send them in both the URL path and body for maximum compatibility with different DRF/dj-rest-auth versions
-    const response = await api.post(`users/auth/password/reset/confirm/${data.uid}/${data.token}/`, {
-      ...data,
-      uidb64: data.uid,
-      user_id: data.uid,
-      userId: data.uid
+    
+    // dj-rest-auth exact specs: uid, token, new_password1, new_password2
+    const response = await api.post('users/auth/password/reset/confirm/', {
+      uid: data.uid,
+      token: data.token,
+      new_password1: data.password1,
+      new_password2: data.password2
     });
+    
     console.log('✅ [authService] Password reset confirm success');
     return response.data;
   },

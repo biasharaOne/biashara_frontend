@@ -143,15 +143,21 @@ export function UserActions({ user, onViewDetails, onMigrateRole }: UserActionsP
           <DropdownMenuItem 
             className="gap-3 py-2.5 rounded-lg text-red-500 focus:text-red-500 focus:bg-red-50"
             onClick={() => {
-              if (confirm(t('confirmKill'))) {
+              if (confirm(
+                `⚠️ Revoke & Deactivate "${user.email}"?\n\n` +
+                `This will:\n` +
+                `• Terminate ALL active sessions immediately\n` +
+                `• Deactivate the account (blocks new logins)\n\n` +
+                `The account can be re-activated from the admin panel.`
+              )) {
                 revokeSessions.mutate(user.id);
               }
             }}
           >
             <Ban className="size-4" />
             <div className="flex flex-col">
-              <span className="text-sm font-medium">{t('killSessions')}</span>
-              <span className="text-[10px] text-muted-foreground opacity-70 italic truncate">Revoke all tokens</span>
+              <span className="text-sm font-medium">Revoke &amp; Deactivate</span>
+              <span className="text-[10px] text-muted-foreground opacity-70 italic truncate">Kill sessions + disable account</span>
             </div>
           </DropdownMenuItem>
         </DropdownMenuGroup>

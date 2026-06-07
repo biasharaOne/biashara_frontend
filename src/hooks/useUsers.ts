@@ -147,17 +147,19 @@ export const useUserActions = () => {
     }
   });
 
-  // Session Revocation (Kill-Switch)
+  // Session Revocation + Account Deactivation (Kill-Switch)
   const revokeSessions = useMutation({
     mutationFn: async (id: string) => {
       const response = await api.delete(`platform-admin/users/${id}/sessions/`);
       return response.data;
     },
-    onSuccess: () => {
-      toast.success('All active sessions revoked successfully');
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+      queryClient.invalidateQueries({ queryKey: ['users-stats'] });
+      toast.success(data?.message || 'User revoked and account deactivated successfully');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.detail || 'Failed to revoke sessions');
+      toast.error(error.response?.data?.error || 'Failed to revoke user account');
     }
   });
 

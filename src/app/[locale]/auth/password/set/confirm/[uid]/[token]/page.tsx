@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
@@ -39,6 +39,12 @@ export default function PasswordSetConfirmPage() {
   const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
+  useEffect(() => {
+    authService.initializeCsrf().catch((err) => {
+      console.error('❌ [PasswordSetConfirmPage] Failed to initialize CSRF:', err);
+    });
+  }, []);
+
   const {
     register,
     handleSubmit,
@@ -60,8 +66,8 @@ export default function PasswordSetConfirmPage() {
       await authService.confirmPasswordReset({
         uid,
         token,
-        new_password1: data.new_password1,
-        new_password2: data.new_password2,
+        password1: data.new_password1,
+        password2: data.new_password2,
       });
 
       console.log('✅ [PasswordSetConfirmPage] Password set successful');
