@@ -20,7 +20,7 @@ import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UpgradePlanSheet } from '@/components/features/tenant/billing/UpgradePlanSheet';
-import { Zap, LogOut, LayoutDashboard, Store, Settings, Users, Package, ShoppingCart, BarChart3, ShieldCheck, ChevronRight } from 'lucide-react';
+import { Zap, LogOut, LayoutDashboard, Store, Settings, Users, Package, ShoppingCart, BarChart3, ShieldCheck, ChevronRight, Calculator } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface NavItem {
@@ -39,31 +39,36 @@ const tenantNav: NavItem[] = [
   {
     title: 'Inventory',
     icon: Package,
-    url: '/inventory',
+    url: '/dashboard/inventory',
     items: [
-      { title: 'Products', url: '/inventory/products' },
-      { title: 'Categories', url: '/inventory/categories' },
+      { title: 'Products', url: '/dashboard/inventory/products' },
+      { title: 'Categories', url: '/dashboard/inventory/categories' },
     ]
   },
   {
     title: 'Sales',
     icon: ShoppingCart,
-    url: '/sales',
+    url: '/dashboard/sales',
+  },
+  {
+    title: 'POS',
+    icon: Calculator,
+    url: '/dashboard/pos',
   },
   {
     title: 'Analytics',
     icon: BarChart3,
-    url: '/analytics',
+    url: '/dashboard/analytics',
   },
   {
     title: 'Team',
     icon: Users,
-    url: '/team',
+    url: '/dashboard/team',
   },
   {
     title: 'Settings',
     icon: Settings,
-    url: '/settings',
+    url: '/dashboard/settings',
   },
 ];
 

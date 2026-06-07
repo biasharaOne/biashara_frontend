@@ -1,48 +1,76 @@
 import api from './axios';
 
-export interface CreateTenantPayload {
-  name: string;
+export interface TenantBusinessProfile {
+  address: string;
   phone: string;
-  currency?: string;
-  exchange_rate?: string;
-  address?: string;
-  business_email?: string;
-  tax_id?: string;
-  commerce_reg?: string;
-  website?: string;
+  email: string;
+  tax_id: string;
+  commerce_reg: string;
+  website: string;
+  logo: string | null;
 }
 
-export interface TenantResponse {
+export interface TenantSettingsJSON {
+  pos_auto_print_receipt?: boolean;
+  pos_receipt_footer?: string;
+  pos_allow_negative_inventory?: boolean;
+  [key: string]: any;
+}
+
+export interface TenantDetails {
   id: string;
   name: string;
-  phone: string;
-  currency: string;
-  exchange_rate: string;
-  owner: string;
+  subdomain: string;
+  is_active: boolean;
+  base_currency: string;
+  current_exchange_rate: string;
+  storage_used_bytes: number;
+  settings: TenantSettingsJSON;
+  business_profile: TenantBusinessProfile;
+  subscription: {
+    plan_name: string;
+    plan_slug: string;
+    status: string;
+    current_period_end: string;
+  } | null;
+  created_at: string;
 }
 
 export const tenantService = {
   /**
+   * Fetches details of the current authenticated user's tenant.
+   */
+  getMe: async (): Promise<TenantDetails> => {
+    const response = await api.get('tenants/me/');
+    return response.data;
+  },
+
+  /**
+   * Fetches business profile of the current authenticated user's tenant.
+   */
+  getProfile: async (): Promise<TenantBusinessProfile> => {
+    const response = await api.get('tenants/profile/');
+    return response.data;
+  },
+
+  /**
    * Updates the tenant's business profile (Address, NIF, RCCM, etc.).
    */
-  updateProfile: async (data: Partial<CreateTenantPayload>): Promise<any> => {
+  updateProfile: async (data: Partial<TenantBusinessProfile>): Promise<TenantBusinessProfile> => {
     const response = await api.patch('tenants/profile/', data);
     return response.data;
   },
 
   /**
-   * Updates the tenant's core settings (Currency, Exchange Rate).
+   * Updates the tenant's core settings (Currency, Exchange Rate, JSON settings).
    */
-  updateSettings: async (data: { base_currency: string; current_exchange_rate: string }): Promise<any> => {
+  updateSettings: async (data: Partial<{
+    name: string;
+    base_currency: string;
+    current_exchange_rate: string | number;
+    settings: TenantSettingsJSON;
+  }>): Promise<TenantDetails> => {
     const response = await api.patch('tenants/me/', data);
-    return response.data;
-  },
-
-  /**
-   * Fetches details of a specific tenant.
-   */
-  getTenant: async (id: string): Promise<TenantResponse> => {
-    const response = await api.get(`tenants/${id}/`);
     return response.data;
   },
 };
