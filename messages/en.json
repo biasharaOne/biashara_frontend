@@ -615,5 +615,48 @@
       "english": "English",
       "french": "Français"
     }
+  },
+  "Inventory": {
+    "Categories": {
+      "title": "Categories",
+      "description": "Manage hierarchical categories to organize your products efficiently.",
+      "addCategory": "Add Category",
+      "editCategory": "Edit Category",
+      "searchPlaceholder": "Search categories...",
+      "table": {
+        "name": "Name",
+        "slug": "Slug",
+        "parent": "Parent Category",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "form": {
+        "name": "Category Name",
+        "namePlaceholder": "e.g., Laptops",
+        "parent": "Parent Category",
+        "parentPlaceholder": "Select a parent (optional)",
+        "description": "Description",
+        "descriptionPlaceholder": "Short description of this category",
+        "ordering": "Display Order",
+        "isActive": "Is Active",
+        "isActiveDesc": "Make this category visible in the POS and Storefront.",
+        "save": "Save Category",
+        "saving": "Saving..."
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "deleteConfirm": {
+        "title": "Delete Category",
+        "description": "Are you sure you want to delete this category? This action cannot be undone.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
   }
 }

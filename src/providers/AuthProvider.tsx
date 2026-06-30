@@ -29,7 +29,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             is_onboarded: user.is_onboarded,
             must_change_password: user.must_change_password,
           });
-          setTenantId(user.tenant?.id || null);
+          
+          // For regular users, enforce their assigned tenant
+          // For superusers, preserve the currently selected tenant from persistent storage
+          if (!user.is_superuser) {
+            setTenantId(user.tenant?.id || null);
+          }
         }
         return user;
       } catch (error) {

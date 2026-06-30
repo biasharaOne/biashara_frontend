@@ -588,5 +588,48 @@
       "english": "Anglais",
       "french": "Français"
     }
+  },
+  "Inventory": {
+    "Categories": {
+      "title": "Catégories",
+      "description": "Gérez les catégories hiérarchiques pour organiser efficacement vos produits.",
+      "addCategory": "Ajouter une Catégorie",
+      "editCategory": "Modifier la Catégorie",
+      "searchPlaceholder": "Rechercher des catégories...",
+      "table": {
+        "name": "Nom",
+        "slug": "Slug",
+        "parent": "Catégorie Parente",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "form": {
+        "name": "Nom de la Catégorie",
+        "namePlaceholder": "ex: Ordinateurs",
+        "parent": "Catégorie Parente",
+        "parentPlaceholder": "Sélectionnez un parent (optionnel)",
+        "description": "Description",
+        "descriptionPlaceholder": "Courte description de cette catégorie",
+        "ordering": "Ordre d'Affichage",
+        "isActive": "Est Active",
+        "isActiveDesc": "Rendre cette catégorie visible dans le POS et la vitrine.",
+        "save": "Enregistrer la Catégorie",
+        "saving": "Enregistrement..."
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "actions": {
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      },
+      "deleteConfirm": {
+        "title": "Supprimer la Catégorie",
+        "description": "Êtes-vous sûr de vouloir supprimer cette catégorie ? Cette action est irréversible.",
+        "confirm": "Supprimer",
+        "cancel": "Annuler"
+      }
+    }
   }
 }

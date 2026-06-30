@@ -86,7 +86,7 @@ export const useUserActions = () => {
   // Toggle Activation
   const toggleActivation = useMutation({
     mutationFn: async (id: string) => {
-      const response = await api.patch(`platform-admin/users/${id}/toggle/`);
+      const response = await api.patch(`platform-admin/users/${id}/status/`);
       return response.data;
     },
     onSuccess: () => {
@@ -102,7 +102,7 @@ export const useUserActions = () => {
   // Manual Verification
   const verifyUser = useMutation({
     mutationFn: async (id: string) => {
-      const response = await api.post(`platform-admin/users/${id}/verify/`);
+      const response = await api.post(`platform-admin/users/${id}/verification/`);
       return response.data;
     },
     onSuccess: () => {
@@ -118,7 +118,7 @@ export const useUserActions = () => {
   // Password Reset Trigger
   const triggerPasswordReset = useMutation({
     mutationFn: async (id: string) => {
-      const response = await api.post(`platform-admin/users/${id}/reset-password/`);
+      const response = await api.post(`platform-admin/users/${id}/password-reset-email/`);
       return response.data;
     },
     onSuccess: () => {
@@ -132,7 +132,7 @@ export const useUserActions = () => {
   // Direct Impersonation
   const impersonateUser = useMutation({
     mutationFn: async (id: string) => {
-      const response = await api.post(`platform-admin/users/${id}/impersonate/`);
+      const response = await api.post(`platform-admin/users/${id}/impersonation-token/`);
       return response.data;
     },
     onSuccess: (data) => {
@@ -156,10 +156,10 @@ export const useUserActions = () => {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       queryClient.invalidateQueries({ queryKey: ['users-stats'] });
-      toast.success(data?.message || 'User revoked and account deactivated successfully');
+      toast.success('User revoked and account deactivated successfully');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.error || 'Failed to revoke user account');
+      toast.error(error.response?.data?.detail || 'Failed to revoke user account');
     }
   });
 
@@ -181,7 +181,7 @@ export const useUserActions = () => {
   // Forced Password Policy
   const forcePasswordChange = useMutation({
     mutationFn: async (id: string) => {
-      const response = await api.post(`platform-admin/users/${id}/force-password-change/`);
+      const response = await api.post(`platform-admin/users/${id}/password-change-requirement/`);
       return response.data;
     },
     onSuccess: () => {

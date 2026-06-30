@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import api from '@/api/client';
+import api from '@/api/axios';
 import { toast } from 'sonner';
 
 export interface SystemSettings {

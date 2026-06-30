@@ -115,7 +115,7 @@ export const useTenantActions = () => {
   // Toggle Activation
   const toggleActivation = useMutation({
     mutationFn: async (id: string) => {
-      const response = await api.patch(`platform-admin/tenants/${id}/toggle/`);
+      const response = await api.patch(`platform-admin/tenants/${id}/status/`);
       return response.data;
     },
     onSuccess: () => {
@@ -131,7 +131,7 @@ export const useTenantActions = () => {
   const impersonate = useMutation({
     mutationFn: async (id: string) => {
       console.log('🛡️ [impersonate] Initiating session for tenant:', id);
-      const response = await api.post(`platform-admin/tenants/${id}/impersonate/`);
+      const response = await api.post(`platform-admin/tenants/${id}/impersonation-token/`);
       console.log('✅ [impersonate] Success response:', response.data);
       return response.data;
     },

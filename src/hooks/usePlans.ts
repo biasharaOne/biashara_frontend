@@ -17,7 +17,7 @@ export const usePlans = (filters: PlanFilters = {}) => {
       toast.success('Plan created successfully');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to create plan');
+      toast.error(error.response?.data?.detail || 'Failed to create plan');
     },
   });
 
@@ -29,7 +29,7 @@ export const usePlans = (filters: PlanFilters = {}) => {
       toast.success('Plan updated successfully');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to update plan');
+      toast.error(error.response?.data?.detail || 'Failed to update plan');
     },
   });
 
@@ -42,7 +42,7 @@ export const usePlans = (filters: PlanFilters = {}) => {
       toast.success('Plan archived successfully');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to delete plan');
+      toast.error(error.response?.data?.detail || 'Failed to delete plan');
     },
   });
 
@@ -53,7 +53,7 @@ export const usePlans = (filters: PlanFilters = {}) => {
       toast.success('Plan restored successfully');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to restore plan');
+      toast.error(error.response?.data?.detail || 'Failed to restore plan');
     },
   });
 

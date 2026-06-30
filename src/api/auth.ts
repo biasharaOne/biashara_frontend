@@ -42,7 +42,7 @@ export const authService = {
    * Registers a new user.
    */
   register: async (data: any) => {
-    const response = await api.post('users/auth/register/', data);
+    const response = await api.post('users/auth/tenant-registrations/', data);
     return response.data;
   },
 
@@ -79,7 +79,7 @@ export const authService = {
    */
   exchangeImpersonationToken: async (token: string) => {
     console.log('🛡️ [authService] Exchanging impersonation token');
-    const response = await api.post('users/auth/impersonate/exchange/', { token });
+    const response = await api.post('users/auth/impersonation-sessions/', { token });
     console.log('✅ [authService] Token exchange success');
     return response.data;
   },

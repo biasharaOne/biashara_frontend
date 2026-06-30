@@ -51,8 +51,8 @@ export interface SystemMetricsData {
 }
 
 const fetchSystemMetrics = async (): Promise<SystemMetricsData[]> => {
-  const response = await api.get<{ data: SystemMetricsData[] }>('/health/metrics/');
-  return response.data.data;
+  const response = await api.get<SystemMetricsData[]>('/health/metrics/');
+  return response.data;
 };
 
 

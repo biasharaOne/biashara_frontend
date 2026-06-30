@@ -76,7 +76,7 @@ export const plansApi = {
   },
 
   restorePlan: async (id: string) => {
-    const response = await axiosInstance.post(getApiUrl(`${PLANS_BASE_URL}${id}/restore/`));
+    const response = await axiosInstance.post(getApiUrl(`${PLANS_BASE_URL}${id}/restoration/`));
     return response.data;
   }
 };

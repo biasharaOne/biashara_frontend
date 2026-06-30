@@ -114,12 +114,12 @@ export const subscriptionsApi = {
     notes?: string;
     plan_id?: string;
   }) => {
-    const response = await axiosInstance.post(getApiUrl(`${BASE_URL}${id}/validate/`), data);
+    const response = await axiosInstance.post(getApiUrl(`${BASE_URL}${id}/validation/`), data);
     return response.data;
   },
 
   toggleBlock: async (id: string) => {
-    const response = await axiosInstance.post(getApiUrl(`${BASE_URL}${id}/toggle-block/`));
+    const response = await axiosInstance.patch(getApiUrl(`${BASE_URL}${id}/status/`));
     return response.data;
   },
 
@@ -134,7 +134,7 @@ export const subscriptionsApi = {
     action: 'APPROVE' | 'REJECT';
     notes?: string;
   }) => {
-    const response = await axiosInstance.post(getApiUrl(`${BASE_URL}requests/${id}/action/`), data);
+    const response = await axiosInstance.patch(getApiUrl(`${BASE_URL}requests/${id}/status/`), data);
     return response.data;
   },
 
@@ -147,7 +147,7 @@ export const subscriptionsApi = {
    * (Tenant) Request a plan upgrade
    */
   requestUpgrade: async (planId: string): Promise<any> => {
-    const response = await axiosInstance.post(getApiUrl('tenants/subscription/upgrade/'), { plan: planId });
+    const response = await axiosInstance.post(getApiUrl('tenants/subscription-upgrade-requests/'), { plan: planId });
     return response.data;
   },
 

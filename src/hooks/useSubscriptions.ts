@@ -55,16 +55,14 @@ export const useSubscriptionActions = () => {
       queryClient.invalidateQueries({ queryKey: ['subscriptions'] });
       queryClient.invalidateQueries({ queryKey: ['subscription-stats'] });
       
-      const expiryMsg = data.new_expiry ? ` (New expiry: ${new Date(data.new_expiry).toLocaleDateString()})` : '';
-      const stackMsg = data.is_stacking ? 'Consecutive payment stacked.' : 'Subscription validated successfully.';
-      
-      toast.success(`${stackMsg}${expiryMsg}`);
+      const expiryMsg = data.current_period_end ? ` (Expiry: ${new Date(data.current_period_end).toLocaleDateString()})` : '';
+      toast.success(`Subscription validated successfully.${expiryMsg}`);
     },
     onError: (error: any) => {
       if (error.response?.status === 409) {
         toast.error('Transaction reference already exists. Please use a unique reference.');
       } else {
-        toast.error(error.response?.data?.message || 'Failed to validate subscription');
+        toast.error(error.response?.data?.detail || 'Failed to validate subscription');
       }
     },
   });
@@ -76,7 +74,7 @@ export const useSubscriptionActions = () => {
       toast.success('Subscription block status updated');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to update block status');
+      toast.error(error.response?.data?.detail || 'Failed to update block status');
     },
   });
 
@@ -91,7 +89,7 @@ export const useSubscriptionActions = () => {
       toast.success(`Request ${variables.data.action.toLowerCase()}ed successfully`);
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to process upgrade request');
+      toast.error(error.response?.data?.detail || 'Failed to process upgrade request');
     },
   });
 
@@ -114,7 +112,7 @@ export function useRequestUpgrade() {
       toast.success('Upgrade request submitted successfully! Our team will review it shortly.');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to submit upgrade request');
+      toast.error(error.response?.data?.detail || 'Failed to submit upgrade request');
     },
   });
 

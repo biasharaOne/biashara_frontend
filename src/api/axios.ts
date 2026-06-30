@@ -35,9 +35,21 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor: Handle 401 Unauthorized & Token Refresh
+// Response interceptor: Handle 401 Unauthorized, Token Refresh & Central Response Unwrapping
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // Automatically unwrap the backend's CentralResponseRenderer envelope
+    // so the rest of the frontend code doesn't have to change at all.
+    if (
+      response.data && 
+      response.data.success === true && 
+      response.data.code === 'success' && 
+      'data' in response.data
+    ) {
+      response.data = response.data.data;
+    }
+    return response;
+  },
   async (error) => {
     const originalRequest = error.config;
 
