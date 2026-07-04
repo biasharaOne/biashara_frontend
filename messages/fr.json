@@ -530,6 +530,57 @@
     "cancel": "Annuler"
   },
   "Settings": {
+    "financials": {
+      "taxRate": "Taux de Taxe (%)",
+      "taxRateDesc": "Pourcentage appliqué aux transactions.",
+      "taxMode": "Mode de Calcul de la Taxe",
+      "taxModeDesc": "Choisissez comment les taxes sont appliquées aux prix.",
+      "taxInclusive": "Inclus (La taxe est intégrée au prix)",
+      "taxExclusive": "Exclusif (La taxe est ajoutée en plus du prix)",
+      "exchangeRates": "Devises Secondaires & Taux",
+      "exchangeRatesDesc": "Ajoutez des devises secondaires et définissez leur taux de change par rapport à votre devise de base.",
+      "addCurrency": "Ajouter une Devise Secondaire",
+      "currencies": {
+        "USD": "USD - Dollar américain",
+        "CDF": "CDF - Franc congolais",
+        "EUR": "EUR - Euro",
+        "XAF": "XAF - Franc CFA (CEMAC)",
+        "XOF": "XOF - Franc CFA (UEMOA)",
+        "KES": "KES - Shilling kényan",
+        "ZAR": "ZAR - Rand sud-africain",
+        "RWF": "RWF - Franc rwandais",
+        "TZS": "TZS - Shilling tanzanien",
+        "UGX": "UGX - Shilling ougandais"
+      },
+      "title": "Finances & Localisation",
+      "description": "Gérez votre devise de base et les taux de change.",
+      "currency": "Devise de la Boutique",
+      "currencyPlaceholder": "Sélectionnez une devise",
+      "currencyDesc": "Votre devise principale pour la comptabilité et les analyses.",
+      "rate": "Taux de change (1 USD vers local)",
+      "rateDesc": "Utilisé par le POS pour accepter des paiements multi-devises à la volée.",
+      "save": "Enregistrer les paramètres financiers",
+      "saving": "Enregistrement...",
+      "customCurrency": "Autre (Personnalisé...)"
+    },
+    "pos": {
+      "manualDiscounts": "Autoriser les Remises Manuelles",
+      "manualDiscountsDesc": "Autoriser les caissiers à appliquer des remises personnalisées lors du paiement.",
+      "requireCustomer": "Exiger le Profil Client",
+      "requireCustomerDesc": "Forcer les caissiers à associer un client enregistré à chaque vente.",
+      "header": "En-tête du Reçu",
+      "headerDesc": "Texte affiché en haut des reçus imprimés (ex. NIF, Message de bienvenue).",
+      "title": "Point de Vente (POS)",
+      "description": "Personnalisez le comportement du système POS de votre magasin.",
+      "autoPrint": "Impression automatique des reçus",
+      "autoPrintDesc": "Envoyer automatiquement le reçu à l'imprimante après une transaction réussie.",
+      "negative": "Autoriser l'inventaire négatif",
+      "negativeDesc": "Avertissement: Permet au POS de vendre des articles même si le stock est inférieur à zéro.",
+      "footer": "Texte de pied de page du reçu",
+      "footerDesc": "Ce texte apparaîtra au bas de tous les reçus imprimés.",
+      "save": "Enregistrer les paramètres du POS",
+      "saving": "Enregistrement..."
+    },
     "title": "Paramètres",
     "description": "Gérez votre profil d'entreprise, vos finances et les configurations de votre boutique.",
     "tabs": {
@@ -552,29 +603,6 @@
       "taxId": "Numéro d'Identification Fiscale (NIF)",
       "commerceReg": "Registre du Commerce (RCCM)",
       "save": "Enregistrer les modifications",
-      "saving": "Enregistrement..."
-    },
-    "financials": {
-      "title": "Finances & Localisation",
-      "description": "Gérez votre devise de base et les taux de change.",
-      "currency": "Devise de gestion",
-      "currencyPlaceholder": "Sélectionnez une devise",
-      "currencyDesc": "Votre devise principale pour la comptabilité et les analyses.",
-      "rate": "Taux de change (1 USD vers local)",
-      "rateDesc": "Utilisé par le POS pour accepter des paiements multi-devises à la volée.",
-      "save": "Enregistrer les paramètres financiers",
-      "saving": "Enregistrement..."
-    },
-    "pos": {
-      "title": "Point de Vente (POS)",
-      "description": "Personnalisez le comportement du système POS de votre magasin.",
-      "autoPrint": "Impression automatique des reçus",
-      "autoPrintDesc": "Envoyer automatiquement le reçu à l'imprimante après une transaction réussie.",
-      "negative": "Autoriser l'inventaire négatif",
-      "negativeDesc": "Avertissement: Permet au POS de vendre des articles même si le stock est inférieur à zéro.",
-      "footer": "Texte de pied de page du reçu",
-      "footerDesc": "Ce texte apparaîtra au bas de tous les reçus imprimés.",
-      "save": "Enregistrer les paramètres du POS",
       "saving": "Enregistrement..."
     },
     "preferences": {
@@ -632,6 +660,23 @@
         "confirm": "Supprimer",
         "cancel": "Annuler"
       }
+    }
+  },
+  "Pos": {
+    "current_order": "Commande Actuelle",
+    "clear": "Effacer",
+    "cart_empty": "Votre panier est vide",
+    "subtotal": "Sous-total",
+    "tax": "TVA",
+    "total": "Total",
+    "pay": "Payer",
+    "search_products": "Rechercher des produits...",
+    "no_products": "Aucun produit trouvé",
+    "terminal": "Terminal de Paiement",
+    "checkout": {
+      "title": "Paiement",
+      "total_due": "Total à payer",
+      "confirm": "Confirmer le paiement"
     }
   }
 }

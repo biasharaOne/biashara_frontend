@@ -519,5 +519,57 @@
       "rejectDescription": "Tafadhali toa sababu ya kukataa ombi hili la uboreshaji."
     },
     "cancel": "Ghairi"
+  },
+  "Pos": {
+    "current_order": "Agizo la Sasa",
+    "clear": "Futa",
+    "cart_empty": "Kikapu chako ni kitupu",
+    "subtotal": "Jumla Ndogo",
+    "tax": "Kodi",
+    "total": "Jumla",
+    "pay": "Lipa",
+    "search_products": "Tafuta bidhaa...",
+    "no_products": "Hakuna bidhaa zilizopatikana",
+    "terminal": "Sehemu ya Mauzo",
+    "checkout": {
+      "title": "Malipo",
+      "total_due": "Jumla Inayodaiwa",
+      "confirm": "Thibitisha Malipo"
+    }
+  },
+  "Settings": {
+    "financials": {
+      "taxRate": "Kiwango cha Kodi (%)",
+      "taxRateDesc": "Asilimia inayotumika kwa miamala.",
+      "taxMode": "Njia ya Kukokotoa Kodi",
+      "taxModeDesc": "Chagua jinsi kodi inavyotumika kwenye bei.",
+      "taxInclusive": "Pamoja (Kodi imo ndani ya bei)",
+      "taxExclusive": "Kando (Kodi inaongezwa juu ya bei)",
+      "exchangeRates": "Sarafu za Ziada & Viwango",
+      "exchangeRatesDesc": "Ongeza sarafu za ziada na ufafanue kiwango chao dhidi ya Sarafu yako ya Msingi.",
+      "addCurrency": "Ongeza Sarafu ya Ziada",
+      "currencies": {
+        "USD": "USD - Dola ya Marekani",
+        "CDF": "CDF - Faranga ya Kongo",
+        "EUR": "EUR - Yuro",
+        "XAF": "XAF - Faranga ya CFA ya Afrika ya Kati",
+        "XOF": "XOF - Faranga ya CFA ya Afrika Magharibi",
+        "KES": "KES - Shilingi ya Kenya",
+        "ZAR": "ZAR - Randi ya Afrika Kusini",
+        "RWF": "RWF - Faranga ya Rwanda",
+        "TZS": "TZS - Shilingi ya Tanzania",
+        "UGX": "UGX - Shilingi ya Uganda"
+      },
+      "customCurrency": "Nyingine (Binafsi...)",
+      "currency": "Sarafu ya Duka"
+    },
+    "pos": {
+      "manualDiscounts": "Ruhusu Punguzo la Mwongozo",
+      "manualDiscountsDesc": "Ruhusu wauzaji kutumia punguzo maalum wakati wa malipo.",
+      "requireCustomer": "Hitaji Profaili ya Mteja",
+      "requireCustomerDesc": "Lazimisha wauzaji kuunganisha mteja aliyesajiliwa na kila mauzo.",
+      "header": "Kichwa cha Risiti",
+      "headerDesc": "Maandishi yanayoonyeshwa juu ya risiti zilizochapishwa."
+    }
   }
 }

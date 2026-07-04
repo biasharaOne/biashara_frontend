@@ -1,4 +1,4 @@
-import api from './axios';
+  import api from './axios';
 
 export interface TenantBusinessProfile {
   address: string;
@@ -13,7 +13,13 @@ export interface TenantBusinessProfile {
 export interface TenantSettingsJSON {
   pos_auto_print_receipt?: boolean;
   pos_receipt_footer?: string;
+  pos_receipt_header?: string;
   pos_allow_negative_inventory?: boolean;
+  pos_allow_manual_discounts?: boolean;
+  pos_require_customer?: boolean;
+  tax_mode?: 'inclusive' | 'exclusive';
+  tax_rate_percent?: number;
+  exchange_rates?: Record<string, number>;
   [key: string]: any;
 }
 

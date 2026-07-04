@@ -557,6 +557,57 @@
     "cancel": "Cancel"
   },
   "Settings": {
+    "financials": {
+      "taxRate": "Tax Rate (%)",
+      "taxRateDesc": "Percentage applied to transactions.",
+      "taxMode": "Tax Calculation Mode",
+      "taxModeDesc": "Choose how taxes are applied to prices.",
+      "taxInclusive": "Inclusive (Tax is built into the price)",
+      "taxExclusive": "Exclusive (Tax is added on top of the price)",
+      "exchangeRates": "Secondary Currencies & Rates",
+      "exchangeRatesDesc": "Add secondary currencies and define their exchange rate against your Base Currency.",
+      "addCurrency": "Add Secondary Currency",
+      "currencies": {
+        "USD": "USD - US Dollar",
+        "CDF": "CDF - Congolese Franc",
+        "EUR": "EUR - Euro",
+        "XAF": "XAF - Central African CFA",
+        "XOF": "XOF - West African CFA",
+        "KES": "KES - Kenyan Shilling",
+        "ZAR": "ZAR - South African Rand",
+        "RWF": "RWF - Rwandan Franc",
+        "TZS": "TZS - Tanzanian Shilling",
+        "UGX": "UGX - Ugandan Shilling"
+      },
+      "title": "Financial & Localization",
+      "description": "Manage your base currency and exchange rates.",
+      "currency": "Store Currency",
+      "currencyPlaceholder": "Select a currency",
+      "currencyDesc": "Your primary currency for accounting and analytics.",
+      "rate": "Exchange Rate (1 USD to local)",
+      "rateDesc": "Used by the POS to accept multi-currency payments on the fly.",
+      "save": "Save Financial Settings",
+      "saving": "Saving...",
+      "customCurrency": "Other (Custom...)"
+    },
+    "pos": {
+      "manualDiscounts": "Allow Manual Discounts",
+      "manualDiscountsDesc": "Allow cashiers to apply custom discounts during checkout.",
+      "requireCustomer": "Require Customer Profile",
+      "requireCustomerDesc": "Force cashiers to attach a registered customer to every sale.",
+      "header": "Receipt Header",
+      "headerDesc": "Text displayed at the top of printed receipts (e.g., Tax ID, Welcome Message).",
+      "title": "Point of Sale (POS)",
+      "description": "Customize the behavior of your store's POS system.",
+      "autoPrint": "Auto-Print Receipts",
+      "autoPrintDesc": "Automatically send the receipt to the printer after a transaction.",
+      "negative": "Allow Negative Inventory",
+      "negativeDesc": "Warning: Allows the POS to sell items even if stock falls below zero.",
+      "footer": "Receipt Footer Text",
+      "footerDesc": "This text will appear at the bottom of all printed receipts.",
+      "save": "Save POS Settings",
+      "saving": "Saving..."
+    },
     "title": "Settings",
     "description": "Manage your business profile, financials, and store configurations.",
     "tabs": {
@@ -579,29 +630,6 @@
       "taxId": "Tax ID (NIF)",
       "commerceReg": "Commerce Registry (RCCM)",
       "save": "Save Changes",
-      "saving": "Saving..."
-    },
-    "financials": {
-      "title": "Financial & Localization",
-      "description": "Manage your base currency and exchange rates.",
-      "currency": "Management Currency",
-      "currencyPlaceholder": "Select a currency",
-      "currencyDesc": "Your primary currency for accounting and analytics.",
-      "rate": "Exchange Rate (1 USD to local)",
-      "rateDesc": "Used by the POS to accept multi-currency payments on the fly.",
-      "save": "Save Financial Settings",
-      "saving": "Saving..."
-    },
-    "pos": {
-      "title": "Point of Sale (POS)",
-      "description": "Customize the behavior of your store's POS system.",
-      "autoPrint": "Auto-Print Receipts",
-      "autoPrintDesc": "Automatically send the receipt to the printer after a transaction.",
-      "negative": "Allow Negative Inventory",
-      "negativeDesc": "Warning: Allows the POS to sell items even if stock falls below zero.",
-      "footer": "Receipt Footer Text",
-      "footerDesc": "This text will appear at the bottom of all printed receipts.",
-      "save": "Save POS Settings",
       "saving": "Saving..."
     },
     "preferences": {
@@ -659,6 +687,23 @@
         "confirm": "Delete",
         "cancel": "Cancel"
       }
+    }
+  },
+  "Pos": {
+    "current_order": "Current Order",
+    "clear": "Clear",
+    "cart_empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "total": "Total",
+    "pay": "Pay",
+    "search_products": "Search products...",
+    "no_products": "No products found",
+    "terminal": "POS Terminal",
+    "checkout": {
+      "title": "Checkout",
+      "total_due": "Total Due",
+      "confirm": "Confirm Payment"
     }
   }
 }
