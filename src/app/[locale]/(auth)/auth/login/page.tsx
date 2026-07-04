@@ -18,7 +18,7 @@ import { authService } from '@/api/auth';
 import { handleAuthRedirect } from '@/lib/auth-redirect';
 
 const loginSchema = z.object({
-  email: z.string().email(),
+  identifier: z.string().min(3),
   password: z.string().min(8),
   tenant: z.string().min(2).optional(),
 });
@@ -46,10 +46,19 @@ export default function LoginPage() {
     setError(null);
     try {
       await authService.initializeCsrf();
-      const response = await api.post('users/auth/login/', {
-        email: data.email,
+      
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.identifier);
+      const payload: Record<string, string> = {
         password: data.password,
-      });
+      };
+      
+      if (isEmail) {
+        payload.email = data.identifier;
+      } else {
+        payload.username = data.identifier;
+      }
+
+      const response = await api.post('users/auth/login/', payload);
 
       console.log(response);
 
@@ -112,18 +121,18 @@ export default function LoginPage() {
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-xs font-bold text-muted-foreground/50 uppercase tracking-[0.2em] pl-1">
-                  {t('email')}
+                <Label htmlFor="identifier" className="text-xs font-bold text-muted-foreground/50 uppercase tracking-[0.2em] pl-1">
+                  {t('email_or_username', { fallback: 'Email or Username' })}
                 </Label>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="name@company.com"
+                  id="identifier"
+                  type="text"
+                  placeholder="name@company.com or username"
                   className="h-14 border-0 border-b-2 border-border/50 bg-muted/30 rounded-2xl focus:bg-background focus:ring-0 focus:border-primary transition-all font-semibold text-lg placeholder:text-muted-foreground/20 px-6 shadow-sm"
-                  {...register('email')}
+                  {...register('identifier')}
                 />
-                {errors.email && (
-                  <p className="text-[10px] text-red-500 font-bold pl-1 uppercase tracking-wider">{errors.email.message}</p>
+                {errors.identifier && (
+                  <p className="text-[10px] text-red-500 font-bold pl-1 uppercase tracking-wider">{errors.identifier.message}</p>
                 )}
               </div>
 

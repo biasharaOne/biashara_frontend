@@ -143,7 +143,9 @@
         "password_mismatch": "Nywila hazilingani",
         "subdomain_taken": "Kijidomeini hiki tayari kinatumiwa",
         "email_taken": "Barua pepe hii tayari imesajiliwa"
-      }
+      },
+      "username": "Jina la mtumiaji",
+      "email_or_username": "Barua pepe au Jina la mtumiaji"
     },
     "onboarding": {
       "title": "Karibu Boutika",

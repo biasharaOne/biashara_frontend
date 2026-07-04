@@ -53,7 +53,7 @@ const tenantNav: NavItem[] = [
   {
     title: 'POS',
     icon: Calculator,
-    url: '/dashboard/pos',
+    url: '/pos',
   },
   {
     title: 'Analytics',
@@ -76,22 +76,22 @@ const adminNav: NavItem[] = [
   {
     title: 'Overview',
     icon: ShieldCheck,
-    url: '/admin',
+    url: '/hq',
   },
   {
     title: 'Tenants',
     icon: Store,
-    url: '/admin/tenants',
+    url: '/system-admin/tenants',
   },
   {
     title: 'User Management',
     icon: Users,
-    url: '/admin/users',
+    url: '/system-admin/users',
   },
   {
     title: 'System Settings',
     icon: Settings,
-    url: '/admin/settings',
+    url: '/system-admin/settings',
   },
 ];
 
@@ -118,7 +118,7 @@ export function AppSidebar({ className }: { className?: string }) {
     // Adjust dashboard link for staff
     if (userRole === 'STAFF') {
       navItems = navItems.map(item => 
-        item.title === 'Dashboard' ? { ...item, url: '/staff-dashboard' } : item
+        item.title === 'Dashboard' ? { ...item, url: '/staff' } : item
       );
     }
   }

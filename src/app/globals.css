@@ -13,8 +13,8 @@
   --color-muted-foreground: var(--muted-foreground);
 
   /* Modern Font Stack */
-  --font-heading: var(--font-outfit), var(--font-figtree), sans-serif;
-  --font-sans: var(--font-figtree), sans-serif;
+  --font-heading: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
 

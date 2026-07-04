@@ -2,7 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { Outfit, Figtree, Geist_Mono } from "next/font/google";
+import { Outfit, Inter, Geist_Mono } from "next/font/google";
 import QueryProvider from '@/providers/query-provider';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { SecurityGuard } from '@/components/auth/SecurityGuard';
@@ -16,8 +16,8 @@ const outfit = Outfit({
   display: 'swap',
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: 'swap',
 });
@@ -54,7 +54,7 @@ export default async function LocaleLayout({
   return (
     <html 
       lang={locale} 
-      className={`${outfit.variable} ${figtree.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${outfit.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body 

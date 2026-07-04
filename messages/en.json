@@ -152,7 +152,9 @@
         "password_mismatch": "Passwords do not match",
         "subdomain_taken": "This subdomain is already taken",
         "email_taken": "This email is already registered"
-      }
+      },
+      "username": "Username (optional)",
+      "email_or_username": "Email or Username"
     },
     "onboarding": {
       "title": "Welcome to Boutika",

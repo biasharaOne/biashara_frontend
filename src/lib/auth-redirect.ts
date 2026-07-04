@@ -13,17 +13,13 @@ export const handleAuthRedirect = (user: UserRedirectInfo, router: AppRouterInst
   const userRole = user.role?.toUpperCase();
   
   if (user.is_superuser) {
-    router.push('/admin');
+    router.push('/hq');
   } else if (userRole === 'ADMIN') {
     router.push('/system-admin');
   } else if (userRole === 'OWNER') {
-    if (!user.is_onboarded) {
-      router.push('/onboarding');
-    } else {
-      router.push('/dashboard');
-    }
+    router.push('/dashboard');
   } else if (userRole === 'STAFF') {
-    router.push('/staff-dashboard');
+    router.push('/staff');
   } else {
     router.push('/');
   }
