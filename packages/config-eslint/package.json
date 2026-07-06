@@ -1,0 +1,13 @@
+{
+  "name": "@biashara/config-eslint",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "index.js",
+    "next.js"
+  ],
+  "dependencies": {
+    "eslint-config-next": "^14.0.0",
+    "eslint": "^8.0.0"
+  }
+}
