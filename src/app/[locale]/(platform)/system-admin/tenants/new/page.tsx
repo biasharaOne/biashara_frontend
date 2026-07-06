@@ -292,7 +292,7 @@ export default function CreateTenantPage() {
                               )}
                             </div>
                           )}
-                          <span className="text-xs font-bold text-muted-foreground mr-4">.boutika.africa</span>
+                          <span className="text-xs font-bold text-muted-foreground mr-4">.biashara.africa</span>
                         </div>
                       </div>
                       {form.formState.errors.subdomain && <p className="text-[10px] font-bold text-destructive ml-1">{form.formState.errors.subdomain.message}</p>}
@@ -317,7 +317,7 @@ export default function CreateTenantPage() {
                       <Input 
                         {...form.register('admin_email')}
                         type="email"
-                        placeholder="admin@boutika.africa" 
+                        placeholder="admin@biashara.africa" 
                         className="h-14 bg-muted/20 border-muted rounded-2xl focus:border-primary/50 transition-all text-base px-6"
                       />
                       {form.formState.errors.admin_email && <p className="text-[10px] font-bold text-destructive ml-1">{form.formState.errors.admin_email.message}</p>}

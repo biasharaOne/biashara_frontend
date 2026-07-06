@@ -13,12 +13,12 @@ export default function StaffDashboardLayout({ children }: { children: React.Rea
 
   useEffect(() => {
     const userRole = user?.role?.toUpperCase();
-    if (user && !user.is_superuser && userRole !== 'STAFF') {
+    if (user && !user.is_superuser && userRole !== 'STAFF_MANAGER' && userRole !== 'STAFF_CASHIER') {
       router.push('/dashboard');
     }
   }, [user, router]);
 
-  if (user && !user.is_superuser && user?.role?.toUpperCase() !== 'STAFF') {
+  if (user && !user.is_superuser && user?.role?.toUpperCase() !== 'STAFF_MANAGER' && user?.role?.toUpperCase() !== 'STAFF_CASHIER') {
     return null;
   }
 

@@ -1,6 +1,6 @@
 # System Admin "Console Edition" Overhaul Report
 
-This document summarizes the architectural and UI/UX transformations performed on the System Administration module of the Boutika Platform. It serves as a guide for the frontend team to maintain consistency and expand functionality.
+This document summarizes the architectural and UI/UX transformations performed on the System Administration module of the Biashara One Platform. It serves as a guide for the frontend team to maintain consistency and expand functionality.
 
 ## 🚀 Key Transformations
 
@@ -10,7 +10,7 @@ This document summarizes the architectural and UI/UX transformations performed o
 - **Global Routing**: All internal navigation (Sidebar, Command Palette, Redirects) has been synchronized to the new `/system-admin` structure.
 
 ### 2. UI/UX Design Standards (Minimalist Enterprise)
-We have moved away from the "neon console" aesthetic to a refined, **Minimalist Enterprise** style that matches the rest of the Boutika platform.
+We have moved away from the "neon console" aesthetic to a refined, **Minimalist Enterprise** style that matches the rest of the Biashara platform.
 - **Containers**: Use `mx-auto w-full max-w-7xl space-y-8 p-6 sm:p-10` for page roots.
 - **Cards**: Use `rounded-2xl` with `bg-card/50` and `backdrop-blur-sm`.
 - **Icons**: Header icons should be `size-14` in a `rounded-2xl` container with `bg-primary/10 text-primary`.

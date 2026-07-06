@@ -38,7 +38,7 @@ export default function PosLayout({ children }: { children: React.ReactNode }) {
   const { logout } = useAuth();
   const router = useRouter();
   
-  const businessName = user?.tenant?.name || 'Boutika';
+  const businessName = user?.tenant?.name || 'Biashara';
   const userInitials = user?.name ? user.name.substring(0, 2).toUpperCase() : 'U';
 
   const handleLogout = async () => {

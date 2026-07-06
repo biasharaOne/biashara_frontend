@@ -13,7 +13,7 @@ export const useTenantStore = create<TenantState>()(
       setTenantId: (id) => set({ tenantId: id }),
     }),
     {
-      name: 'boutika-tenant-storage',
+      name: 'biashara-tenant-storage',
     }
   )
 );

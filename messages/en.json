@@ -20,7 +20,7 @@
     },
     "about": {
       "title": "Empowering Your Commerce",
-      "subtitle": "Boutika is more than just a management tool. It's your strategic partner in scaling your business across borders.",
+      "subtitle": "Biashara is more than just a management tool. It's your strategic partner in scaling your business across borders.",
       "description": "Our platform is designed to eliminate the complexities of cross-border trade, allowing you to focus on what matters most: your customers and your products."
     },
     "details": {
@@ -46,7 +46,7 @@
     "support": "Support",
     "social_title": "Social",
     "help": "Help Center",
-    "all_rights": "© 2026 Boutika Platform. All rights reserved.",
+    "all_rights": "© 2026 Biashara One Platform. All rights reserved.",
     "tagline": "Crafted with precision for African Commerce",
     "social": {
       "twitter": "Twitter",
@@ -58,14 +58,14 @@
     "privacy": {
       "title": "Privacy Policy",
       "last_updated": "Last updated: April 18, 2026",
-      "intro": "At Boutika, we take your privacy seriously. This policy describes how we collect, use, and handle your information when you use our platform.",
+      "intro": "At Biashara, we take your privacy seriously. This policy describes how we collect, use, and handle your information when you use our platform.",
       "section1": {
         "title": "1. Information Collection",
         "content": "We collect information you provide directly to us, such as when you create an account, update your profile, or communicate with us. This may include your email address, business name, and usage data."
       },
       "section2": {
         "title": "2. Data Usage",
-        "content": "We use the information we collect to provide, maintain, and improve our services, to develop new ones, and to protect Boutika and our users."
+        "content": "We use the information we collect to provide, maintain, and improve our services, to develop new ones, and to protect Biashara and our users."
       },
       "section3": {
         "title": "3. Security",
@@ -75,14 +75,14 @@
     "terms": {
       "title": "Terms of Service",
       "last_updated": "Last updated: April 18, 2026",
-      "intro": "By accessing or using Boutika, you agree to be bound by these Terms of Service.",
+      "intro": "By accessing or using Biashara, you agree to be bound by these Terms of Service.",
       "section1": {
         "title": "1. Use of Service",
         "content": "You are responsible for maintaining the confidentiality of your account and password. You agree to accept responsibility for all activities that occur under your account."
       },
       "section2": {
         "title": "2. Intellectual Property",
-        "content": "The service and its original content, features, and functionality are and will remain the exclusive property of Boutika Platform."
+        "content": "The service and its original content, features, and functionality are and will remain the exclusive property of Biashara One Platform."
       },
       "section3": {
         "title": "3. Termination",
@@ -123,7 +123,7 @@
       "success_message": "Your password has been reset successfully."
     },
     "password_set": {
-      "title": "Welcome to Boutika!",
+      "title": "Welcome to Biashara One!",
       "subtitle": "Complete your registration by setting a secure password.",
       "description": "An account has been created for your organization. Please set a secure password to activate your dashboard.",
       "new_password": "Create Password",
@@ -133,7 +133,7 @@
     },
     "register": {
       "title": "Create Account",
-      "subtitle": "Join the Boutika ecosystem",
+      "subtitle": "Join the Biashara ecosystem",
       "name": "Full Name",
       "email": "Email Address",
       "password": "Password",
@@ -157,7 +157,7 @@
       "email_or_username": "Email or Username"
     },
     "onboarding": {
-      "title": "Welcome to Boutika",
+      "title": "Welcome to Biashara One",
       "subtitle": "Let's set up your business ecosystem in a few simple steps.",
       "steps": {
         "basic": "Business Details",
@@ -244,7 +244,7 @@
   },
   "SystemHealth": {
     "title": "System Health",
-    "description": "Real-time diagnostics for Boutika backend infrastructure.",
+    "description": "Real-time diagnostics for Biashara backend infrastructure.",
     "allSystemsOperational": "All Systems Operational",
     "platformHealthy": "Platform is Healthy",
     "serviceDegradation": "Service Degradation Detected",
@@ -370,10 +370,10 @@
   },
   "Users": {
     "title": "Global User Directory",
-    "description": "Manage all users across the Boutika ecosystem, including platform staff and shop owners.",
+    "description": "Manage all users across the Biashara ecosystem, including platform staff and shop owners.",
     "addEmployee": {
       "title": "Onboard Platform Employee",
-      "description": "Create a global account for a new Boutika team member. An invitation will be sent via email.",
+      "description": "Create a global account for a new Biashara team member. An invitation will be sent via email.",
       "nameLabel": "Full Name",
       "emailLabel": "Email Address",
       "roleLabel": "Platform Role",
@@ -408,7 +408,7 @@
       "status": "Status",
       "lastLogin": "Last Login",
       "joined": "Joined",
-      "boutikaTeam": "Boutika Team",
+      "biasharaTeam": "Biashara One Team",
       "actions": "Actions"
     },
     "actions": {
@@ -620,7 +620,7 @@
       "title": "Business Profile",
       "description": "Update your public-facing business information and official registry details.",
       "name": "Business Name",
-      "namePlaceholder": "Boutika Electronics",
+      "namePlaceholder": "Biashara Electronics",
       "email": "Public Email",
       "emailPlaceholder": "contact@business.com",
       "emailDesc": "Displayed on invoices and receipts.",

@@ -6,9 +6,9 @@ services:
       context: ..
       dockerfile: ./compose/local/nextjs/Dockerfile
       cache_from:
-        - boutika-admin:latest
+        - biashara_frontend:latest
       target: base
-    container_name: boutika_admin_local_nextjs
+    container_name: biashara_admin_local_nextjs
     
     # Volume mounts for hot-reload
     volumes:
@@ -42,7 +42,7 @@ services:
     
     # Network configuration
     networks:
-      - boutika_network
+      - biashara_network
     
     # Restart policy
     restart: unless-stopped
@@ -74,6 +74,6 @@ services:
         labels: "service=nextjs,env=local"
 
 networks:
-  boutika_network:
-    name: boutika-backend_default  # Connect to backend network
+  biashara_network:
+    name: biashara_backend_default  # Connect to backend network
     external: true

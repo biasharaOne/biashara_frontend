@@ -74,7 +74,7 @@ export function TenantDetailSheet({ tenant, open, onOpenChange }: TenantDetailSh
                   <SheetTitle className="text-3xl font-bold tracking-tight">{tenant.name}</SheetTitle>
                   <div className="flex items-center gap-1.5 text-muted-foreground font-medium">
                     <Globe className="size-4" />
-                    <span className="text-sm">{tenant.subdomain}.boutika.com</span>
+                    <span className="text-sm">{tenant.subdomain}.biashara.com</span>
                   </div>
                 </div>
               </div>

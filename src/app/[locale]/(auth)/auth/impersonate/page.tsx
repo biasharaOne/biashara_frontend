@@ -83,7 +83,7 @@ export default function ImpersonateHandshakePage() {
       {/* Absolute Bottom Branding (Subtle) */}
       <footer className="absolute bottom-8 left-0 w-full text-center opacity-20">
         <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">
-          Boutika Secure Handshake
+          Biashara Secure Handshake
         </span>
       </footer>
     </div>

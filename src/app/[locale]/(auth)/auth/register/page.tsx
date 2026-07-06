@@ -217,7 +217,7 @@ export default function RegisterPage() {
       <footer className="text-center pt-4">
         <span className="text-[10px] text-muted-foreground/60 font-black tracking-[0.4em] uppercase flex items-center justify-center gap-2 font-sans">
           <ShieldCheck className="size-3" />
-          Boutika Secure &bull; 2026
+          Biashara Secure &bull; 2026
         </span>
       </footer>
     </motion.div>

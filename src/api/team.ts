@@ -1,0 +1,29 @@
+import { z } from 'zod';
+import api from './axios';
+
+// Role definitions based on the backend
+export const StaffRole = z.enum(['staff_manager', 'staff_cashier']);
+export type StaffRoleType = z.infer<typeof StaffRole>;
+
+// Validation schema for creating a staff member
+export const CreateStaffSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  username: z.string().min(4, 'Username must be at least 4 characters'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
+  role: StaffRole,
+  assigned_warehouses: z.array(z.string()).min(1, 'Please select at least one warehouse (zone)'),
+});
+
+export type CreateStaffPayload = z.infer<typeof CreateStaffSchema>;
+
+// API Calls
+export const createStaffMember = async (payload: CreateStaffPayload) => {
+  const response = await api.post('users/staff/', payload);
+  return response.data;
+};
+
+export const fetchStaffMembers = async () => {
+  // Using the users endpoint but filtering for staff roles
+  const response = await api.get('users/?role__in=staff_manager,staff_cashier');
+  return response.data;
+};

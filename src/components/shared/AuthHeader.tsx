@@ -18,7 +18,7 @@ export function AuthHeader() {
           <span className="text-primary-foreground font-bold text-lg leading-none italic">B</span>
         </div>
         <span className="font-heading font-bold text-xl tracking-tight hidden sm:block bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
-          Boutika
+          Biashara
         </span>
       </div>
 

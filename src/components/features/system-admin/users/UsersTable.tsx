@@ -148,7 +148,7 @@ export function UsersTable({
                     ) : (
                       <Badge variant="outline" className="text-[10px] font-semibold gap-1 bg-primary/5 text-primary border-primary/20">
                         <Zap className="size-2.5" />
-                        {t('boutikaTeam')}
+                        {t('biasharaTeam')}
                       </Badge>
                     )}
                   </TableCell>

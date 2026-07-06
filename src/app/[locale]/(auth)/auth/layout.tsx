@@ -21,7 +21,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <footer className="pt-8 text-center bg-card/40 border border-border/50 backdrop-blur-sm p-6 rounded-[2rem] shadow-sm">
             <span className="text-[10px] text-muted-foreground font-bold tracking-[0.5em] uppercase flex items-center justify-center gap-3">
               <div className="size-1.5 rounded-full bg-emerald-500/40" />
-              Boutika Platform &bull; 2026
+              Biashara One Platform &bull; 2026
             </span>
           </footer>
         </div>

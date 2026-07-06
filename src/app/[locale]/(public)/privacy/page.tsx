@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <div className="size-8 bg-primary rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
             <span className="text-primary-foreground font-bold">B</span>
           </div>
-          <span className="font-heading font-bold text-xl">Boutika</span>
+          <span className="font-heading font-bold text-xl">Biashara</span>
         </Link>
         
         <Link href="/">

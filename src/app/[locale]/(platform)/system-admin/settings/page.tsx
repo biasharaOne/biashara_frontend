@@ -154,7 +154,7 @@ export default function SystemSettingsPage() {
                   <Input 
                     value={formData.support_email}
                     onChange={(e) => updateField('support_email', e.target.value)}
-                    placeholder="support@boutika.io" 
+                    placeholder="support@biashara.io" 
                     className="rounded-lg" 
                   />
                 </div>
@@ -222,7 +222,7 @@ export default function SystemSettingsPage() {
                 <Input 
                   value={formData.primary_alert_email}
                   onChange={(e) => updateField('primary_alert_email', e.target.value)}
-                  placeholder="alerts@boutika.io" 
+                  placeholder="alerts@biashara.io" 
                   className="rounded-lg" 
                 />
               </div>

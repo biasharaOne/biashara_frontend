@@ -136,7 +136,7 @@ export function SubscriptionDetailSheet({
                 </SheetTitle>
                 <div className="flex items-center gap-1.5 text-muted-foreground font-medium">
                   <Globe className="size-4" />
-                  <span className="text-sm">{subscription.tenant?.subdomain}.boutika.com</span>
+                  <span className="text-sm">{subscription.tenant?.subdomain}.biashara.com</span>
                 </div>
               </div>
             </SheetHeader>

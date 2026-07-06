@@ -105,7 +105,7 @@ export function AddEmployeeDialog({ open, onOpenChange }: AddEmployeeDialogProps
             <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground/60">{t('emailLabel')}</Label>
             <Input 
               {...register('email')}
-              placeholder="employee@boutika.io" 
+              placeholder="employee@biashara.io" 
               className="rounded-xl h-11 bg-background/50" 
             />
             {errors.email && <p className="text-[10px] font-bold text-destructive uppercase tracking-widest mt-1">{errors.email.message}</p>}

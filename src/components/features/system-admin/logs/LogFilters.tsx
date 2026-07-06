@@ -120,7 +120,7 @@ export function LogFilters({ filters, onFilterChange, onReset }: LogFiltersProps
           <div className="relative">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <Input 
-              placeholder="admin@boutika.com" 
+              placeholder="admin@biashara.com" 
               className="pl-9 h-10 bg-background/50 border-muted-foreground/20 rounded-xl text-[11px]"
               value={filters.user_email || ''}
               onChange={(e) => onFilterChange({ ...filters, user_email: e.target.value || undefined, page: 1 } as AuditLogFilters)}

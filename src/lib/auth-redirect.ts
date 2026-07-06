@@ -18,7 +18,7 @@ export const handleAuthRedirect = (user: UserRedirectInfo, router: AppRouterInst
     router.push('/system-admin');
   } else if (userRole === 'OWNER') {
     router.push('/dashboard');
-  } else if (userRole === 'STAFF') {
+  } else if (userRole === 'STAFF_MANAGER' || userRole === 'STAFF_CASHIER') {
     router.push('/staff');
   } else {
     router.push('/');

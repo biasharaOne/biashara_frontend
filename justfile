@@ -1,13 +1,13 @@
-# Boutika Admin - Unified Developer Workflow
+# Biashara One Admin - Unified Developer Workflow
 # Comprehensive DevOps task runner
 
 set shell := ["bash", "-c"]
 set dotenv-load := true
 
 # Environment variables
-project_name := "boutika-admin"
+project_name := "biashara_frontend"
 env := env_var_or_default("ENV", "local")
-registry := env_var_or_default("REGISTRY", "ghcr.io/boutika")
+registry := env_var_or_default("REGISTRY", "ghcr.io/biashara")
 version := env_var_or_default("VERSION", "latest")
 compose_file := if env == "production" { "compose/docker-compose.yml" } else { "compose/docker-compose.local.yml" }
 compose_cmd := "docker compose -p " + project_name + " -f " + compose_file
@@ -39,7 +39,7 @@ build-push *args:
 
 # Initialize the external network if it doesn't exist
 setup-network:
-    @docker network inspect boutika-backend_default >/dev/null 2>&1 || docker network create boutika-backend_default
+    @docker network inspect biashara_backend_default >/dev/null 2>&1 || docker network create biashara_backend_default
 
 # Start containers
 up *args: setup-network
@@ -100,7 +100,7 @@ health:
 
 # View stats
 stats:
-    @docker stats --no-stream boutika_admin_local_nextjs
+    @docker stats --no-stream biashara_admin_local_nextjs
 
 # === CLEANUP ===
 
@@ -119,7 +119,7 @@ clean-deep:
 
 # Show environment info
 info:
-    @echo -e "=== Boutika Admin Workflow ==="
+    @echo -e "=== Biashara One Admin Workflow ==="
     @echo "Environment:  {{env}}"
     @echo "Compose File: {{compose_file}}"
     @echo "Registry:     {{registry}}"

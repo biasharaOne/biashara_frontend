@@ -118,7 +118,7 @@ export function SubscriptionTable({
                 <TableCell className="py-4">
                   <div className="flex flex-col">
                     <span className="font-semibold text-foreground">{sub.tenant?.name || 'Unknown Tenant'}</span>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{sub.tenant?.subdomain || '---'}.boutika.com</span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{sub.tenant?.subdomain || '---'}.biashara.com</span>
                   </div>
                 </TableCell>
                 <TableCell>

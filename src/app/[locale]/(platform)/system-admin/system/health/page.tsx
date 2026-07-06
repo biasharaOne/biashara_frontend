@@ -11,7 +11,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'SystemHealth' });
 
   return {
-    title: `${t('title')} | Boutika Admin`,
+    title: `${t('title')} | Biashara One Admin`,
     description: t('description'),
   };
 }

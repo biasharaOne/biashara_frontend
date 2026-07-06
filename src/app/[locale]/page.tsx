@@ -16,7 +16,7 @@ import {
 /**
  * HomePage Component
  * 
- * Premium minimalist landing page for Boutika Admin.
+ * Premium minimalist landing page for Biashara One Admin.
  * Features:
  * - Mobile-first responsive design
  * - Outfit (Heading) & Figtree (Body) typography
@@ -117,7 +117,7 @@ export default function HomePage() {
            <div className="size-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-lg leading-none">B</span>
            </div>
-           <span className="font-heading font-bold text-xl tracking-tight hidden sm:block">Boutika</span>
+           <span className="font-heading font-bold text-xl tracking-tight hidden sm:block">Biashara</span>
         </div>
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
@@ -410,7 +410,7 @@ export default function HomePage() {
                   <div className="size-8 bg-primary rounded-lg flex items-center justify-center">
                     <span className="text-primary-foreground font-bold text-lg leading-none">B</span>
                   </div>
-                  <span className="font-heading font-bold text-xl tracking-tight">Boutika</span>
+                  <span className="font-heading font-bold text-xl tracking-tight">Biashara</span>
                </div>
                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
                   Building the next generation of cross-border commerce tools for Africa&apos;s leading entrepreneurs.
@@ -422,8 +422,8 @@ export default function HomePage() {
                <h4 className="font-heading font-bold text-sm tracking-widest uppercase text-foreground/80">{tF('support')}</h4>
                <ul className="space-y-4">
                   <li>
-                    <Link href="mailto:support@boutika.io" className="flex items-center gap-3 text-xs text-muted-foreground hover:text-primary transition-colors font-sans font-medium">
-                      <Mail className="size-4" /> support@boutika.io
+                    <Link href="mailto:support@biashara.io" className="flex items-center gap-3 text-xs text-muted-foreground hover:text-primary transition-colors font-sans font-medium">
+                      <Mail className="size-4" /> support@biashara.io
                     </Link>
                   </li>
                   <li>

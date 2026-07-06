@@ -29,7 +29,7 @@ export const SplashScreen = () => {
         
         <div className="flex flex-col items-center space-y-2">
           <h1 className="text-xl font-heading font-bold tracking-[0.2em] text-foreground uppercase">
-            Boutika
+            Biashara
           </h1>
           <div className="h-[1px] w-8 bg-primary/30" />
         </div>

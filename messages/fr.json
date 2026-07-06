@@ -20,7 +20,7 @@
     },
     "about": {
       "title": "Propulsez Votre Commerce",
-      "subtitle": "Boutika est plus qu'un simple outil de gestion. C'est votre partenaire stratégique pour développer votre entreprise au-delà des frontières.",
+      "subtitle": "Biashara est plus qu'un simple outil de gestion. C'est votre partenaire stratégique pour développer votre entreprise au-delà des frontières.",
       "description": "Notre plateforme est conçue pour éliminer les complexités du commerce transfrontalier, vous permettant de vous concentrer sur ce qui compte le plus : vos clients et vos produits."
     },
     "details": {
@@ -46,7 +46,7 @@
     "support": "Support",
     "social_title": "Social",
     "help": "Centre d'Aide",
-    "all_rights": "© 2026 Plateforme Boutika. Tous droits réservés.",
+    "all_rights": "© 2026 Plateforme Biashara. Tous droits réservés.",
     "tagline": "Conçu avec précision pour le commerce africain",
     "social": {
       "twitter": "Twitter",
@@ -58,14 +58,14 @@
     "privacy": {
       "title": "Politique de Confidentialité",
       "last_updated": "Dernière mise à jour : 18 avril 2026",
-      "intro": "Chez Boutika, nous prenons votre vie privée au sérieux. Cette politique décrit comment nous collectons, utilisons et traitons vos informations lorsque vous utilisez notre plateforme.",
+      "intro": "Chez Biashara, nous prenons votre vie privée au sérieux. Cette politique décrit comment nous collectons, utilisons et traitons vos informations lorsque vous utilisez notre plateforme.",
       "section1": {
         "title": "1. Collecte d'Informations",
         "content": "Nous collectons les informations que vous nous fournissez directement, par exemple lorsque vous créez un compte, mettez à jour votre profil ou communiquez avec nous. Cela peut inclure votre adresse email, le nom de votre entreprise et des données d'utilisation."
       },
       "section2": {
         "title": "2. Utilisation des Données",
-        "content": "Nous utilisons les informations que nous collectons pour fournir, maintenir et améliorer nos services, pour en développer de nouveaux et pour protéger Boutika et nos utilisateurs."
+        "content": "Nous utilisons les informations que nous collectons pour fournir, maintenir et améliorer nos services, pour en développer de nouveaux et pour protéger Biashara et nos utilisateurs."
       },
       "section3": {
         "title": "3. Sécurité",
@@ -75,14 +75,14 @@
     "terms": {
       "title": "Conditions d'Utilisation",
       "last_updated": "Dernière mise à jour : 18 avril 2026",
-      "intro": "En accédant ou en utilisant Boutika, vous acceptez d'être lié par ces Conditions d'Utilisation.",
+      "intro": "En accédant ou en utilisant Biashara, vous acceptez d'être lié par ces Conditions d'Utilisation.",
       "section1": {
         "title": "1. Utilisation du Service",
         "content": "Vous êtes responsable du maintien de la confidentialité de votre compte et de votre mot de passe. Vous acceptez d'assumer la responsabilité de toutes les activités que vous effectuez sous votre compte."
       },
       "section2": {
         "title": "2. Propriété Intellectuelle",
-        "content": "Le service et son contenu original, ses caractéristiques et ses fonctionnalités sont et resteront la propriété exclusive de Boutika Platform."
+        "content": "Le service et son contenu original, ses caractéristiques et ses fonctionnalités sont et resteront la propriété exclusive de Biashara One Platform."
       },
       "section3": {
         "title": "3. Résiliation",
@@ -123,7 +123,7 @@
       "success_message": "Votre mot de passe a été réinitialisé avec succès."
     },
     "password_set": {
-      "title": "Bienvenue sur Boutika !",
+      "title": "Bienvenue sur Biashara !",
       "subtitle": "Finalisez votre inscription en définissant un mot de passe sécurisé.",
       "description": "Un compte a été créé pour votre organisation. Veuillez définir un mot de passe sécurisé pour activer votre tableau de bord.",
       "new_password": "Créer un mot de passe",
@@ -133,7 +133,7 @@
     },
     "register": {
       "title": "Créer un compte",
-      "subtitle": "Rejoignez l'écosystème Boutika",
+      "subtitle": "Rejoignez l'écosystème Biashara",
       "name": "Nom complet",
       "email": "Adresse e-mail",
       "password": "Mot de passe",
@@ -157,7 +157,7 @@
       "email_or_username": "Email ou Nom d'utilisateur"
     },
     "onboarding": {
-      "title": "Bienvenue sur Boutika",
+      "title": "Bienvenue sur Biashara",
       "subtitle": "Configurons votre écosystème d'entreprise en quelques étapes simples.",
       "steps": {
         "basic": "Détails de l'entreprise",
@@ -231,7 +231,7 @@
   },
   "SystemHealth": {
     "title": "Santé du Système",
-    "description": "Diagnostics en temps réel pour l'infrastructure backend de Boutika.",
+    "description": "Diagnostics en temps réel pour l'infrastructure backend de Biashara.",
     "allSystemsOperational": "Tous les Systèmes Opérationnels",
     "platformHealthy": "La Plateforme est Saine",
     "serviceDegradation": "Dégradation de Service Détectée",
@@ -593,7 +593,7 @@
       "title": "Profil de l'entreprise",
       "description": "Mettez à jour vos informations publiques et les détails du registre officiel.",
       "name": "Nom de l'entreprise",
-      "namePlaceholder": "Boutika Électronique",
+      "namePlaceholder": "Biashara Électronique",
       "email": "Email public",
       "emailPlaceholder": "contact@entreprise.com",
       "emailDesc": "Affiché sur les factures et reçus.",

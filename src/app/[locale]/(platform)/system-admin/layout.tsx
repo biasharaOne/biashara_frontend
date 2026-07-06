@@ -12,7 +12,7 @@ import { Toaster } from 'sonner';
 
 export default function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
   // Temporary mock user for testing the sidebar in isolation
-  const user = { name: 'Super User', email: 'admin@boutika.io', is_superuser: true, role: 'ADMIN' };
+  const user = { name: 'Super User', email: 'admin@biashara.io', is_superuser: true, role: 'ADMIN' };
 
   return (
     <>

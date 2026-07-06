@@ -134,7 +134,7 @@ export function TenantsTable({
                           <span className="font-medium text-sm text-foreground truncate">{tenant.name}</span>
                           <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-mono">
                             <Globe className="size-2.5 shrink-0" />
-                            {tenant.subdomain}.boutika.com
+                            {tenant.subdomain}.biashara.com
                           </div>
                         </div>
                       </div>

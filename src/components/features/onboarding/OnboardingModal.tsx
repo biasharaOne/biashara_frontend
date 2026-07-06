@@ -139,7 +139,7 @@ export function OnboardingModal() {
                     <Store className="size-6" />
                   </motion.div>
                   <h2 className="text-2xl font-heading font-bold tracking-tight text-foreground">
-                    Welcome to Boutika
+                    Welcome to Biashara One
                   </h2>
                   <p className="text-muted-foreground text-xs leading-relaxed max-w-xs mx-auto font-medium font-sans">
                     Complete your basic profile to jump right in.

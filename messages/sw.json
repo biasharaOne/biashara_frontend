@@ -20,7 +20,7 @@
     },
     "about": {
       "title": "Imarisha Biashara Yako",
-      "subtitle": "Boutika ni zaidi ya chombo cha usimamizi tu. Ni mshirika wako wa kimkakati katika kukuza biashara yako mipaka yote.",
+      "subtitle": "Biashara ni zaidi ya chombo cha usimamizi tu. Ni mshirika wako wa kimkakati katika kukuza biashara yako mipaka yote.",
       "description": "Jukwaa letu limeundwa ili kuondoa ugumu wa biashara ya mipakani, huku ikikuruhusu kuzingatia kile kinachohusika zaidi: wateja wako na bidhaa zako."
     },
     "details": {
@@ -46,7 +46,7 @@
     "support": "Msaada",
     "social_title": "Kijamii",
     "help": "Kituo cha Msaada",
-    "all_rights": "© 2026 Jukwaa la Boutika. Haki zote zimehifadhiwa.",
+    "all_rights": "© 2026 Jukwaa la Biashara. Haki zote zimehifadhiwa.",
     "tagline": "Imeundwa kwa usahihi kwa biashara ya Kiafrika",
     "social": {
       "twitter": "Twitter",
@@ -58,14 +58,14 @@
     "privacy": {
       "title": "Sera ya Faragha",
       "last_updated": "Ilisasishwa mwisho: Aprili 18, 2026",
-      "intro": "Katika Boutika, tunachukua faragha yako kwa uzito. Sera hii inaelezea jinsi tunavyokusanya, kutumia, na kushughulikia habari zako unapotumia jukwaa letu.",
+      "intro": "Katika Biashara, tunachukua faragha yako kwa uzito. Sera hii inaelezea jinsi tunavyokusanya, kutumia, na kushughulikia habari zako unapotumia jukwaa letu.",
       "section1": {
         "title": "1. Ukusanyaji wa Habari",
         "content": "Tunakusanya habari unazotupatia moja kwa umoja, kama vile unapofungua akaunti, kusasisha wasifu wako, au kuwasiliana nasi. Hii inaweza kujumuisha barua pepe yako, jina la biashara, na data ya matumizi."
       },
       "section2": {
         "title": "2. Matumizi ya Data",
-        "content": "Tunatumia habari tunazokusanya kutoa, kudumisha, na kuboresha huduma zetu, kutengeneza mpya, na kulinda Boutika na watumiaji wetu."
+        "content": "Tunatumia habari tunazokusanya kutoa, kudumisha, na kuboresha huduma zetu, kutengeneza mpya, na kulinda Biashara na watumiaji wetu."
       },
       "section3": {
         "title": "3. Usalama",
@@ -75,14 +75,14 @@
     "terms": {
       "title": "Masharti ya Huduma",
       "last_updated": "Ilisasishwa mwisho: Aprili 18, 2026",
-      "intro": "Kwa kufikia au kutumia Boutika, unakubali kufungwa na Masharti haya ya Huduma.",
+      "intro": "Kwa kufikia au kutumia Biashara, unakubali kufungwa na Masharti haya ya Huduma.",
       "section1": {
         "title": "1. Matumizi ya Huduma",
         "content": "Unawajibika kwa kudumisha usiri wa akaunti yako na nywila. Unakubali kuwajibika kwa shughuli zote zinazotokea chini ya akaunti yako."
       },
       "section2": {
         "title": "2. Mali Inayomilikiwa",
-        "content": "Huduma na maudhui yake ya asili, vipengele, na utendaji ni na vitabaki kuwa mali ya kipekee ya Jukwaa la Boutika."
+        "content": "Huduma na maudhui yake ya asili, vipengele, na utendaji ni na vitabaki kuwa mali ya kipekee ya Jukwaa la Biashara."
       },
       "section3": {
         "title": "3. Usitishaji",
@@ -124,7 +124,7 @@
     },
     "register": {
       "title": "Fungua Akaunti",
-      "subtitle": "Jiunge na mfumo wa Boutika",
+      "subtitle": "Jiunge na mfumo wa Biashara",
       "name": "Jina Kamili",
       "email": "Anwani ya Barua Pepe",
       "password": "Nywila",
@@ -148,7 +148,7 @@
       "email_or_username": "Barua pepe au Jina la mtumiaji"
     },
     "onboarding": {
-      "title": "Karibu Boutika",
+      "title": "Karibu Biashara",
       "subtitle": "Hebu tusaidie kuweka biashara yako katika hatua chache rahisi.",
       "steps": {
         "basic": "Maelezo ya Biashara",
@@ -222,7 +222,7 @@
   },
   "SystemHealth": {
     "title": "Afya ya Mfumo",
-    "description": "Utambuzi wa wakati halisi wa miundombinu ya nyuma ya Boutika.",
+    "description": "Utambuzi wa wakati halisi wa miundombinu ya nyuma ya Biashara.",
     "allSystemsOperational": "Mifumo Yote Inafanya Kazi",
     "platformHealthy": "Jukwaa lina Afya",
     "serviceDegradation": "Kushuka kwa Huduma Kumegunduliwa",

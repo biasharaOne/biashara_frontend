@@ -8,8 +8,10 @@ import { BusinessProfileForm } from './components/BusinessProfileForm';
 import { FinancialSettingsForm } from './components/FinancialSettingsForm';
 import { POSSettingsForm } from './components/POSSettingsForm';
 import { SystemPreferencesForm } from './components/SystemPreferencesForm';
+import { LocationsSettingsForm } from './components/LocationsSettingsForm';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
 import { useTranslations } from 'next-intl';
+import { MapPin } from 'lucide-react';
 
 export default function SettingsPage() {
   const { isLoading } = useTenantSettings();
@@ -61,6 +63,13 @@ export default function SettingsPage() {
             <MonitorCog className="mr-2 h-4 w-4" />
             {t('tabs.preferences')}
           </TabsTrigger>
+          <TabsTrigger 
+            value="locations" 
+            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+          >
+            <MapPin className="mr-2 h-4 w-4" />
+            Locations
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile" className="mt-6 border-none p-0 outline-none">
@@ -77,6 +86,10 @@ export default function SettingsPage() {
 
         <TabsContent value="preferences" className="mt-6 border-none p-0 outline-none">
           <SystemPreferencesForm />
+        </TabsContent>
+
+        <TabsContent value="locations" className="mt-6 border-none p-0 outline-none">
+          <LocationsSettingsForm />
         </TabsContent>
       </Tabs>
     </div>

@@ -154,7 +154,7 @@ export function UserDetailSheet({ user, open, onOpenChange }: UserDetailSheetPro
                     </div>
                     <div className="flex flex-col">
                       <span className="text-sm font-semibold">{user.tenant.name}</span>
-                      <span className="text-xs text-muted-foreground font-mono">{user.tenant.subdomain}.boutika.com</span>
+                      <span className="text-xs text-muted-foreground font-mono">{user.tenant.subdomain}.biashara.com</span>
                     </div>
                   </div>
                   <Button 

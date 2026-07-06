@@ -107,7 +107,7 @@ export function AppSidebar({ className }: { className?: string }) {
   let navItems: NavItem[];
   if (isSuperuser || isAdmin) {
     navItems = [...adminNav];
-    // For Boutika Admins, the overview should point to their dashboard
+    // For Biashara One Admins, the overview should point to their dashboard
     if (isAdmin) {
       navItems = navItems.map(item => 
         item.title === 'Overview' ? { ...item, url: '/system-admin' } : item
@@ -132,7 +132,7 @@ export function AppSidebar({ className }: { className?: string }) {
               <Store className="size-5" />
             </div>
             <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden">
-              <span className="font-semibold tracking-tight">Boutika Admin</span>
+              <span className="font-semibold tracking-tight">Biashara One Admin</span>
               <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
                 {isSuperuser ? 'System Admin' : isAdmin ? 'Platform Admin' : userRole === 'STAFF' ? 'Staff Portal' : 'Business Suite'}
               </span>
