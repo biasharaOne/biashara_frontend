@@ -3,31 +3,35 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.2.10",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "@biashara/ui": "workspace:*",
+    "@formatjs/intl-localematcher": "^0.8.12",
     "framer-motion": "^11.0.0",
     "lucide-react": "^0.300.0",
-    "next-intl": "^3.0.0",
-    "@biashara/ui": "workspace:*"
+    "negotiator": "^1.0.0",
+    "next": "16.2.10",
+    "next-intl": "^4.13.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@biashara/config-eslint": "workspace:*",
+    "@biashara/config-tailwind": "workspace:*",
+    "@biashara/config-typescript": "workspace:*",
     "@tailwindcss/postcss": "^4",
+    "@types/negotiator": "^0.6.4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "@biashara/config-typescript": "workspace:*",
-    "@biashara/config-eslint": "workspace:*",
-    "@biashara/config-tailwind": "workspace:*"
+    "typescript": "^5"
   }
 }
