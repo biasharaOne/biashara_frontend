@@ -1,0 +1,385 @@
+{
+  "navbar": {
+    "brand": "Biashara One",
+    "products": "PRODUITS",
+    "developers": "DÉVELOPPEURS",
+    "company": "ENTREPRISE",
+    "resources": "RESSOURCES",
+    "companyLinks": {
+      "aboutUs": "À propos de nous",
+      "team": "Équipe",
+      "careers": "Carrières",
+      "contact": "Contact",
+      "news": "Actualités"
+    },
+    "resourceLinks": {
+      "blog": "Blog",
+      "events": "Événements",
+      "customerStories": "Témoignages",
+      "helpCenter": "Centre d'aide",
+      "newsletter": "Newsletter"
+    },
+    "productsMenu": {
+      "title": "Produits",
+      "features": {
+        "title": "Fonctionnalités",
+        "desc": "Gérez l'ensemble de vos opérations commerciales depuis un seul tableau de bord."
+      },
+      "offlineBox": {
+        "title": "Box Hors-ligne",
+        "desc": "Continuez à vendre de manière fluide sans connexion internet."
+      },
+      "payments": {
+        "title": "Paiements",
+        "desc": "Acceptez Mobile Money, Cartes et Espèces en toute sécurité."
+      },
+      "helpText": "Besoin d'aide pour configurer votre commerce ?",
+      "talkToSales": "Parlez à notre équipe de vente"
+    },
+    "developersMenu": {
+      "apiDocs": "Documentation API"
+    },
+    "tryForFree": "DÉMARRER L'ESSAI",
+    "contactSales": "CONTACTER LES VENTES"
+  },
+  "platformPresentation": {
+    "label": "POURQUOI BIASHARA ONE",
+    "title": "La solution complète pour maîtriser votre commerce",
+    "description": "Des outils conçus pour résoudre la réalité des affaires en Afrique. De la gestion de stock hors-ligne à la facturation automatisée, Biashara One rassemble tout ce dont vous avez besoin dans une interface simple et puissante.",
+    "cta": "Essayer Maintenant",
+    "appPreview": "BIASHARA ONE",
+    "features": {
+      "inventory": {
+        "title": "Gestion des stocks",
+        "desc": "Suivez vos inventaires avec précision, anticipez les ruptures et gérez les approvisionnements même lorsque votre connexion internet est instable."
+      },
+      "billing": {
+        "title": "Facturation & Clients",
+        "desc": "Éditez des factures professionnelles en un clic et conservez l'historique complet de chaque client pour offrir une expérience personnalisée."
+      },
+      "sales": {
+        "title": "Suivi des ventes",
+        "desc": "Visualisez vos performances de vente instantanément. Que vous ayez une ou plusieurs boutiques, centralisez toutes vos transactions."
+      },
+      "dashboard": {
+        "title": "Tableau de bord global",
+        "desc": "Gardez un œil sur la santé de votre entreprise grâce à des analyses claires. Prenez des décisions basées sur des données réelles et fiables."
+      }
+    },
+    "sync": {
+      "offline": "HORS-LIGNE",
+      "text": "Tout ça, <offline>hors-ligne</offline> tout comme <online>en ligne</online>.",
+      "online": "EN LIGNE"
+    }
+  },
+  "hero": {
+    "label": "La solution complète pour votre PME",
+    "title": "Votre entreprise ne peut pas fonctionner aux devinettes.<br></br> <manage>Gérez mieux <arrow></arrow> Vendez plus.</manage>",
+    "description": "L'écosystème déterministe pour votre commerce. Centralisez vos stocks, vos ventes et vos paiements Mobile Money dans une seule interface, avec une synchronisation cloud et un support hors-ligne garanti.",
+    "startTrial": "DÉMARRER L'ESSAI",
+    "viewDemo": "VOIR LA DÉMO",
+    "learnMore": "En savoir plus"
+  },
+  "benefits": {
+    "label": "POURQUOI LES SYSTÈMES CLASSIQUES ÉCHOUENT",
+    "title": "Le commerce informel est simple. La croissance structurée l'est beaucoup moins.",
+    "description": "Les outils génériques rendent les premières étapes faciles. Mais les véritables opérations commerciales se jouent dans la maîtrise de l'ensemble : gestion rigoureuse des stocks et des ventes, suivi client avec historique complet, et facturation fluide, tout en gérant les paiements fragmentés et l'instabilité du réseau. C'est précisément pour vous donner un aperçu global et résoudre ces défis critiques que Biashara a été conçu.",
+    "theory": "LA THÉORIE",
+    "reality": "LA RÉALITÉ",
+    "withUs": "AVEC BIASHARA",
+    "explore": "EXPLORE",
+    "items": {
+      "inventory": {
+        "title": "Gestion des Stocks",
+        "theory": "Un carnet papier ou Excel suffit pour suivre les entrées et sorties.",
+        "reality": "Vols non détectés, ruptures inattendues et pertes de données lors des inventaires.",
+        "withUs": "Synchronisation temps réel multi-sites avec alertes de seuil critique et traçabilité absolue."
+      },
+      "invoicing": {
+        "title": "Ventes & Facturation",
+        "theory": "Rédiger des factures à la main sur un carnet à souche est rapide et suffisant.",
+        "reality": "Erreurs de calcul, factures perdues, doublons et difficulté à suivre les impayés.",
+        "withUs": "Facturation numérisée instantanée et suivi précis des dettes pour accélérer vos encaissements."
+      },
+      "crm": {
+        "title": "Historique Clients",
+        "theory": "Reconnaître visuellement ses bons clients suffit pour maintenir la relation.",
+        "reality": "Impossible de savoir exactement qui achète quoi, à quelle fréquence, ni d'anticiper les besoins.",
+        "withUs": "Profil client détaillé avec historique complet des achats pour fidéliser intelligemment."
+      },
+      "payments": {
+        "title": "Mobile Money",
+        "theory": "Les clients paient par mobile et vous vérifiez le SMS sur le téléphone du gérant.",
+        "reality": "Des dizaines de SMS perdus, erreurs de saisie et rapprochement comptable cauchemardesque.",
+        "withUs": "Intégration native. Chaque paiement est automatiquement lié à la bonne facture, sans effort."
+      },
+      "analytics": {
+        "title": "Aperçu Global",
+        "theory": "Faire le point à la fin du mois permet de savoir si l'activité est rentable.",
+        "reality": "Prises de décisions à l'aveugle sans connaître la véritable marge nette sur chaque produit.",
+        "withUs": "Tableaux de bord en temps réel. Visualisez vos marges et performances d'un seul coup d'œil."
+      },
+      "offline": {
+        "title": "Continuité",
+        "theory": "Les systèmes modernes sont dans le Cloud et toujours accessibles.",
+        "reality": "Les coupures internet régulières et les pannes paralysent les ventes de toute la journée.",
+        "withUs": "Architecture First-Offline native. Continuez à vendre, le système se synchronise au retour du réseau."
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": {
+      "item1": {
+        "question": "Qu'est-ce que Biashara One et à qui s'adresse la plateforme ?",
+        "answer": "Biashara One est une plateforme de gestion tout-en-un conçue spécifiquement pour les commerçants, supermarchés, quincailleries et pharmacies en Afrique. Elle vous permet de centraliser la gestion de vos stocks, vos ventes et vos finances avec une simplicité déconcertante."
+      },
+      "item2": {
+        "question": "Comment fonctionne le mode hors-ligne ?",
+        "answer": "L'application continue de fonctionner de manière fluide même sans connexion internet. Toutes vos ventes et opérations sont stockées localement sur votre appareil et se synchronisent automatiquement et en toute sécurité dès que votre connexion est rétablie."
+      },
+      "item3": {
+        "question": "Quelles sont les méthodes de paiement acceptées à la caisse ?",
+        "answer": "Votre caisse (POS) supporte les paiements en espèces, par carte bancaire, ainsi que les solutions de Mobile Money très populaires (Orange Money, MTN, M-Pesa, Airtel, etc.) pour vous adapter aux habitudes de vos clients."
+      },
+      "item4": {
+        "question": "Est-il possible de gérer plusieurs boutiques avec un seul compte ?",
+        "answer": "Absolument ! Vous pouvez ajouter plusieurs points de vente et entrepôts. Vous pouvez transférer des stocks entre eux et suivre les performances de chaque boutique de façon indépendante ou globale depuis un seul tableau de bord centralisé."
+      },
+      "item5": {
+        "question": "Mes données de gestion sont-elles sécurisées ?",
+        "answer": "La sécurité de votre commerce est notre priorité absolue. Vos données sont chiffrées de bout en bout et sauvegardées en permanence sur des serveurs Cloud sécurisés. Vous gardez un contrôle total sur vos accès."
+      },
+      "item6": {
+        "question": "Puis-je l'utiliser sur mon téléphone ou ma tablette ?",
+        "answer": "Oui. Biashara One propose une interface entièrement optimisée. Vos vendeurs peuvent utiliser une tablette ou un smartphone comme caisse, et vous pouvez suivre vos rapports de vente depuis n'importe où via votre propre téléphone."
+      }
+    }
+  },
+  "features": {
+    "banner": {
+      "company": "Manas",
+      "text": "Découvrez comment Manas a augmenté ses revenus de 50% au premier trimestre avec Biashara.",
+      "readMore": "En savoir plus"
+    },
+    "challenge": {
+      "label": "Le défi du commerce",
+      "title": "Vendre est naturel.<br></br>Maîtriser sa croissance est un défi.",
+      "description": "Tenir un carnet de ventes papier et compter sa caisse manuellement fonctionne au début. Mais lorsque les transactions Mobile Money s'accumulent, que les stocks s'épuisent sans prévenir et que vous ouvrez une nouvelle boutique, l'intuition ne suffit plus. Biashara sécurise vos opérations pour que vous puissiez vous concentrer sur l'essentiel."
+    },
+    "stats": {
+      "fail": "des petites entreprises échouent à cause d'une mauvaise gestion de trésorerie et de stock.",
+      "time": "de temps gagné chaque jour en automatisant le rapprochement des paiements Mobile Money.",
+      "uptime": "de continuité garantie. Notre technologie continue de fonctionner même sans connexion internet."
+    },
+    "offer": {
+      "label": "Ce que nous offrons",
+      "inventory": {
+        "label": "01 // Gestion d'Inventaire",
+        "title": "Contrôle absolu en temps réel.",
+        "description": "Ne soyez plus jamais en rupture. Surveillez vos flux, anticipez les demandes et automatisez vos réapprovisionnements grâce à notre moteur analytique.",
+        "bullet1": "SYNCHRONISATION MULTI-SITES",
+        "bullet2": "ALERTES DE SEUIL CRITIQUE",
+        "bullet3": "TRAÇABILITÉ PAR CODE-BARRES"
+      },
+      "infrastructure": {
+        "label": "02 // Infrastructure Résiliente",
+        "title": "Vendez sans connexion.",
+        "description": "Notre architecture hybride garantit 100% de disponibilité. Le mode hors-ligne natif stocke localement et synchronise dès le retour du réseau.",
+        "uptime": "DISPONIBILITÉ",
+        "latency": "LATENCE"
+      }
+    }
+  },
+  "getStarted": {
+    "label": "POUR COMMENCER",
+    "title": "Prêt à moderniser votre commerce ?",
+    "tryForFree": "Essayer gratuitement",
+    "talkToSales": "Contacter les ventes",
+    "startBuilding": "Commencer à bâtir"
+  },
+  "proven": {
+    "title": "Nos objectifs",
+    "description": "Ce que nous visons d'accomplir dans les prochaines années pour révolutionner le commerce.",
+    "stats": {
+      "merchants": "Commerçants actifs en Afrique",
+      "transactions": "Transactions mensuelles sécurisées",
+      "satisfaction": "Taux de satisfaction client"
+    }
+  },
+  "testimonies": {
+    "title": "Ce que disent nos commerçants",
+    "readMore": "Lire les témoignages",
+    "items": {
+      "chancelvie": {
+        "name": "Chancelvie",
+        "title": "Gérante d'une alimentation à Kinshasa",
+        "description": "Biashara One a changé la gestion de ma boutique. Fini les ruptures de stock surprises, et je sais exactement ce que je gagne chaque soir. L'application est vraiment très simple."
+      },
+      "junior": {
+        "name": "Junior",
+        "title": "Propriétaire d'une quincaillerie à Lubumbashi",
+        "description": "Avant, tout était sur des cahiers. Maintenant, même sans connexion internet, j'enregistre mes ventes et je gère mes crédits clients sans erreur. Un outil indispensable."
+      },
+      "merveille": {
+        "name": "Merveille",
+        "title": "Gérante de prêt-à-porter à Goma",
+        "description": "La fonction de facturation est parfaite pour mes clients. Je gère mes trois boutiques directement depuis mon téléphone, c'est un gain de temps énorme au quotidien."
+      }
+    }
+  },
+  "whereToStart": {
+    "label": "PAR OÙ COMMENCER",
+    "title": "Une seule plateforme, quatre étapes simples",
+    "description": "La plupart des commerçants démarrent en suivant ce parcours. De la création de compte à votre première vente, nous avons simplifié chaque étape.",
+    "explore": "Explorer",
+    "steps": {
+      "step1": {
+        "title": "Compte marchand",
+        "description": "Inscrivez-vous et finalisez votre onboarding en quelques minutes pour accéder à votre espace d'administration complet."
+      },
+      "step2": {
+        "title": "Équipes & Boutiques",
+        "description": "Enregistrez vos employés, définissez leurs accès, et créez vos différents points de vente ainsi que vos entrepôts."
+      },
+      "step3": {
+        "title": "Stock initial",
+        "description": "Importez ou créez vos produits, définissez vos prix de vente et approvisionnez vos stocks dans le système."
+      },
+      "step4": {
+        "title": "Premières ventes",
+        "description": "Connectez-vous à la caisse (POS) pour enregistrer vos premières transactions et suivre vos revenus en temps réel."
+      }
+    }
+  },
+  "whyBiasharaOne": {
+    "support": {
+      "title": "Support Local & Dédié",
+      "description": "Une équipe à votre écoute 24/7. Nous connaissons les défis locaux et vous accompagnons pas à pas pour assurer la croissance de votre commerce.",
+      "item1": "Assistance rapide par WhatsApp et téléphone",
+      "item2": "Formation sur mesure pour vos employés",
+      "item3": "Conseils d'experts en gestion locale"
+    },
+    "security": {
+      "title": "Sécurité Maximale",
+      "description": "Vos données sont chiffrées de bout en bout et hébergées sur des serveurs fiables. Vous gardez un contrôle total sur vos informations de gestion.",
+      "item1": "Sauvegardes cloud automatiques",
+      "item2": "Gestion stricte des permissions employés",
+      "item3": "Protection anti-perte de données"
+    }
+  },
+  "whyItWorks": {
+    "label": "LA MÉTHODE BIASHARA",
+    "title": "De la première vente à l'empire commercial",
+    "description": "Notre architecture ne se contente pas de numériser vos reçus. Elle pose les fondations technologiques nécessaires pour sécuriser, analyser et multiplier vos points de vente sans jamais perdre le contrôle.",
+    "steps": {
+      "step1": {
+        "title": "Mode Hors-Ligne",
+        "description": "Vendez sans internet. Les données se synchronisent dès le retour de la connexion."
+      },
+      "step2": {
+        "title": "Paiements Unifiés",
+        "description": "Regroupez Cash, Mobile Money et banque dans une seule plateforme."
+      },
+      "step3": {
+        "title": "Gestion des Stocks",
+        "description": "Suivez vos stocks en temps réel et évitez les ruptures."
+      },
+      "step4": {
+        "title": "Rapports Intelligents",
+        "description": "Analysez vos ventes et identifiez vos produits les plus rentables."
+      },
+      "step5": {
+        "title": "Développez votre Commerce",
+        "description": "Gérez plusieurs boutiques simplement depuis une seule interface."
+      }
+    }
+  },
+  "footer": {
+    "description": "La plateforme tout-en-un conçue pour révolutionner la gestion des commerces en Afrique. Gérez vos stocks, vos ventes et vos équipes avec une simplicité absolue.",
+    "product": {
+      "title": "Produit",
+      "features": "Fonctionnalités",
+      "pricing": "Tarifs",
+      "offline": "Mode Hors-ligne",
+      "hardware": "Matériel (POS)"
+    },
+    "resources": {
+      "title": "Ressources",
+      "blog": "Blog",
+      "guides": "Guides de gestion",
+      "help": "Centre d'aide",
+      "api": "Développeurs (API)"
+    },
+    "company": {
+      "title": "Entreprise",
+      "about": "À propos",
+      "careers": "Carrières",
+      "contact": "Contactez-nous",
+      "partners": "Partenaires"
+    },
+    "copyright": "© 2026 Biashara One. Tous droits réservés.",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "last_updated": "Dernière mise à jour : Juillet 2026",
+      "intro": "Chez Biashara One, nous nous engageons à protéger la vie privée et la sécurité de nos commerçants, de leurs employés et de leurs clients. Cette Politique de confidentialité décrit nos pratiques concernant la collecte, l'utilisation et la divulgation de vos informations via notre plateforme, nos systèmes de caisse (POS) et nos services associés.",
+      "section1": {
+        "title": "1. Informations que nous collectons",
+        "content": "Nous collectons les informations que vous fournissez directement (telles que les détails de l'entreprise, les identifiants de compte et les profils des employés), les données de transaction générées par notre système de caisse, et les données techniques (y compris les informations sur l'appareil, les adresses IP et les journaux de synchronisation hors-ligne)."
+      },
+      "section2": {
+        "title": "2. Comment nous utilisons vos informations",
+        "content": "Vos données sont utilisées pour fournir, maintenir et améliorer nos services. Cela inclut le traitement des transactions, la synchronisation des données hors-ligne vers le cloud, la fourniture du support client, la prévention de la fraude et le respect des obligations légales et réglementaires."
+      },
+      "section3": {
+        "title": "3. Partage des données et tiers",
+        "content": "Nous ne vendons pas vos données personnelles. Nous pouvons partager des informations avec des prestataires de services tiers de confiance (tels que les passerelles de paiement et les fournisseurs d'hébergement cloud) strictement dans le but d'exploiter notre plateforme, ou lorsque la loi l'exige."
+      },
+      "section4": {
+        "title": "4. Sécurité des données et synchronisation hors-ligne",
+        "content": "Nous utilisons un cryptage conforme aux normes de l'industrie pour protéger vos données en transit et au repos. Veuillez noter que les données collectées en 'Mode Hors-ligne' sont stockées localement sur votre appareil et ne sont sécurisées sur nos serveurs qu'une fois la connexion internet rétablie et la synchronisation terminée."
+      },
+      "section5": {
+        "title": "5. Vos droits et choix",
+        "content": "Selon votre juridiction, vous avez le droit d'accéder, de corriger, de mettre à jour ou de demander la suppression de vos données personnelles. Vous pouvez gérer les autorisations des employés et les données de l'entreprise directement via le tableau de bord d'administration Biashara One."
+      }
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "last_updated": "Dernière mise à jour : Juillet 2026",
+      "intro": "Ces Conditions d'utilisation régissent votre accès et votre utilisation de la plateforme, des applications et des services Biashara One. En créant un compte, vous acceptez d'être lié par ces Conditions. Si vous n'acceptez pas, n'utilisez pas nos services.",
+      "section1": {
+        "title": "1. Inscription au compte et éligibilité",
+        "content": "Vous devez fournir des informations commerciales exactes et complètes pour vous inscrire. Vous déclarez avoir l'autorité légale d'engager votre entité commerciale envers ces Conditions. Vous êtes responsable de toutes les activités qui se produisent sous votre compte."
+      },
+      "section2": {
+        "title": "2. Utilisation acceptable et restrictions",
+        "content": "Vous acceptez d'utiliser Biashara One uniquement à des fins commerciales légales. Vous ne devez pas utiliser la plateforme pour traiter des transactions illégales, distribuer des logiciels malveillants, tenter de violer notre sécurité ou enfreindre les droits de propriété intellectuelle de tiers."
+      },
+      "section3": {
+        "title": "3. Paiements, frais et taxes",
+        "content": "Vous acceptez de payer tous les frais applicables à l'utilisation de Biashara One. Nous ne sommes pas responsables de la détermination, de la collecte, de la déclaration ou du versement des taxes découlant de vos ventes. Vous êtes seul responsable du respect de toutes les réglementations fiscales locales."
+      },
+      "section4": {
+        "title": "4. Synchronisation des données et Mode Hors-ligne",
+        "content": "Biashara One propose un Mode Hors-ligne. Vous reconnaissez que les transactions traitées hors-ligne sont stockées localement sur votre matériel. Nous déclinons toute responsabilité pour toute perte de données survenant avant une synchronisation réussie avec nos serveurs cloud."
+      },
+      "section5": {
+        "title": "5. Accès des employés et responsabilité",
+        "content": "Vous êtes responsable de la gestion des niveaux d'accès et des autorisations de vos employés. Biashara One ne pourra être tenu responsable des violations de données, des pertes financières ou des écarts d'inventaire causés par les actions ou la négligence de vos utilisateurs autorisés."
+      },
+      "section6": {
+        "title": "6. Limitation de responsabilité",
+        "content": "Dans toute la mesure permise par la loi, Biashara One ne sera pas responsable des dommages indirects, accessoires, consécutifs ou punitifs, y compris la perte de profits, de données ou de clientèle, découlant de votre utilisation ou de votre incapacité à utiliser les services."
+      },
+      "section7": {
+        "title": "7. Résiliation",
+        "content": "Nous nous réservons le droit de suspendre ou de résilier votre compte à notre seule discrétion, sans préavis, si nous déterminons que vous avez violé ces Conditions ou que vous posez un risque pour la plateforme ou d'autres utilisateurs."
+      }
+    }
+  }
+}
