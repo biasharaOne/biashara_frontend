@@ -2,39 +2,19 @@
 
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { ArrowLeft, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Shield } from 'lucide-react';
+import { Navbar } from '@/components/navbar/navbar';
+import { Footer } from '@/components/footer';
 
 export default function PrivacyPage() {
   const t = useTranslations('legal.privacy');
-  const common = useTranslations('footer');
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground font-sans">
-      {/* Decorative blobs */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-neutral-500/5 rounded-full blur-[120px]" />
-      </div>
+    <div className="flex min-h-screen flex-col bg-background font-sans">
+      <Navbar />
 
-      <nav className="relative z-10 w-full p-6 flex items-center justify-between max-w-7xl mx-auto">
-        <Link href="/" className="group flex items-center gap-2">
-          <div className="size-8 bg-primary rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
-            <span className="text-primary-foreground font-bold">B</span>
-          </div>
-          <span className="font-heading font-bold text-xl">Biashara</span>
-        </Link>
-        
-        <Link href="/">
-          <Button variant="ghost" size="sm" className="rounded-full gap-2">
-            <ArrowLeft className="size-4" />
-            Back to Home
-          </Button>
-        </Link>
-      </nav>
-
-      <main className="relative z-10 max-w-3xl mx-auto px-6 py-24">
+      <main className="flex-1 w-full flex flex-col items-center">
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 w-full">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -76,15 +56,26 @@ export default function PrivacyPage() {
                 {t('section3.content')}
               </p>
             </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-heading font-bold">{t('section4.title')}</h2>
+              <p className="text-lg leading-relaxed text-muted-foreground">
+                {t('section4.content')}
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-heading font-bold">{t('section5.title')}</h2>
+              <p className="text-lg leading-relaxed text-muted-foreground">
+                {t('section5.content')}
+              </p>
+            </section>
           </div>
         </motion.div>
+        </div>
       </main>
 
-      <footer className="relative z-10 w-full py-12 px-6 border-t border-border/5 text-center">
-        <p className="text-xs font-bold tracking-widest uppercase text-muted-foreground">
-          {common('all_rights')}
-        </p>
-      </footer>
+      <Footer />
     </div>
   );
 }
