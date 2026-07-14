@@ -7,10 +7,10 @@ set -o nounset
 
 echo "Starting Next.js development server..."
 
-# Check if next binary exists, if not, try to recover
-if [ ! -f "node_modules/.bin/next" ]; then
-    echo "[WARN] Next binary not found in node_modules. Attempting to recover..."
-    npm install --prefer-offline --no-audit
+# Check if turbo binary exists, if not, try to recover
+if [ ! -f "node_modules/.bin/turbo" ]; then
+    echo "[WARN] Turbo binary not found in node_modules. Attempting to recover..."
+    pnpm install
 fi
 
-exec npm run dev
+exec pnpm run dev
