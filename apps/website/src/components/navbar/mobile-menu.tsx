@@ -10,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { useTranslations } from 'next-intl';
 
 interface MobileMenuProps {
   companyLinks: { label: string; href: string }[];
@@ -17,16 +18,17 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ companyLinks, resourceLinks }: MobileMenuProps) {
+  const t = useTranslations('navbar');
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden">
+        <Button variant="ghost" size="icon" className="xl:hidden">
           <Image 
             src="/logos/mobile_menu_icon_bg_rm.png" 
             alt="Menu" 
             width={24} 
             height={24} 
-            className="object-contain"
+            className="object-contain w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12"
           />
           <span className="sr-only">Toggle Menu</span>
         </Button>
@@ -46,51 +48,51 @@ export function MobileMenu({ companyLinks, resourceLinks }: MobileMenuProps) {
           <div>
           <Accordion type="single" collapsible defaultValue="product" className="w-full border-t-0">
             <AccordionItem value="product">
-              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">PRODUCTS</AccordionTrigger>
+              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">{t('products')}</AccordionTrigger>
               <AccordionContent>
                  <div className="flex flex-col gap-4 pl-3 py-2">
                   <Link href="/features" className="flex flex-col gap-1 group">
                     <div className="flex items-center gap-2 font-normal text-xs text-foreground">
                       <Package className="h-4 w-4 text-muted-foreground" />
-                      Features
+                      {t('productsMenu.features.title')}
                     </div>
                     <span className="text-xs font-normal text-muted-foreground pl-6 group-hover:text-[#2C9C67] transition-colors">
-                      Manage your entire business operations from a single dashboard.
+                      {t('productsMenu.features.desc')}
                     </span>
                   </Link>
                   <Link href="/hardware" className="flex flex-col gap-1 group">
                     <div className="flex items-center gap-2 font-normal text-xs text-foreground">
                       <Server className="h-4 w-4 text-muted-foreground" />
-                      Offline Box
+                      {t('productsMenu.offlineBox.title')}
                     </div>
                     <span className="text-xs font-normal text-muted-foreground pl-6 group-hover:text-[#2C9C67] transition-colors">
-                      Continue selling seamlessly without internet connection.
+                      {t('productsMenu.offlineBox.desc')}
                     </span>
                   </Link>
                   <Link href="/payments" className="flex flex-col gap-1 group">
                     <div className="flex items-center gap-2 font-normal text-xs text-foreground">
                       <CreditCard className="h-4 w-4 text-muted-foreground" />
-                      Payments
+                      {t('productsMenu.payments.title')}
                     </div>
                     <span className="text-xs font-normal text-muted-foreground pl-6 group-hover:text-[#2C9C67] transition-colors">
-                      Accept Mobile Money, Cards, and Cash securely.
+                      {t('productsMenu.payments.desc')}
                     </span>
                   </Link>
                 </div>
             </AccordionContent>
             </AccordionItem>
             <AccordionItem value="developer">
-              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">DEVELOPERS</AccordionTrigger>
+              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">{t('developers')}</AccordionTrigger>
               <AccordionContent>
                 <div className="flex flex-col gap-4 pl-3 py-2">
                   <Link href="/developer" className="text-xs font-normal hover:text-[#2C9C67] transition-colors">
-                    API Documentation
+                    {t('developersMenu.apiDocs')}
                   </Link>
                 </div>
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="company">
-              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">COMPANY</AccordionTrigger>
+              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">{t('company')}</AccordionTrigger>
               <AccordionContent>
                 <div className="flex flex-col gap-4 pl-3 py-2">
                   {companyLinks.map(link => (
@@ -102,7 +104,7 @@ export function MobileMenu({ companyLinks, resourceLinks }: MobileMenuProps) {
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="resources">
-              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">RESOURCES</AccordionTrigger>
+              <AccordionTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent rounded-none px-3">{t('resources')}</AccordionTrigger>
               <AccordionContent>
                 <div className="flex flex-col gap-4 pl-3 py-2">
                   {resourceLinks.map(link => (
@@ -119,10 +121,10 @@ export function MobileMenu({ companyLinks, resourceLinks }: MobileMenuProps) {
           {/* CTA Buttons */}
           <div className="flex flex-col gap-3 mt-4">
             <Button variant="outline" className="w-full rounded-lg border-foreground hover:border-foreground/20 text-foreground font-normal text-xs tracking-widest uppercase py-2 px-4 transition-colors" asChild>
-              <a href="http://localhost:3002">TRY FOR FREE</a>
+              <a href="http://localhost:3002">{t('tryForFree')}</a>
             </Button>
             <Button className="w-full rounded-lg bg-[#1a1414] hover:bg-[#1a1414]/90 text-white font-normal text-xs tracking-widest uppercase py-2 px-4 transition-colors shadow-sm" asChild>
-              <Link href="/contact">CONTACT SALES</Link>
+              <Link href="/contact">{t('contactSales')}</Link>
             </Button>
           </div>
         </div>
