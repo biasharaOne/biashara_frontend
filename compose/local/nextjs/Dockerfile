@@ -13,20 +13,19 @@ RUN apt-get update && apt-get install -y \
     netcat-traditional \
     && rm -rf /var/lib/apt/lists/*
 
+# Install pnpm
+RUN npm install -g pnpm@9.0.0
+
 # Health check dependency
 COPY --from=docker:latest /usr/local/bin/docker /usr/local/bin/
 
-# Copy package manifests only (leverage layer caching)
-COPY package*.json ./
-
-# Install dependencies
-RUN npm install --prefer-offline --no-audit
-
-# Copy source code
+# Copy everything for local dev build
 COPY . .
 
-# Set up non-root user (security best practice)
-RUN useradd -m -u 1001 nextjs && chown -R nextjs:nextjs /app
+# Set up non-root user (security best practice) matching host uid 1000
+# node:20-slim already has user 'node' with uid 1000, so we just use it
+RUN chown -R node:node /app
+
 # Expose port
 EXPOSE 3000
 
@@ -35,13 +34,15 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:3000/_next/static/development || exit 1
 
 # Set entrypoint for development
-COPY --chown=nextjs:nextjs ./compose/local/nextjs/entrypoint /entrypoint
+COPY --chown=node:node ./compose/local/nextjs/entrypoint /entrypoint
 RUN sed -i 's/\r$//g' /entrypoint && chmod +x /entrypoint
 
-COPY --chown=nextjs:nextjs ./compose/local/nextjs/start /start
+COPY --chown=node:node ./compose/local/nextjs/start /start
 RUN sed -i 's/\r$//g' /start && chmod +x /start
 
-USER nextjs
+USER node
+
+RUN pnpm install
 
 ENTRYPOINT ["/entrypoint"]
 CMD ["/start"]
