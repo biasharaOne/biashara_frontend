@@ -381,5 +381,28 @@
         "content": "We reserve the right to suspend or terminate your account at our sole discretion, without prior notice, if we determine that you have violated these Terms or pose a risk to the platform or other users."
       }
     }
+  },
+  "metadata": {
+    "root": {
+      "title": "Biashara One",
+      "description": "The all-in-one platform to manage your business."
+    },
+    "home": {
+      "title": "Home",
+      "description": "Welcome to Biashara One, the complete solution to master your commerce."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Read our Privacy Policy."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Read our Terms of Service."
+    },
+    "comingSoon": {
+      "title": "Coming Soon",
+      "description": "This page is coming soon.",
+      "message": "We are working hard to bring you this page. Stay tuned!"
+    }
   }
 }

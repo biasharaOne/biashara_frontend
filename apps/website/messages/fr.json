@@ -381,5 +381,28 @@
         "content": "Nous nous réservons le droit de suspendre ou de résilier votre compte à notre seule discrétion, sans préavis, si nous déterminons que vous avez violé ces Conditions ou que vous posez un risque pour la plateforme ou d'autres utilisateurs."
       }
     }
+  },
+  "metadata": {
+    "root": {
+      "title": "Biashara One",
+      "description": "La plateforme tout-en-un pour gérer votre commerce."
+    },
+    "home": {
+      "title": "Accueil",
+      "description": "Bienvenue sur Biashara One, la solution complète pour maîtriser votre commerce."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Lisez notre politique de confidentialité."
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "description": "Lisez nos conditions d'utilisation."
+    },
+    "comingSoon": {
+      "title": "Bientôt disponible",
+      "description": "Cette page sera bientôt disponible.",
+      "message": "Nous travaillons dur pour vous apporter cette page. Restez à l'écoute !"
+    }
   }
 }
