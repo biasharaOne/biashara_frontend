@@ -7,6 +7,6 @@ export default function middleware(request: any) {
   return intlMiddleware(request);
 }
 export const config = {
-  // Match only internationalized pathnames
-  matcher: ['/', '/(fr|en)/:path*']
+  // Match all pathnames except for api, _next, and files with extensions
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
 };
