@@ -639,10 +639,12 @@
     "title": "Paramètres",
     "description": "Gérez votre profil d'entreprise, vos finances et les configurations de votre commerce.",
     "tabs": {
+      "personal": "Mon Profil",
       "profile": "Profil de l'entreprise",
       "financials": "Finances",
       "pos": "Point de Vente",
-      "preferences": "Préférences"
+      "preferences": "Préférences",
+      "locations": "Emplacements"
     },
     "profile": {
       "title": "Profil de l'entreprise",
@@ -672,6 +674,69 @@
       "langNote": "Se met à jour immédiatement et modifie votre URL.",
       "english": "Anglais",
       "french": "Français"
+    },
+    "personal": {
+      "title": "Profil Personnel",
+      "description": "Mettez à jour vos informations de compte personnel. Votre adresse e-mail est utilisée pour la connexion et ne peut pas être modifiée ici.",
+      "fullName": "Nom Complet",
+      "fullNamePlaceholder": "Jean Dupont",
+      "email": "Adresse E-mail",
+      "emailDesc": "Votre e-mail ne peut pas être modifié.",
+      "phone": "Numéro de Téléphone",
+      "phonePlaceholder": "+1234567890",
+      "save": "Enregistrer les Modifications",
+      "saving": "Enregistrement...",
+      "success": "Profil mis à jour avec succès",
+      "error": "Échec de la mise à jour du profil"
+    },
+    "locations": {
+      "title": "Emplacements & Points de Vente",
+      "description": "Gérez vos magasins physiques, entrepôts et zones d'inventaire.",
+      "addLocation": "Ajouter un Emplacement",
+      "editLocation": "Modifier l'Emplacement",
+      "addNewLocation": "Ajouter un Nouvel Emplacement",
+      "editDescription": "Mettez à jour les détails de cet emplacement.",
+      "addDescription": "Créez un nouvel entrepôt ou point de vente pour suivre l'inventaire et assigner du personnel.",
+      "name": "Nom de l'Emplacement",
+      "namePlaceholder": "Magasin Centre-ville",
+      "code": "Code Interne (Optionnel)",
+      "codePlaceholder": "WH-01",
+      "address": "Adresse (Optionnelle)",
+      "addressPlaceholder": "123 Rue Principale...",
+      "activeStatus": "Statut Actif",
+      "activeStatusDesc": "Cet emplacement peut-il être utilisé pour les opérations ?",
+      "save": "Enregistrer les modifications",
+      "create": "Créer l'Emplacement",
+      "saving": "Enregistrement...",
+      "table": {
+        "name": "Nom de l'Emplacement",
+        "code": "Code",
+        "address": "Adresse",
+        "status": "Statut",
+        "actions": "Actions",
+        "loading": "Chargement des emplacements...",
+        "empty": "Aucun emplacement trouvé. Ajoutez votre premier emplacement ci-dessus."
+      },
+      "badge": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "delete": {
+        "title": "Êtes-vous absolument sûr ?",
+        "description": "Cette action est irréversible. Cela supprimera définitivement l'emplacement '{name}' et ses données de nos serveurs.",
+        "cancel": "Annuler",
+        "confirm": "Supprimer"
+      },
+      "success": {
+        "created": "Emplacement créé avec succès",
+        "updated": "Emplacement mis à jour avec succès",
+        "deleted": "Emplacement supprimé avec succès"
+      },
+      "error": {
+        "save": "Échec de l'enregistrement de l'emplacement",
+        "delete": "Échec de la suppression de l'emplacement",
+        "load": "Échec du chargement des emplacements"
+      }
     }
   },
   "Inventory": {
