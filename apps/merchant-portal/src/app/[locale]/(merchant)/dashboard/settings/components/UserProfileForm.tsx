@@ -21,6 +21,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { authService } from '@/api/auth';
 import { useAuthStore } from '@/store/useAuthStore';
 import { User, Phone } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const userProfileSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -33,6 +34,7 @@ type UserProfileFormValues = z.infer<typeof userProfileSchema>;
 export function UserProfileForm() {
   const { user, setAuth } = useAuthStore();
   const [isLoading, setIsLoading] = React.useState(false);
+  const t = useTranslations('Settings.personal');
 
   const form = useForm<UserProfileFormValues>({
     resolver: zodResolver(userProfileSchema),
@@ -62,9 +64,9 @@ export function UserProfileForm() {
         ...updatedUser,
       });
 
-      toast.success('Profile updated successfully');
+      toast.success(t('success'));
     } catch (error: any) {
-      toast.error(error.response?.data?.detail || 'Failed to update profile');
+      toast.error(error.response?.data?.detail || t('error'));
     } finally {
       setIsLoading(false);
     }
@@ -75,10 +77,10 @@ export function UserProfileForm() {
       <CardHeader className="px-0 pt-0">
         <CardTitle className="text-xl font-bold flex items-center gap-2">
           <User className="h-5 w-5 text-primary" />
-          Personal Profile
+          {t('title')}
         </CardTitle>
         <CardDescription>
-          Update your personal account information. Your email address is used for login and cannot be changed here.
+          {t('description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
@@ -90,9 +92,9 @@ export function UserProfileForm() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>{t('fullName')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder={t('fullNamePlaceholder')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -104,12 +106,12 @@ export function UserProfileForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Address</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
                       <Input type="email" disabled {...field} className="bg-muted/50" />
                     </FormControl>
                     <FormDescription>
-                      Your email cannot be changed.
+                      {t('emailDesc')}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -121,11 +123,11 @@ export function UserProfileForm() {
                 name="phone_number"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone Number</FormLabel>
+                    <FormLabel>{t('phone')}</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Phone className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder="+1234567890" className="pl-10" {...field} />
+                        <Input placeholder={t('phonePlaceholder')} className="pl-10" {...field} />
                       </div>
                     </FormControl>
                     <FormMessage />
@@ -135,7 +137,7 @@ export function UserProfileForm() {
             </div>
 
             <Button type="submit" disabled={isLoading} className="mt-4">
-              {isLoading ? 'Saving Changes...' : 'Save Profile Changes'}
+              {isLoading ? t('saving') : t('save')}
             </Button>
           </form>
         </Form>
