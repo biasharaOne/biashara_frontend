@@ -7,12 +7,13 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { authService } from '@/api/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { 
-  LockKeyhole, 
-  ShieldAlert, 
-  ArrowRight, 
+import { Label } from '@/components/ui/label';
+import { Card, CardContent } from '@/components/ui/card';
+import {
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -23,16 +24,19 @@ export default function ForcePasswordChangePage() {
   const t = useTranslations('Auth.forcePasswordChange');
   const router = useRouter();
   const { user, setAuth } = useAuthStore();
-  
+
   const [formData, setFormData] = useState({
     old_password: '',
     new_password1: '',
     new_password2: '',
   });
-  
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +53,7 @@ export default function ForcePasswordChangePage() {
       await authService.changePassword(formData);
       setSuccess(true);
       toast.success(t('successMessage'));
-      
+
       // Update local state to clear the flag
       if (user) {
         const updatedUser = {
@@ -74,7 +78,7 @@ export default function ForcePasswordChangePage() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+      <div className="min-h-screen flex items-center justify-center bg-card dark:bg-white p-6">
         <div className="w-full max-w-md text-center space-y-6 animate-in fade-in zoom-in duration-500">
           <div className="inline-flex size-20 items-center justify-center rounded-3xl bg-emerald-500/10 text-emerald-500 mb-4 shadow-inner">
             <CheckCircle2 className="size-10" />
@@ -96,116 +100,136 @@ export default function ForcePasswordChangePage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-6 relative overflow-hidden">
-      {/* Abstract Background Accents */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-30 pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] size-[500px] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] size-[500px] rounded-full bg-amber-500/5 blur-[120px]" />
+    <div className="relative w-full max-w-[500px] space-y-8 z-10 mx-auto">
+      <div className="space-y-2 text-center">
+        <h1 className="text-3xl font-medium">
+          {t('title')}
+        </h1>
+        <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto font-medium">
+          {t('description')}
+        </p>
       </div>
 
-      <div className="w-full max-w-md space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <div className="text-center space-y-3">
-          <div className="inline-flex size-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mb-2 shadow-inner border border-amber-500/10">
-            <ShieldAlert className="size-8" />
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t('title')}</h1>
-          <p className="text-muted-foreground text-sm max-w-[320px] mx-auto leading-relaxed">
-            {t('description')}
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-5 bg-card p-8 rounded-3xl border shadow-xl shadow-foreground/5">
-          {error && (
-            <div className="flex items-center gap-3 p-4 rounded-xl bg-destructive/5 border border-destructive/10 text-destructive text-sm animate-in fade-in slide-in-from-top-1">
-              <AlertCircle className="size-4 shrink-0" />
-              <p className="font-medium">{error}</p>
-            </div>
-          )}
-
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1" htmlFor="old_password">
-                {t('currentPassword')}
-              </label>
-              <div className="relative group">
-                <LockKeyhole className="absolute left-4 top-3 size-4 text-muted-foreground/50 group-focus-within:text-primary transition-colors" />
-                <Input
-                  id="old_password"
-                  type="password"
-                  required
-                  className="pl-12 h-11 bg-muted/30 border-muted-foreground/10 focus:bg-background rounded-xl transition-all"
-                  placeholder="••••••••"
-                  value={formData.old_password}
-                  onChange={(e) => setFormData({ ...formData, old_password: e.target.value })}
-                />
+      <Card className="border-0 shadow-xl bg-card dark:bg-white rounded-2xl overflow-hidden ring-1 ring-border/50">
+        <CardContent className="p-8 lg:p-10">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {error && (
+              <div className="flex items-center gap-3 text-xs font-medium text-red-500 bg-red-500/5 p-4 rounded-xl border border-red-500/10">
+                <div className="size-1.5 rounded-full bg-red-500" />
+                {error}
               </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1" htmlFor="new_password1">
-                {t('newPassword')}
-              </label>
-              <div className="relative group">
-                <LockKeyhole className="absolute left-4 top-3 size-4 text-muted-foreground/50 group-focus-within:text-emerald-500 transition-colors" />
-                <Input
-                  id="new_password1"
-                  type="password"
-                  required
-                  className="pl-12 h-11 bg-muted/30 border-muted-foreground/10 focus:bg-background rounded-xl transition-all"
-                  placeholder="••••••••"
-                  value={formData.new_password1}
-                  onChange={(e) => setFormData({ ...formData, new_password1: e.target.value })}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1" htmlFor="new_password2">
-                {t('confirmNewPassword')}
-              </label>
-              <div className="relative group">
-                <LockKeyhole className="absolute left-4 top-3 size-4 text-muted-foreground/50 group-focus-within:text-emerald-500 transition-colors" />
-                <Input
-                  id="new_password2"
-                  type="password"
-                  required
-                  className="pl-12 h-11 bg-muted/30 border-muted-foreground/10 focus:bg-background rounded-xl transition-all"
-                  placeholder="••••••••"
-                  value={formData.new_password2}
-                  onChange={(e) => setFormData({ ...formData, new_password2: e.target.value })}
-                />
-              </div>
-            </div>
-          </div>
-
-          <Button 
-            type="submit" 
-            className="w-full h-12 rounded-xl text-base font-semibold shadow-lg shadow-primary/20 gap-2 mt-4"
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <span className="flex items-center gap-2">
-                <div className="size-4 rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground animate-spin" />
-                {t('processing')}
-              </span>
-            ) : (
-              <>
-                {t('submitButton')}
-                <ArrowRight className="size-4" />
-              </>
             )}
-          </Button>
 
-          <p className="text-[10px] text-center text-muted-foreground uppercase tracking-wider pt-2">
-            Platform Security Enforcement
-          </p>
-        </form>
+            <div className="space-y-6">
+              <div className="flex flex-col gap-3">
+                <Label htmlFor="old_password" className="text-xs font-medium text-muted-foreground uppercase tracking-wider pl-1">
+                  {t('currentPassword')}
+                </Label>
+                <div className="relative">
+                  <Input
+                    id="old_password"
+                    type={showOldPassword ? 'text' : 'password'}
+                    required
+                    placeholder="••••••••••••"
+                    className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
+                    value={formData.old_password}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, old_password: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowOldPassword(!showOldPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900/60 cursor-pointer outline-none focus:text-gray-200"
+                    aria-label={showOldPassword ? "Hide password" : "Show password"}
+                  >
+                    {showOldPassword ? (
+                      <EyeOff className="size-5" />
+                    ) : (
+                      <Eye className="size-5" />
+                    )}
+                  </button>
+                </div>
+              </div>
 
-        <div className="text-center">
-          <p className="text-xs text-muted-foreground">
-            {t('securityNotice')}
-          </p>
-        </div>
+              <div className="flex flex-col gap-3">
+                <Label htmlFor="new_password1" className="text-xs font-medium text-muted-foreground uppercase tracking-wider pl-1">
+                  {t('newPassword')}
+                </Label>
+                <div className="relative">
+                  <Input
+                    id="new_password1"
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    placeholder="••••••••••••"
+                    className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
+                    value={formData.new_password1}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, new_password1: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900/60 cursor-pointer outline-none focus:text-gray-200"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="size-5" />
+                    ) : (
+                      <Eye className="size-5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <Label htmlFor="new_password2" className="text-xs font-medium text-muted-foreground uppercase tracking-wider pl-1">
+                  {t('confirmNewPassword')}
+                </Label>
+                <div className="relative">
+                  <Input
+                    id="new_password2"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    required
+                    placeholder="••••••••••••"
+                    className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
+                    value={formData.new_password2}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, new_password2: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900/60 cursor-pointer outline-none focus:text-gray-200"
+                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff className="size-5" />
+                    ) : (
+                      <Eye className="size-5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6 pt-2">
+              <Button 
+                type="submit" 
+                className="w-full h-12 rounded-xl bg-[#1a1414] text-white hover:bg-[#1a1414]/90 transition-all font-medium uppercase tracking-wider text-xs shadow-sm"
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <div className="h-4 w-4 border-2 border-background/30 border-t-background rounded-full animate-spin" />
+                ) : (
+                  t('submitButton')
+                )}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+      
+      <div className="text-center pt-2">
+        <p className="text-xs text-muted-foreground">
+          {t('securityNotice')}
+        </p>
       </div>
     </div>
   );

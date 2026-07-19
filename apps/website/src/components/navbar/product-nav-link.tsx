@@ -15,7 +15,7 @@ export function ProductNavLink() {
       <NavigationMenuTrigger className="uppercase text-xs font-normal tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent data-[state=open]:text-muted-foreground bg-transparent data-[state=open]:bg-transparent rounded-none px-3">
         {t('products')}
       </NavigationMenuTrigger>
-      <NavigationMenuContent className="">
+      <NavigationMenuContent className="mt-4">
         <div className="w-[800px]">
           <div className="p-6">
           <div className="mb-4 text-xs font-normal text-muted-foreground px-2">{t('productsMenu.title')}</div>

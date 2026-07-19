@@ -27,3 +27,12 @@ export const createWarehouse = async (payload: CreateWarehousePayload): Promise<
   const response = await api.post('inventory/warehouses/', payload);
   return response.data;
 };
+
+export const updateWarehouse = async (id: string, payload: CreateWarehousePayload): Promise<Warehouse> => {
+  const response = await api.patch(`inventory/warehouses/${id}/`, payload);
+  return response.data;
+};
+
+export const deleteWarehouse = async (id: string): Promise<void> => {
+  await api.delete(`inventory/warehouses/${id}/`);
+};

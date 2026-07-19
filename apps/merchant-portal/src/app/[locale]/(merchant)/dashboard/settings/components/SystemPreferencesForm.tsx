@@ -27,8 +27,8 @@ export function SystemPreferencesForm() {
   return (
     <div className="space-y-8 max-w-4xl">
       {/* Theme Card */}
-      <div className="rounded-xl border border-border bg-card text-card-foreground shadow-sm overflow-hidden">
-        <div className="p-4 md:p-6 lg:p-8">
+      <div className="bg-transparent">
+        <div className="p-0">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-1">
               <h3 className="font-semibold text-lg tracking-tight">{t('appearance')}</h3>
@@ -79,8 +79,8 @@ export function SystemPreferencesForm() {
       </div>
 
       {/* Language Card */}
-      <div className="rounded-xl border border-border bg-card text-card-foreground shadow-sm overflow-hidden">
-        <div className="p-4 md:p-6 lg:p-8">
+      <div className="bg-transparent">
+        <div className="p-0 mt-8">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-1">
               <h3 className="font-semibold text-lg tracking-tight">{t('language')}</h3>

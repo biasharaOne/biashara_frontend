@@ -3,7 +3,6 @@
 import * as React from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from '@/i18n/routing';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, Loader2, AlertCircle } from 'lucide-react';
 import { authService } from '@/api/auth';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -72,13 +71,11 @@ export default function ImpersonateHandshakePage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 selection:bg-primary/10">
-      <AnimatePresence mode="wait">
-        {status === 'error' ? (
-          <ErrorState key="error" error={error} />
-        ) : (
-          <LoadingState key="loading" status={status} />
-        )}
-      </AnimatePresence>
+      {status === 'error' ? (
+        <ErrorState key="error" error={error} />
+      ) : (
+        <LoadingState key="loading" status={status} />
+      )}
       
       {/* Absolute Bottom Branding (Subtle) */}
       <footer className="absolute bottom-8 left-0 w-full text-center opacity-20">
@@ -95,21 +92,12 @@ export default function ImpersonateHandshakePage() {
  */
 function LoadingState({ status }: { status: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      className="flex flex-col items-center space-y-10"
-    >
+    <div className="flex flex-col items-center space-y-10">
       <div className="relative">
         <div className="size-16 bg-primary/5 rounded-2xl flex items-center justify-center relative z-10 border border-primary/10">
           <ShieldCheck className="size-8 text-primary" />
         </div>
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0, 0.3] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute inset-0 bg-primary/20 rounded-2xl z-0"
-        />
+        <div className="absolute inset-0 bg-primary/20 rounded-2xl z-0 animate-pulse" />
       </div>
 
       <div className="space-y-4 text-center">
@@ -123,7 +111,7 @@ function LoadingState({ status }: { status: string }) {
           </span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -132,11 +120,7 @@ function LoadingState({ status }: { status: string }) {
  */
 function ErrorState({ error }: { error: string | null }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="w-full max-w-sm text-center space-y-8"
-    >
+    <div className="w-full max-w-sm text-center space-y-8">
       <div className="size-16 bg-destructive/5 rounded-full flex items-center justify-center mx-auto">
         <AlertCircle className="size-8 text-destructive" />
       </div>
@@ -148,11 +132,11 @@ function ErrorState({ error }: { error: string | null }) {
       </div>
       <Button 
         variant="outline" 
-        className="h-12 rounded-xl px-8 font-medium border-border/50 hover:bg-muted/50 transition-all"
+        className="h-12 rounded-xl px-8 font-medium border-border hover:bg-muted/50 transition-all text-xs uppercase tracking-wider"
         onClick={() => window.close()}
       >
         Close Session
       </Button>
-    </motion.div>
+    </div>
   );
 }

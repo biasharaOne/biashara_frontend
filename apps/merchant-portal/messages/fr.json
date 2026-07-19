@@ -1,58 +1,112 @@
 {
   "hero": {
-    "title": "Gérez Votre Boutique Facilement",
-    "subtitle": "Gestion complète de l'inventaire, des ventes et des clients en une seule plateforme belle et intuitive. Simplifiez vos opérations et développez votre activité.",
-    "cta": "Commencer",
+    "title": "La Plateforme de Gestion Résiliente pour les Commerçants Africains",
+    "subtitle": "Conçue pour les Boutiques, Quincailleries et Dépôts. Exécutez votre point de vente hors ligne à la vitesse de l'éclair, et synchronisez avec le cloud une fois connecté.",
+    "cta": "Se connecter",
     "learnMore": "En Savoir Plus",
-    "trustedBy": "Fait confiance par les propriétaires de boutiques du monde entier",
+    "trustedBy": "Fait confiance par les commerçants locaux partout",
     "scrollToExplore": "Faites défiler pour explorer",
     "feature1": {
-      "title": "Inventaire en Temps Réel",
-      "description": "Suivez les niveaux de stock sur tous les emplacements avec des alertes automatisées"
+      "title": "POS Hors Ligne d'Abord",
+      "description": "Ne cessez jamais de vendre. Des transactions locales ultra-rapides qui se synchronisent automatiquement au retour de l'internet."
     },
     "feature2": {
-      "title": "Ventes Intelligentes",
-      "description": "Gérez les commandes, les factures et les paiements en un seul endroit"
+      "title": "Architecture Hybride",
+      "description": "Une gestion cloud combinée à un déploiement de serveur local résilient pour zéro temps d'arrêt."
     },
     "feature3": {
-      "title": "Business Intelligence",
-      "description": "Obtenez des informations avec de beaux graphiques et des rapports complets"
+      "title": "Tableaux de Bord Riches",
+      "description": "Une visibilité complète sur votre inventaire, vos niveaux de stock et la performance de vos caissiers depuis n'importe où."
     },
     "about": {
-      "title": "Propulsez Votre Commerce",
-      "subtitle": "Biashara est plus qu'un simple outil de gestion. C'est votre partenaire stratégique pour développer votre entreprise au-delà des frontières.",
-      "description": "Notre plateforme est conçue pour éliminer les complexités du commerce transfrontalier, vous permettant de vous concentrer sur ce qui compte le plus : vos clients et vos produits."
+      "title": "Conçu pour le Monde Réel",
+      "subtitle": "Nous comprenons les défis des infrastructures locales. Biashara maintient votre entreprise en activité quelle que soit la connectivité.",
+      "description": "Que vous soyez un grand dépôt ou une boutique locale, notre plateforme offre un point de vente simple et robuste ainsi qu'un portail de gestion complet qui ne dépend pas d'un internet parfait."
     },
     "details": {
       "inventory": {
         "title": "Maîtrisez Votre Stock",
-        "description": "Obtenez des mises à jour en temps réel sur plusieurs entrepôts. Ne perdez plus jamais la trace d'un seul article grâce à notre système de suivi intelligent."
+        "description": "Obtenez des mises à jour en temps réel sur plusieurs emplacements. Ajoutez des stocks, ajustez l'inventaire et consultez les rapports financiers en toute simplicité."
       },
       "sales": {
-        "title": "Accélérez Vos Revenus",
-        "description": "Gérez en toute transparence les commandes provenant de plusieurs canaux. Notre moteur d'optimisation intelligent garantit le chemin le plus rapide entre la commande et l'exécution."
+        "title": "Ventes Ultra-rapides",
+        "description": "Enregistrez les ventes, scannez les codes-barres, encaissez les paiements et enregistrez les dettes instantanément, même sans connexion internet."
       },
       "analytics": {
-        "title": "Croissance Basée sur les Données",
-        "description": "Transformez des chiffres bruts en informations exploitables. Des graphiques magnifiquement visualisés vous donnent une image claire de la santé de votre entreprise en un coup d'œil."
+        "title": "Business Intelligence Claire",
+        "description": "Suivez la performance des caissiers, gérez les dettes des clients et visualisez vos données financières grâce à des tableaux de bord riches et intuitifs."
       }
     }
   },
   "footer": {
-    "contact": "Contacter le Support",
-    "privacy": "Politique de Confidentialité",
-    "terms": "Conditions d'Utilisation",
-    "company": "Entreprise",
-    "support": "Support",
-    "social_title": "Social",
-    "help": "Centre d'Aide",
-    "all_rights": "© 2026 Plateforme Biashara. Tous droits réservés.",
-    "tagline": "Conçu avec précision pour le commerce africain",
-    "social": {
-      "twitter": "Twitter",
-      "linkedin": "LinkedIn",
-      "instagram": "Instagram"
-    }
+    "description": "La plateforme tout-en-un conçue pour révolutionner la gestion des commerces en Afrique. Gérez vos stocks, vos ventes et vos équipes avec une simplicité absolue.",
+    "product": {
+      "title": "Produit",
+      "features": "Fonctionnalités",
+      "pricing": "Tarifs",
+      "offline": "Mode Hors-ligne",
+      "hardware": "Matériel (POS)"
+    },
+    "resources": {
+      "title": "Ressources",
+      "blog": "Blog",
+      "guides": "Guides de gestion",
+      "help": "Centre d'aide",
+      "api": "Développeurs (API)"
+    },
+    "company": {
+      "title": "Entreprise",
+      "about": "À propos",
+      "careers": "Carrières",
+      "contact": "Contactez-nous",
+      "partners": "Partenaires"
+    },
+    "copyright": "© 2026 Biashara One. Tous droits réservés.",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
+  },
+  "navbar": {
+    "brand": "Biashara One",
+    "products": "PRODUITS",
+    "developers": "DÉVELOPPEURS",
+    "company": "ENTREPRISE",
+    "resources": "RESSOURCES",
+    "companyLinks": {
+      "aboutUs": "À propos de nous",
+      "team": "Équipe",
+      "careers": "Carrières",
+      "contact": "Contact",
+      "news": "Actualités"
+    },
+    "resourceLinks": {
+      "blog": "Blog",
+      "events": "Événements",
+      "customerStories": "Témoignages",
+      "helpCenter": "Centre d'aide",
+      "newsletter": "Newsletter"
+    },
+    "productsMenu": {
+      "title": "Produits",
+      "features": {
+        "title": "Fonctionnalités",
+        "desc": "Gérez l'ensemble de vos opérations commerciales depuis un seul tableau de bord."
+      },
+      "offlineBox": {
+        "title": "Box Hors-ligne",
+        "desc": "Continuez à vendre de manière fluide sans connexion internet."
+      },
+      "payments": {
+        "title": "Paiements",
+        "desc": "Acceptez Mobile Money, Cartes et Espèces en toute sécurité."
+      },
+      "helpText": "Besoin d'aide pour configurer votre commerce ?",
+      "talkToSales": "Parlez à notre équipe de vente"
+    },
+    "developersMenu": {
+      "apiDocs": "Documentation API"
+    },
+    "tryForFree": "se connecter",
+    "contactSales": "s'inscrire"
   },
   "legal": {
     "privacy": {
@@ -93,9 +147,10 @@
   "Auth": {
     "back": "Retour",
     "login": {
-      "title": "Bon retour",
-      "subtitle": "Connectez-vous pour gérer votre écosystème",
+      "title": "Connectez-vous à votre compte",
+      "subtitle": "Bon retour parmi nous, vous nous avez manqué !",
       "email": "Adresse email",
+      "email_or_username": "Email ou Nom d'utilisateur",
       "password": "Mot de passe",
       "submit": "Se connecter",
       "forgot_password": "Mot de passe oublié ?",
@@ -199,7 +254,7 @@
     "dashboard": "Tableau de bord",
     "overview": "Vue d'ensemble",
     "operations": "Opérations",
-    "tenants": "Locataires (Boutiques)",
+    "tenants": "Locataires (Business)",
     "users": "Utilisateurs globaux",
     "financials": "Finances",
     "plans": "Plans d'abonnement",
@@ -339,14 +394,14 @@
     },
     "create": {
       "title": "Lancer une Nouvelle Organisation",
-      "description": "Créez un espace unique pour le nouvel écosystème de boutique.",
+      "description": "Créez un espace unique pour le nouvel écosystème de business.",
       "steps": {
         "basic": "Organisation",
         "admin": "Administrateur",
         "plan": "Abonnement"
       },
       "form": {
-        "name": "Nom de la Boutique",
+        "name": "Nom de la business",
         "subdomain": "Sous-domaine",
         "admin_name": "Nom Complet de l'Administrateur",
         "admin_email": "Adresse Email de l'Administrateur",
@@ -554,7 +609,7 @@
       },
       "title": "Finances & Localisation",
       "description": "Gérez votre devise de base et les taux de change.",
-      "currency": "Devise de la Boutique",
+      "currency": "Devise du commerce",
       "currencyPlaceholder": "Sélectionnez une devise",
       "currencyDesc": "Votre devise principale pour la comptabilité et les analyses.",
       "rate": "Taux de change (1 USD vers local)",
@@ -582,7 +637,7 @@
       "saving": "Enregistrement..."
     },
     "title": "Paramètres",
-    "description": "Gérez votre profil d'entreprise, vos finances et les configurations de votre boutique.",
+    "description": "Gérez votre profil d'entreprise, vos finances et les configurations de votre commerce.",
     "tabs": {
       "profile": "Profil de l'entreprise",
       "financials": "Finances",

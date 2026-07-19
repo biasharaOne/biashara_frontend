@@ -3,8 +3,9 @@
 import * as React from 'react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Store, Wallet, Calculator, Settings, MonitorCog } from 'lucide-react';
+import { Store, Wallet, Calculator, Settings, MonitorCog, User } from 'lucide-react';
 import { BusinessProfileForm } from './components/BusinessProfileForm';
+import { UserProfileForm } from './components/UserProfileForm';
 import { FinancialSettingsForm } from './components/FinancialSettingsForm';
 import { POSSettingsForm } from './components/POSSettingsForm';
 import { SystemPreferencesForm } from './components/SystemPreferencesForm';
@@ -16,6 +17,23 @@ import { MapPin } from 'lucide-react';
 export default function SettingsPage() {
   const { isLoading } = useTenantSettings();
   const t = useTranslations('Settings');
+  const [activeTab, setActiveTab] = React.useState('profile');
+
+  React.useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['personal', 'profile', 'financials', 'pos', 'preferences', 'locations'].includes(hash)) {
+        setActiveTab(hash);
+      }
+    };
+
+    // Run once on mount
+    handleHashChange();
+
+    // Listen for hash changes
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   if (isLoading) {
     return (
@@ -26,51 +44,66 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 overflow-x-hidden">
+    <div className="flex-1 overflow-x-hidden">
+      <div className="max-w-5xl mx-auto space-y-6 p-4 md:p-8 pt-6">
       <PageHeader 
         title={t('title')} 
         description={t('description')}
         icon={Settings}
       />
 
-      <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none p-0 h-auto gap-4 md:gap-6 flex-row flex-nowrap overflow-x-auto no-scrollbar">
+      <Tabs value={activeTab} onValueChange={(v) => {
+        setActiveTab(v);
+        window.history.pushState(null, '', `#${v}`);
+      }} className="space-y-6">
+        <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none p-0 h-auto gap-6 flex-row flex-nowrap overflow-x-auto no-scrollbar whitespace-nowrap mb-6">
+          <TabsTrigger 
+            value="personal" 
+            className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
+          >
+            <User className="mr-2 h-4 w-4" />
+            My Profile
+          </TabsTrigger>
           <TabsTrigger 
             value="profile" 
-            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <Store className="mr-2 h-4 w-4" />
             {t('tabs.profile')}
           </TabsTrigger>
           <TabsTrigger 
             value="financials" 
-            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <Wallet className="mr-2 h-4 w-4" />
             {t('tabs.financials')}
           </TabsTrigger>
           <TabsTrigger 
             value="pos" 
-            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <Calculator className="mr-2 h-4 w-4" />
             {t('tabs.pos')}
           </TabsTrigger>
           <TabsTrigger 
             value="preferences" 
-            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <MonitorCog className="mr-2 h-4 w-4" />
             {t('tabs.preferences')}
           </TabsTrigger>
           <TabsTrigger 
             value="locations" 
-            className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 py-3 pb-2 transition-none"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <MapPin className="mr-2 h-4 w-4" />
             Locations
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="personal" className="mt-6 border-none p-0 outline-none">
+          <UserProfileForm />
+        </TabsContent>
 
         <TabsContent value="profile" className="mt-6 border-none p-0 outline-none">
           <BusinessProfileForm />
@@ -91,7 +124,8 @@ export default function SettingsPage() {
         <TabsContent value="locations" className="mt-6 border-none p-0 outline-none">
           <LocationsSettingsForm />
         </TabsContent>
-      </Tabs>
+        </Tabs>
+      </div>
     </div>
   );
 }

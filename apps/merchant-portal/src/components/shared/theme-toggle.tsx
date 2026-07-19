@@ -18,7 +18,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="outline" size="icon" className="rounded-full size-10 border-border/50 bg-background/50 backdrop-blur-sm">
+      <Button variant="outline" size="icon" className="rounded-full size-10 border-border/50 bg-white backdrop-blur-sm">
         <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
       </Button>
     );
@@ -28,7 +28,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="rounded-full size-10 border-border/50 bg-background/50 backdrop-blur-sm hover:bg-accent group transition-all duration-300"
+      className="rounded-full size-10 border-border/50 bg-white dark:bg-[#1a1414] backdrop-blur-sm hover:bg-accent group transition-all duration-300"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <AnimatePresence mode="wait" initial={false}>

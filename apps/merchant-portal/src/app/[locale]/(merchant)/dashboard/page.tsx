@@ -60,7 +60,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-border/50 bg-secondary/30 px-4 py-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
-          <Activity className="size-3 text-emerald-500 animate-pulse" />
+          <Activity className="size-3 text-foreground animate-pulse" />
           System Health: Optimal
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function DashboardPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
           >
-            <Card className="group relative overflow-hidden border-0 bg-white/50 backdrop-blur-sm transition-all hover:shadow-2xl hover:shadow-slate-200/50 rounded-3xl ring-1 ring-slate-200/50">
+            <Card className="group relative overflow-hidden border-0 bg-card backdrop-blur-sm transition-all hover:shadow-lg rounded-3xl ring-1 ring-border">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">
                   {stat.title}
@@ -83,16 +83,16 @@ export default function DashboardPage() {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold tracking-tight text-slate-900">{stat.value}</div>
+                <div className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</div>
                 <div className="flex items-center gap-1.5 mt-1">
                   <span className={cn(
                     "flex items-center gap-0.5 text-[10px] font-bold rounded-full px-1.5 py-0.5",
-                    stat.trend === 'up' ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-red-600"
+                    stat.trend === 'up' ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
                   )}>
                     {stat.trend === 'up' ? <ArrowUpRight className="size-2.5" /> : <ArrowDownRight className="size-2.5" />}
                     {stat.change}
                   </span>
-                  <span className="text-[10px] font-medium text-slate-400">vs last month</span>
+                  <span className="text-[10px] font-medium text-muted-foreground">vs last month</span>
                 </div>
               </CardContent>
             </Card>
@@ -101,7 +101,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 border-0 bg-white/50 backdrop-blur-sm rounded-[2.5rem] ring-1 ring-slate-200/50 shadow-xl shadow-slate-200/30 overflow-hidden">
+        <Card className="col-span-4 border-0 bg-card backdrop-blur-sm rounded-[2.5rem] ring-1 ring-border shadow-lg overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between p-8 border-b border-border/50">
             <div className="space-y-1">
               <CardTitle className="text-sm font-bold uppercase tracking-widest">Revenue Analytics</CardTitle>
@@ -116,10 +116,10 @@ export default function DashboardPage() {
                   initial={{ height: 0 }}
                   animate={{ height: `${h}%` }}
                   transition={{ delay: i * 0.1 + 0.5, duration: 1 }}
-                  className="relative group w-full bg-slate-100 rounded-2xl overflow-hidden hover:bg-primary/10 transition-colors"
+                  className="relative group w-full bg-secondary rounded-2xl overflow-hidden hover:bg-primary/10 transition-colors"
                 >
                   <motion.div 
-                    className="absolute bottom-0 w-full bg-slate-200 group-hover:bg-primary/40 rounded-t-2xl" 
+                    className="absolute bottom-0 w-full bg-muted group-hover:bg-primary/40 rounded-t-2xl" 
                     style={{ height: '30%' }}
                   />
                 </motion.div>
@@ -128,7 +128,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="col-span-3 border-0 bg-white/50 backdrop-blur-sm rounded-[2.5rem] ring-1 ring-slate-200/50 shadow-xl shadow-slate-200/30 overflow-hidden">
+        <Card className="col-span-3 border-0 bg-card backdrop-blur-sm rounded-[2.5rem] ring-1 ring-border shadow-lg overflow-hidden">
           <CardHeader className="p-8 border-b border-border/50">
             <CardTitle className="text-sm font-bold uppercase tracking-widest">Recent Activity</CardTitle>
           </CardHeader>
@@ -144,9 +144,9 @@ export default function DashboardPage() {
                   {activity.user.charAt(0)}
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-xs font-bold text-slate-800">{activity.user}</span>
-                  <span className="text-[11px] text-slate-500 font-medium">{activity.action}</span>
-                  <span className="text-[9px] text-slate-300 font-bold uppercase tracking-tighter mt-1">{activity.time}</span>
+                  <span className="text-xs font-bold text-foreground">{activity.user}</span>
+                  <span className="text-[11px] text-muted-foreground font-medium">{activity.action}</span>
+                  <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-tighter mt-1">{activity.time}</span>
                 </div>
               </div>
             ))}

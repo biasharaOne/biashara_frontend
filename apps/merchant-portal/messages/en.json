@@ -1,58 +1,112 @@
 {
   "hero": {
-    "title": "Manage Your Boutique with Ease",
-    "subtitle": "Complete inventory, sales, and customer management in one beautiful, intuitive platform. Streamline operations and grow your retail business.",
-    "cta": "Get Started",
+    "title": "The Resilient Management Platform for African Merchants",
+    "subtitle": "Built for Boutiques, Quincailleries, and Depots. Run your point-of-sale offline with lightning speed, and sync to the cloud when connected.",
+    "cta": "Log in",
     "learnMore": "Learn More",
-    "trustedBy": "Trusted by boutique owners worldwide",
+    "trustedBy": "Trusted by local merchants everywhere",
     "scrollToExplore": "Scroll to explore",
     "feature1": {
-      "title": "Real-time Inventory",
-      "description": "Track stock levels across locations in real-time with automated alerts"
+      "title": "Offline-First POS",
+      "description": "Never stop selling. Lightning-fast local transactions that sync automatically when the internet returns."
     },
     "feature2": {
-      "title": "Smart Sales",
-      "description": "Manage orders, invoices, and payments all in one place"
+      "title": "Hybrid Architecture",
+      "description": "Cloud-powered management combined with resilient local server deployment for zero downtime."
     },
     "feature3": {
-      "title": "Business Intelligence",
-      "description": "Gain insights with beautiful analytics and comprehensive reports"
+      "title": "Rich Dashboards",
+      "description": "Complete visibility into your inventory, stock levels, and cashier performance from anywhere."
     },
     "about": {
-      "title": "Empowering Your Commerce",
-      "subtitle": "Biashara is more than just a management tool. It's your strategic partner in scaling your business across borders.",
-      "description": "Our platform is designed to eliminate the complexities of cross-border trade, allowing you to focus on what matters most: your customers and your products."
+      "title": "Built for the Real World",
+      "subtitle": "We understand local infrastructure challenges. Biashara keeps your business running regardless of connectivity.",
+      "description": "Whether you are a busy depot or a local boutique, our platform provides a simple, robust point-of-sale and comprehensive management portal that doesn't rely on perfect internet."
     },
     "details": {
       "inventory": {
         "title": "Master Your Stock",
-        "description": "Get real-time updates across multiple warehouses. Never lose track of a single item again with our intelligent tracking system."
+        "description": "Get real-time updates across multiple locations. Add inventory, adjust stock, and view financial reports with ease."
       },
       "sales": {
-        "title": "Accelerate Your Revenue",
-        "description": "Seamlessly manage orders from multiple channels. Our smart optimization engine ensures the fastest path from order to fulfillment."
+        "title": "Lightning Fast Sales",
+        "description": "Ring up sales, scan barcodes, take payments, and record debts instantly, even without an internet connection."
       },
       "analytics": {
-        "title": "Data-Driven Growth",
-        "description": "Transform raw numbers into actionable insights. Beautifully visualized charts give you a clear picture of your business health at a glance."
+        "title": "Clear Business Intelligence",
+        "description": "Track cashier performance, manage customer debts, and visualize your financial data through rich, intuitive dashboards."
       }
     }
   },
+  "navbar": {
+    "brand": "Biashara One",
+    "products": "PRODUCTS",
+    "developers": "DEVELOPERS",
+    "company": "COMPANY",
+    "resources": "RESOURCES",
+    "companyLinks": {
+      "aboutUs": "About Us",
+      "team": "Team",
+      "careers": "Careers",
+      "contact": "Contact",
+      "news": "News"
+    },
+    "resourceLinks": {
+      "blog": "Blog",
+      "events": "Events",
+      "customerStories": "Customer Stories",
+      "helpCenter": "Help Center",
+      "newsletter": "Newsletter"
+    },
+    "productsMenu": {
+      "title": "Products",
+      "features": {
+        "title": "Features",
+        "desc": "Manage your entire business operations from a single dashboard."
+      },
+      "offlineBox": {
+        "title": "Offline Box",
+        "desc": "Continue selling seamlessly without internet connection."
+      },
+      "payments": {
+        "title": "Payments",
+        "desc": "Accept Mobile Money, Cards, and Cash securely."
+      },
+      "helpText": "Need help configuring for your business?",
+      "talkToSales": "Talk to our sales team"
+    },
+    "developersMenu": {
+      "apiDocs": "API Documentation"
+    },
+    "tryForFree": "LOGIN",
+    "contactSales": "Sign up"
+  },
   "footer": {
-    "contact": "Contact Support",
+    "description": "The all-in-one platform designed to revolutionize retail management in Africa. Manage your inventory, sales, and teams with absolute simplicity.",
+    "product": {
+      "title": "Product",
+      "features": "Features",
+      "pricing": "Pricing",
+      "offline": "Offline Mode",
+      "hardware": "Hardware (POS)"
+    },
+    "resources": {
+      "title": "Resources",
+      "blog": "Blog",
+      "guides": "Management Guides",
+      "help": "Help Center",
+      "api": "Developers (API)"
+    },
+    "company": {
+      "title": "Company",
+      "about": "About Us",
+      "careers": "Careers",
+      "contact": "Contact Us",
+      "partners": "Partners"
+    },
+    "copyright": "© 2026 Biashara One. All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "company": "Company",
-    "support": "Support",
-    "social_title": "Social",
-    "help": "Help Center",
-    "all_rights": "© 2026 Biashara One Platform. All rights reserved.",
-    "tagline": "Crafted with precision for African Commerce",
-    "social": {
-      "twitter": "Twitter",
-      "linkedin": "LinkedIn",
-      "instagram": "Instagram"
-    }
+    "terms": "Terms of Service"
   },
   "legal": {
     "privacy": {
@@ -93,9 +147,10 @@
   "Auth": {
     "back": "Back",
     "login": {
-      "title": "Welcome Back",
-      "subtitle": "Sign in to manage your ecosystem",
+      "title": "Log in to your account",
+      "subtitle": "Welcome back, we missed you!",
       "email": "Email Address",
+      "email_or_username": "Email or Username",
       "password": "Password",
       "submit": "Sign In",
       "forgot_password": "Forgot password?",

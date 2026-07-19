@@ -19,7 +19,7 @@ export function CompanyNavLink({ title, links }: NavLinkProps) {
       <NavigationMenuTrigger className="uppercase font-normal text-xs tracking-wider text-foreground hover:text-muted-foreground hover:bg-transparent data-[state=open]:text-muted-foreground bg-transparent data-[state=open]:bg-transparent rounded-none px-3">
         {title}
       </NavigationMenuTrigger>
-      <NavigationMenuContent>
+      <NavigationMenuContent className="mt-4">
         <div className="w-auto p-4 rounded-xl min-w-[200px] flex flex-col gap-2">
           {links.map((link, index) => (
             <div key={link.href} className="flex flex-col">

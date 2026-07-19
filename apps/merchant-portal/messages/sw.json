@@ -1,40 +1,40 @@
 {
   "hero": {
-    "title": "Simamia Duka Lako Kwa Urahisi",
-    "subtitle": "Usimamizi kamili wa inventory, mauzo, na wateja katika jukwaa moja nzuri na rahisi. Rahisisha utendaji na kumeza biashara yako.",
+    "title": "Jukwaa Imara la Usimamizi kwa Wafanyabiashara wa Afrika",
+    "subtitle": "Imejengwa kwa ajili ya Maduka, Quincailleries, na Depots. Endesha mauzo yako nje ya mtandao kwa kasi ya umeme, na usawazishe na wingu unapounganishwa.",
     "cta": "Anza",
     "learnMore": "Jifunze Zaidi",
-    "trustedBy": "Inathubutiwa na wanahisa wa maduka duniani",
+    "trustedBy": "Inaaminiwa na wafanyabiashara wa ndani kila mahali",
     "scrollToExplore": "Geuka ili kuchunguza",
     "feature1": {
-      "title": "Inventory Halisi",
-      "description": "Fuatilia viwango vya stoku katika nchi zote na arifa za otomatiki"
+      "title": "POS Nje ya Mtandao Kwanza",
+      "description": "Usiache kuuza. Miamala ya haraka sana ya ndani inayosawazishwa kiotomatiki mtandao unaporudi."
     },
     "feature2": {
-      "title": "Mauzo Mahara",
-      "description": "Simamia amri, hesabu, na malipo katika mahali moja"
+      "title": "Usanifu Mseto",
+      "description": "Usimamizi wa wingu pamoja na usambazaji thabiti wa seva ya ndani kwa muda sifuri wa kupumzika."
     },
     "feature3": {
-      "title": "Business Intelligence",
-      "description": "Pata habari na michoro nzuri na ripoti kamili"
+      "title": "Dashibodi Tajiri",
+      "description": "Mwangaza kamili juu ya hesabu yako, viwango vya hisa na utendaji wa mtunza fedha kutoka popote."
     },
     "about": {
-      "title": "Imarisha Biashara Yako",
-      "subtitle": "Biashara ni zaidi ya chombo cha usimamizi tu. Ni mshirika wako wa kimkakati katika kukuza biashara yako mipaka yote.",
-      "description": "Jukwaa letu limeundwa ili kuondoa ugumu wa biashara ya mipakani, huku ikikuruhusu kuzingatia kile kinachohusika zaidi: wateja wako na bidhaa zako."
+      "title": "Imejengwa kwa ajili ya Ulimwengu Halisi",
+      "subtitle": "Tunaelewa changamoto za miundombinu ya ndani. Biashara huweka biashara yako ikiendelea bila kujali muunganisho.",
+      "description": "Iwe wewe ni ghala lenye shughuli nyingi au duka la karibu, jukwaa letu hutoa mauzo rahisi na thabiti pamoja na lango la usimamizi wa kina ambalo halitegemei mtandao kamili."
     },
     "details": {
       "inventory": {
         "title": "Miliki Stoku Yako",
-        "description": "Pata taarifa za wakati halisi katika maghala mengi. Usipoteze tena rekodi ya bidhaa yoyote kwa kutumia mfumo wetu wa ufuatiliaji wenye akili."
+        "description": "Pata sasisho za wakati halisi katika maeneo mengi. Ongeza hesabu, rekebisha hisa, na uangalie ripoti za fedha kwa urahisi."
       },
       "sales": {
-        "title": "Ongeza Mapato Yako",
-        "description": "Simamia maagizo kutoka njia nyingi bila matatizo. Mfumo wetu wa ukuzaji unahakikisha njia ya haraka zaidi kutoka kwa agizo hadi utimizaji."
+        "title": "Mauzo ya Haraka Sana",
+        "description": "Gonga mauzo, soma misimbopau, chukua malipo na urekodi madeni papo hapo, hata bila muunganisho wa mtandao."
       },
       "analytics": {
         "title": "Ukuaji Unaoongozwa na Data",
-        "description": "Badilisha namba ghafi kuwa maarifa yanayotambulika. Chati nzuri zilizoundwa zinakupa picha wazi ya afya ya biashara yako kwa haraka."
+        "description": "Fuatilia utendaji wa mtunza fedha, dhibiti madeni ya wateja, na uone data yako ya kifedha kupitia dashibodi tajiri."
       }
     }
   },

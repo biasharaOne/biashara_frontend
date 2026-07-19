@@ -92,15 +92,15 @@ export default function TeamPage() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className={user.role === 'staff_manager' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}>
+                        <Badge variant="outline" className={user.role === 'staff_manager' ? 'bg-secondary text-secondary-foreground' : 'text-muted-foreground'}>
                           {user.role === 'staff_manager' ? 'Manager' : 'Cashier'}
                         </Badge>
                       </TableCell>
                       <TableCell>
                         {user.is_active ? (
-                          <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-100">Active</Badge>
+                          <Badge variant="secondary" className="bg-secondary text-secondary-foreground hover:bg-secondary/80">Active</Badge>
                         ) : (
-                          <Badge variant="secondary" className="bg-red-100 text-red-700 hover:bg-red-100">Inactive</Badge>
+                          <Badge variant="outline" className="text-muted-foreground">Inactive</Badge>
                         )}
                       </TableCell>
                       <TableCell>

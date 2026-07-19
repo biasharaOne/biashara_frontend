@@ -5,6 +5,7 @@ interface User {
   id: string;
   email: string;
   name: string;
+  phone_number?: string;
   role: string;
   is_superuser: boolean;
   tenant: {
@@ -26,18 +27,24 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>()(
-  (set) => ({
-    user: null,
-    isAuthenticated: false,
-    setAuth: (user) =>
-      set({
-        user,
-        isAuthenticated: true,
-      }),
-    clearAuth: () =>
-      set({
-        user: null,
-        isAuthenticated: false,
-      }),
-  })
+  persist(
+    (set) => ({
+      user: null,
+      isAuthenticated: false,
+      setAuth: (user) =>
+        set({
+          user,
+          isAuthenticated: true,
+        }),
+      clearAuth: () =>
+        set({
+          user: null,
+          isAuthenticated: false,
+        }),
+    }),
+    {
+      name: 'auth-storage',
+      storage: createJSONStorage(() => localStorage),
+    }
+  )
 );

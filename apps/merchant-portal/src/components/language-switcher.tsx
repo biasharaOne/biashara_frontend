@@ -1,8 +1,8 @@
 'use client';
 
-import {useLocale} from 'next-intl';
-import {routing, usePathname, useRouter} from '@/i18n/routing';
-import {useTransition} from 'react';
+import { useLocale } from 'next-intl';
+import { routing, usePathname, useRouter } from '@/i18n/routing';
+import { useTransition } from 'react';
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
@@ -12,7 +12,7 @@ export default function LanguageSwitcher() {
 
   function onSelectChange(nextLocale: string) {
     startTransition(() => {
-      router.replace(pathname, {locale: nextLocale});
+      router.replace(pathname, { locale: nextLocale });
     });
   }
 
@@ -23,11 +23,10 @@ export default function LanguageSwitcher() {
           key={cur}
           onClick={() => onSelectChange(cur)}
           disabled={isPending}
-          className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-300 ${
-            locale === cur 
-              ? 'bg-primary text-primary-foreground shadow-sm' 
-              : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-          }`}
+          className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-300 ${locale === cur
+            ? 'bg-primary text-white shadow-sm'
+            : 'text-white/80 dark:text-gray-900 hover:bg-muted hover:text-foreground'
+            }`}
         >
           {cur.toUpperCase()}
         </button>

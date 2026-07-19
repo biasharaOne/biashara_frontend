@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTenantStore } from '@/store/useTenantStore';
 import { authService } from '@/api/auth';
-import { SplashScreen } from '@/components/layout/SplashScreen';
+
 import { useQuery } from '@tanstack/react-query';
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -13,16 +13,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [isHydrated, setIsHydrated] = useState(false);
 
   // Initial session hydration
-  const { isLoading, isFetching } = useQuery({
+  const { isLoading } = useQuery({
     queryKey: ['session'],
     queryFn: async () => {
       try {
+        await authService.initializeCsrf();
         const user = await authService.getUser();
         if (user) {
           setAuth({
             id: user.id,
             email: user.email,
             name: user.name,
+            phone_number: user.phone_number,
             role: user.role,
             is_superuser: user.is_superuser,
             tenant: user.tenant,
@@ -49,10 +51,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     staleTime: Infinity, // The session is hydrated once per app load
   });
 
-  // Wait for hydration or loading
-  if (!isHydrated || isLoading || isFetching) {
-    return <SplashScreen />;
-  }
+  // Removed SplashScreen blocking to prevent the annoying loading page
+  // The app will render immediately and hydrate the session in the background
 
   return <>{children}</>;
 };

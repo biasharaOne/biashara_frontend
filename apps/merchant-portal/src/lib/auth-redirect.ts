@@ -12,13 +12,10 @@ interface UserRedirectInfo {
 export const handleAuthRedirect = (user: UserRedirectInfo, router: AppRouterInstance) => {
   const userRole = user.role?.toUpperCase();
   
-  if (user.is_superuser) {
-    router.push('/hq');
-  } else if (userRole === 'ADMIN') {
-    router.push('/system-admin');
-  } else if (userRole === 'OWNER') {
+  if (user.is_superuser || userRole === 'OWNER') {
     router.push('/dashboard');
-  } else if (userRole === 'STAFF_MANAGER' || userRole === 'STAFF_CASHIER') {
+  }
+  else if (userRole === 'STAFF_MANAGER' || userRole === 'STAFF_CASHIER') {
     router.push('/staff');
   } else {
     router.push('/');

@@ -49,12 +49,6 @@ export function DashboardShell({
           currentPlanSlug="free" // TODO: Get from real tenant data
         />
 
-        {/* Background Blobs (Premium Aesthetic) */}
-        <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] opacity-40 dark:opacity-20" />
-          <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-neutral-500/5 rounded-full blur-[120px] opacity-40 dark:opacity-10" />
-        </div>
-
         {sidebar || <AppSidebar className="relative z-10" />}
         
         <SidebarInset className="relative z-10 flex flex-col bg-transparent h-svh overflow-hidden">

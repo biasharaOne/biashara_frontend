@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -14,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { authService } from '@/api/auth';
+import { Eye, EyeOff } from 'lucide-react';
 
 const passwordSetSchema = z
   .object({
@@ -38,6 +38,8 @@ export default function PasswordSetConfirmPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     authService.initializeCsrf().catch((err) => {
@@ -96,108 +98,115 @@ export default function PasswordSetConfirmPage() {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="relative w-full max-w-[500px] space-y-10 z-10"
-    >
-      <div className="space-y-6 text-center">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-heading font-bold tracking-tight bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-transparent">
-            {t('title')}
-          </h1>
-          <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto font-medium">
-            {t('subtitle')}
-          </p>
-        </div>
+    <div className="relative w-full max-w-[500px] space-y-8 z-10 mx-auto">
+      <div className="space-y-2 text-center">
+        <h1 className="text-3xl font-medium">
+          {t('title')}
+        </h1>
+        <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto font-medium">
+          {t('subtitle')}
+        </p>
       </div>
 
-      <Card className="border-0 shadow-2xl bg-card/80 backdrop-blur-xl rounded-[2.5rem] overflow-hidden ring-1 ring-border/50">
-        <CardContent className="p-10 lg:p-12">
-          <AnimatePresence mode="wait">
-            {isSuccess ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-center space-y-6"
-              >
-                <div className="size-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto text-emerald-500">
-                  <div className="size-2.5 rounded-full bg-emerald-500 animate-ping" />
+      <Card className="border-0 shadow-xl bg-card rounded-2xl overflow-hidden ring-1 ring-border/50">
+        <CardContent className="p-8 lg:p-10">
+          {isSuccess ? (
+            <div className="text-center space-y-6">
+              <div className="size-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto text-emerald-500">
+                <div className="size-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              </div>
+              <p className="text-muted-foreground font-medium text-sm leading-relaxed">
+                {t('success_message')}
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              {error && (
+                <div className="flex items-center gap-3 text-xs font-medium text-red-500 bg-red-500/5 p-4 rounded-xl border border-red-500/10">
+                  <div className="size-1.5 rounded-full bg-red-500" />
+                  {error}
                 </div>
-                <p className="text-muted-foreground font-medium text-sm leading-relaxed">
-                  {t('success_message')}
-                </p>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-                <AnimatePresence mode="wait">
-                  {error && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      className="flex items-center gap-3 text-xs font-bold text-red-500 bg-red-500/5 p-4 rounded-2xl border border-red-500/10"
-                    >
-                      <div className="size-1.5 rounded-full bg-red-500" />
-                      {error}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+              )}
 
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="new_password1" className="text-xs font-bold text-muted-foreground/50 uppercase tracking-[0.2em] pl-1">
-                      {t('new_password')}
-                    </Label>
+              <div className="space-y-6">
+                <div className="flex flex-col gap-3">
+                  <Label htmlFor="new_password1" className="text-xs font-medium text-muted-foreground uppercase tracking-wider pl-1">
+                    {t('new_password')}
+                  </Label>
+                  <div className="relative">
                     <Input
                       id="new_password1"
-                      type="password"
-                      placeholder="••••••••"
-                      className="h-14 border-0 border-b-2 border-border/50 bg-muted/30 rounded-2xl focus:bg-background focus:ring-0 focus:border-primary transition-all font-semibold text-lg placeholder:text-muted-foreground/20 px-6 shadow-sm"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="••••••••••••"
+                      className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
                       {...register('new_password1')}
                     />
-                    {errors.new_password1 && (
-                      <p className="text-[10px] text-red-500 font-bold pl-1 uppercase tracking-wider">{errors.new_password1.message}</p>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900/60 cursor-pointer outline-none focus:text-gray-200"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="size-5" />
+                      ) : (
+                        <Eye className="size-5" />
+                      )}
+                    </button>
                   </div>
+                  {errors.new_password1 && (
+                    <p className="text-[10px] text-red-500 font-medium pl-1 uppercase tracking-wider">{errors.new_password1.message}</p>
+                  )}
+                </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="new_password2" className="text-xs font-bold text-muted-foreground/50 uppercase tracking-[0.2em] pl-1">
-                      {t('confirm_password')}
-                    </Label>
+                <div className="flex flex-col gap-3">
+                  <Label htmlFor="new_password2" className="text-xs font-medium text-muted-foreground uppercase tracking-wider pl-1">
+                    {t('confirm_password')}
+                  </Label>
+                  <div className="relative">
                     <Input
                       id="new_password2"
-                      type="password"
-                      placeholder="••••••••"
-                      className="h-14 border-0 border-b-2 border-border/50 bg-muted/30 rounded-2xl focus:bg-background focus:ring-0 focus:border-primary transition-all font-semibold text-lg placeholder:text-muted-foreground/20 px-6 shadow-sm"
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      placeholder="••••••••••••"
+                      className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
                       {...register('new_password2')}
                     />
-                    {errors.new_password2 && (
-                      <p className="text-[10px] text-red-500 font-bold pl-1 uppercase tracking-wider">{errors.new_password2.message}</p>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900/60 cursor-pointer outline-none focus:text-gray-200"
+                      aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="size-5" />
+                      ) : (
+                        <Eye className="size-5" />
+                      )}
+                    </button>
                   </div>
+                  {errors.new_password2 && (
+                    <p className="text-[10px] text-red-500 font-medium pl-1 uppercase tracking-wider">{errors.new_password2.message}</p>
+                  )}
                 </div>
+              </div>
 
-                <div className="space-y-6">
-                  <Button
-                    type="submit"
-                    className="w-full h-14 rounded-full bg-primary text-primary-foreground hover:shadow-2xl hover:shadow-primary/30 active:scale-[0.98] transition-all duration-500 font-bold uppercase tracking-[0.2em] text-[10px] shadow-xl shadow-primary/20"
-                    disabled={isLoading}
-                  >
-                    {isLoading ? (
-                      <div className="h-4 w-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                    ) : (
-                      t('submit')
-                    )}
-                  </Button>
-                </div>
-              </form>
-            )}
-          </AnimatePresence>
+              <div className="space-y-6 pt-2">
+                <Button
+                  type="submit"
+                  className="w-full h-12 rounded-xl bg-[#1a1414] text-white hover:bg-[#1a1414]/90 transition-all font-medium uppercase tracking-wider text-xs shadow-sm"
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <div className="h-4 w-4 border-2 border-background/30 border-t-background rounded-full animate-spin" />
+                  ) : (
+                    t('submit')
+                  )}
+                </Button>
+              </div>
+            </form>
+          )}
         </CardContent>
       </Card>
-    </motion.div>
+    </div>
   );
 }

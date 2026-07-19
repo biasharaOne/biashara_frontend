@@ -4,6 +4,7 @@ export interface UserResponse {
   id: string;
   email: string;
   name: string;
+  phone_number?: string;
   role: string;
   is_verified: boolean;
   tenant: {
@@ -35,6 +36,14 @@ export const authService = {
    */
   getUser: async (): Promise<UserResponse> => {
     const response = await api.get('users/auth/user/');
+    return response.data;
+  },
+
+  /**
+   * Updates the current authenticated user's profile details.
+   */
+  updateProfile: async (userId: string, data: { name?: string; phone_number?: string }) => {
+    const response = await api.patch(`users/${userId}/`, data);
     return response.data;
   },
 
