@@ -62,7 +62,7 @@ export default function SettingsPage() {
             className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <User className="mr-2 h-4 w-4" />
-            My Profile
+            {t('tabs.personal')}
           </TabsTrigger>
           <TabsTrigger 
             value="profile" 
@@ -97,7 +97,7 @@ export default function SettingsPage() {
             className="text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-1 py-3 transition-colors"
           >
             <MapPin className="mr-2 h-4 w-4" />
-            Locations
+            {t('tabs.locations')}
           </TabsTrigger>
         </TabsList>
 
