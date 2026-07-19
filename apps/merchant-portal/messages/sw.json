@@ -538,6 +538,10 @@
     }
   },
   "Settings": {
+    "tabs": {
+      "personal": "Profaili Yangu",
+      "locations": "Maeneo"
+    },
     "financials": {
       "taxRate": "Kiwango cha Kodi (%)",
       "taxRateDesc": "Asilimia inayotumika kwa miamala.",
@@ -570,6 +574,69 @@
       "requireCustomerDesc": "Lazimisha wauzaji kuunganisha mteja aliyesajiliwa na kila mauzo.",
       "header": "Kichwa cha Risiti",
       "headerDesc": "Maandishi yanayoonyeshwa juu ya risiti zilizochapishwa."
+    },
+    "personal": {
+      "title": "Profaili Binafsi",
+      "description": "Sasisha maelezo ya akaunti yako binafsi. Barua pepe yako inatumika kuingia na haiwezi kubadilishwa hapa.",
+      "fullName": "Jina Kamili",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Barua Pepe",
+      "emailDesc": "Barua pepe yako haiwezi kubadilishwa.",
+      "phone": "Nambari ya Simu",
+      "phonePlaceholder": "+1234567890",
+      "save": "Hifadhi Mabadiliko ya Profaili",
+      "saving": "Inahifadhi...",
+      "success": "Profaili imesasishwa kikamilifu",
+      "error": "Imeshindwa kusasisha profaili"
+    },
+    "locations": {
+      "title": "Maeneo & Sehemu za Mauzo",
+      "description": "Dhibiti maduka yako ya kimwili, maghala, na maeneo ya hesabu.",
+      "addLocation": "Ongeza Eneo",
+      "editLocation": "Hariri Eneo",
+      "addNewLocation": "Ongeza Eneo Jipya",
+      "editDescription": "Sasisha maelezo kwa eneo hili.",
+      "addDescription": "Unda ghala jipya au sehemu ya mauzo ili kufuatilia hesabu na kugawa wafanyakazi.",
+      "name": "Jina la Eneo",
+      "namePlaceholder": "Duka la Kati",
+      "code": "Msimbo wa Ndani (Si lazima)",
+      "codePlaceholder": "WH-01",
+      "address": "Anwani (Si lazima)",
+      "addressPlaceholder": "Barabara Kuu...",
+      "activeStatus": "Hali ya Uamilifu",
+      "activeStatusDesc": "Je, eneo hili linaweza kutumika kwa shughuli?",
+      "save": "Hifadhi Mabadiliko",
+      "create": "Unda Eneo",
+      "saving": "Inahifadhi...",
+      "table": {
+        "name": "Jina la Eneo",
+        "code": "Msimbo",
+        "address": "Anwani",
+        "status": "Hali",
+        "actions": "Vitendo",
+        "loading": "Inapakia maeneo...",
+        "empty": "Hakuna maeneo yaliyopatikana. Ongeza eneo lako la kwanza hapo juu."
+      },
+      "badge": {
+        "active": "Amilifu",
+        "inactive": "Si amilifu"
+      },
+      "delete": {
+        "title": "Una uhakika kabisa?",
+        "description": "Kitendo hiki hakiwezi kutenguliwa. Hii itafuta kabisa eneo '{name}' na kuondoa data yake kutoka kwenye seva zetu.",
+        "cancel": "Ghairi",
+        "confirm": "Futa"
+      },
+      "success": {
+        "created": "Eneo limeundwa kikamilifu",
+        "updated": "Eneo limesasishwa kikamilifu",
+        "deleted": "Eneo limefutwa kikamilifu"
+      },
+      "error": {
+        "save": "Imeshindwa kuhifadhi eneo",
+        "delete": "Imeshindwa kufuta eneo",
+        "load": "Imeshindwa kupakia maeneo"
+      }
     }
   }
 }
