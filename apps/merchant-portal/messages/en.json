@@ -666,10 +666,12 @@
     "title": "Settings",
     "description": "Manage your business profile, financials, and store configurations.",
     "tabs": {
+      "personal": "My Profile",
       "profile": "Business Profile",
       "financials": "Financials",
       "pos": "Point of Sale",
-      "preferences": "Preferences"
+      "preferences": "Preferences",
+      "locations": "Locations"
     },
     "profile": {
       "title": "Business Profile",
@@ -699,6 +701,69 @@
       "langNote": "Updates immediately and changes your URL.",
       "english": "English",
       "french": "Français"
+    },
+    "personal": {
+      "title": "Personal Profile",
+      "description": "Update your personal account information. Your email address is used for login and cannot be changed here.",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email Address",
+      "emailDesc": "Your email cannot be changed.",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+1234567890",
+      "save": "Save Profile Changes",
+      "saving": "Saving Changes...",
+      "success": "Profile updated successfully",
+      "error": "Failed to update profile"
+    },
+    "locations": {
+      "title": "Locations & Points of Sale",
+      "description": "Manage your physical stores, warehouses, and inventory zones.",
+      "addLocation": "Add Location",
+      "editLocation": "Edit Location",
+      "addNewLocation": "Add New Location",
+      "editDescription": "Update details for this location.",
+      "addDescription": "Create a new warehouse or point of sale to track inventory and assign staff.",
+      "name": "Location Name",
+      "namePlaceholder": "Downtown Store",
+      "code": "Internal Code (Optional)",
+      "codePlaceholder": "WH-01",
+      "address": "Address (Optional)",
+      "addressPlaceholder": "123 Main St...",
+      "activeStatus": "Active Status",
+      "activeStatusDesc": "Can this location be used for operations?",
+      "save": "Save Changes",
+      "create": "Create Location",
+      "saving": "Saving...",
+      "table": {
+        "name": "Location Name",
+        "code": "Code",
+        "address": "Address",
+        "status": "Status",
+        "actions": "Actions",
+        "loading": "Loading locations...",
+        "empty": "No locations found. Add your first location above."
+      },
+      "badge": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "delete": {
+        "title": "Are you absolutely sure?",
+        "description": "This action cannot be undone. This will permanently delete the location '{name}' and remove its data from our servers.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "success": {
+        "created": "Location created successfully",
+        "updated": "Location updated successfully",
+        "deleted": "Location deleted successfully"
+      },
+      "error": {
+        "save": "Failed to save location",
+        "delete": "Failed to delete location",
+        "load": "Failed to load locations"
+      }
     }
   },
   "Inventory": {
