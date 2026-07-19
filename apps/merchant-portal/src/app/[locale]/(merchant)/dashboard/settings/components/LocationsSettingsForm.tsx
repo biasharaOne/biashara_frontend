@@ -60,7 +60,7 @@ import {
 } from '@/api/inventory/warehouses';
 
 export function LocationsSettingsForm() {
-  const t = useTranslations('Settings');
+  const t = useTranslations('Settings.locations');
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editingLocation, setEditingLocation] = useState<Warehouse | null>(null);
@@ -107,38 +107,38 @@ export function LocationsSettingsForm() {
   const createMutation = useMutation({
     mutationFn: createWarehouse,
     onSuccess: () => {
-      toast.success('Location created successfully');
+      toast.success(t('success.created'));
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
       form.reset();
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.detail || 'Failed to save location');
+      toast.error(error.response?.data?.detail || t('error.save'));
     },
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }: { id: string; data: CreateWarehousePayload }) => updateWarehouse(id, data),
     onSuccess: () => {
-      toast.success('Location updated successfully');
+      toast.success(t('success.updated'));
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
       form.reset();
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.detail || 'Failed to save location');
+      toast.error(error.response?.data?.detail || t('error.save'));
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteWarehouse,
     onSuccess: () => {
-      toast.success('Location deleted successfully');
+      toast.success(t('success.deleted'));
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setLocationToDelete(null);
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.detail || 'Failed to delete location');
+      toast.error(error.response?.data?.detail || t('error.delete'));
       setLocationToDelete(null);
     },
   });
@@ -161,23 +161,23 @@ export function LocationsSettingsForm() {
       <CardHeader className="px-0 pb-6 flex flex-row items-start justify-between">
         <div>
           <CardTitle className="text-xl font-bold">
-            Locations & Points of Sale
+            {t('title')}
           </CardTitle>
           <CardDescription className="text-sm font-normal text-muted-foreground">
-            Manage your physical stores, warehouses, and inventory zones.
+            {t('description')}
           </CardDescription>
         </div>
         
         <Dialog open={open} onOpenChange={setOpen}>
           <Button className="rounded-full shadow-sm" size="sm" onClick={openCreateDialog}>
             <Plus className="mr-2 h-4 w-4" />
-            Add Location
+            {t('addLocation')}
           </Button>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle>{editingLocation ? 'Edit Location' : 'Add New Location'}</DialogTitle>
+              <DialogTitle>{editingLocation ? t('editLocation') : t('addNewLocation')}</DialogTitle>
               <DialogDescription>
-                {editingLocation ? 'Update details for this location.' : 'Create a new warehouse or point of sale to track inventory and assign staff.'}
+                {editingLocation ? t('editDescription') : t('addDescription')}
               </DialogDescription>
             </DialogHeader>
             <Form {...form}>
@@ -187,9 +187,9 @@ export function LocationsSettingsForm() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Location Name</FormLabel>
+                      <FormLabel>{t('name')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="Downtown Store" {...field} />
+                        <Input placeholder={t('namePlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -200,9 +200,9 @@ export function LocationsSettingsForm() {
                   name="code"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Internal Code (Optional)</FormLabel>
+                      <FormLabel>{t('code')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="WH-01" {...field} />
+                        <Input placeholder={t('codePlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -213,9 +213,9 @@ export function LocationsSettingsForm() {
                   name="address"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Address (Optional)</FormLabel>
+                      <FormLabel>{t('address')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="123 Main St..." {...field} />
+                        <Input placeholder={t('addressPlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -227,9 +227,9 @@ export function LocationsSettingsForm() {
                   render={({ field }) => (
                     <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                       <div className="space-y-0.5">
-                        <FormLabel className="text-base">Active Status</FormLabel>
+                        <FormLabel className="text-base">{t('activeStatus')}</FormLabel>
                         <DialogDescription>
-                          Can this location be used for operations?
+                          {t('activeStatusDesc')}
                         </DialogDescription>
                       </div>
                       <FormControl>
@@ -244,7 +244,7 @@ export function LocationsSettingsForm() {
                 
                 <div className="flex justify-end pt-4">
                   <Button type="submit" disabled={form.formState.isSubmitting}>
-                    {form.formState.isSubmitting ? 'Saving...' : (editingLocation ? 'Save Changes' : 'Create Location')}
+                    {form.formState.isSubmitting ? t('saving') : (editingLocation ? t('save') : t('create'))}
                   </Button>
                 </div>
               </form>
@@ -257,24 +257,24 @@ export function LocationsSettingsForm() {
         <Table>
           <TableHeader className="bg-muted/20">
             <TableRow>
-              <TableHead className="pl-6">Location Name</TableHead>
-              <TableHead>Code</TableHead>
-              <TableHead>Address</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right pr-6">Actions</TableHead>
+              <TableHead className="pl-6">{t('table.name')}</TableHead>
+              <TableHead>{t('table.code')}</TableHead>
+              <TableHead>{t('table.address')}</TableHead>
+              <TableHead>{t('table.status')}</TableHead>
+              <TableHead className="text-right pr-6">{t('table.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
-                  Loading locations...
+                  {t('table.loading')}
                 </TableCell>
               </TableRow>
             ) : locations.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
-                  No locations found. Add your first location above.
+                  {t('table.empty')}
                 </TableCell>
               </TableRow>
             ) : (
@@ -296,9 +296,9 @@ export function LocationsSettingsForm() {
                   </TableCell>
                   <TableCell>
                     {loc.is_active ? (
-                      <Badge variant="secondary" className="bg-secondary text-secondary-foreground hover:bg-secondary/80">Active</Badge>
+                      <Badge variant="secondary" className="bg-secondary text-secondary-foreground hover:bg-secondary/80">{t('badge.active')}</Badge>
                     ) : (
-                      <Badge variant="outline" className="text-muted-foreground">Inactive</Badge>
+                      <Badge variant="outline" className="text-muted-foreground">{t('badge.inactive')}</Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-right pr-6 flex justify-end gap-2">
@@ -319,14 +319,14 @@ export function LocationsSettingsForm() {
       <AlertDialog open={!!locationToDelete} onOpenChange={(open) => !open && setLocationToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t('delete.title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the location "{locationToDelete?.name}" and remove its data from our servers.
+              {t('delete.description', { name: locationToDelete?.name || '' })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground">Delete</AlertDialogAction>
+            <AlertDialogCancel>{t('delete.cancel')}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground">{t('delete.confirm')}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
