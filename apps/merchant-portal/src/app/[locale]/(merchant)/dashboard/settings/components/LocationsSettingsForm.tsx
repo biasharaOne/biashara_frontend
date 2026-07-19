@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Plus, MapPin, PenLine, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -60,11 +61,15 @@ import {
 
 export function LocationsSettingsForm() {
   const t = useTranslations('Settings');
-  const [locations, setLocations] = useState<Warehouse[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editingLocation, setEditingLocation] = useState<Warehouse | null>(null);
   const [locationToDelete, setLocationToDelete] = useState<Warehouse | null>(null);
+
+  const { data: locations = [], isLoading } = useQuery({
+    queryKey: ['warehouses'],
+    queryFn: fetchWarehouses,
+  });
 
   const form = useForm<CreateWarehousePayload>({
     resolver: zodResolver(CreateWarehouseSchema),
@@ -76,21 +81,6 @@ export function LocationsSettingsForm() {
     },
   });
 
-  const loadLocations = async () => {
-    setIsLoading(true);
-    try {
-      const data = await fetchWarehouses();
-      setLocations(data);
-    } catch (error) {
-      toast.error('Failed to load locations');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadLocations();
-  }, []);
 
   const openCreateDialog = () => {
     setEditingLocation(null);
@@ -114,35 +104,56 @@ export function LocationsSettingsForm() {
     setOpen(true);
   };
 
-  const onSubmit = async (data: CreateWarehousePayload) => {
-    try {
-      if (editingLocation) {
-        const updatedLocation = await updateWarehouse(editingLocation.id, data);
-        toast.success('Location updated successfully');
-        setLocations((prev) => prev.map((loc) => (loc.id === updatedLocation.id ? updatedLocation : loc)));
-      } else {
-        const newLocation = await createWarehouse(data);
-        toast.success('Location created successfully');
-        setLocations((prev) => [newLocation, ...prev]);
-      }
+  const createMutation = useMutation({
+    mutationFn: createWarehouse,
+    onSuccess: () => {
+      toast.success('Location created successfully');
+      queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
       form.reset();
-    } catch (error: any) {
+    },
+    onError: (error: any) => {
       toast.error(error.response?.data?.detail || 'Failed to save location');
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: CreateWarehousePayload }) => updateWarehouse(id, data),
+    onSuccess: () => {
+      toast.success('Location updated successfully');
+      queryClient.invalidateQueries({ queryKey: ['warehouses'] });
+      setOpen(false);
+      form.reset();
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.detail || 'Failed to save location');
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteWarehouse,
+    onSuccess: () => {
+      toast.success('Location deleted successfully');
+      queryClient.invalidateQueries({ queryKey: ['warehouses'] });
+      setLocationToDelete(null);
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.detail || 'Failed to delete location');
+      setLocationToDelete(null);
+    },
+  });
+
+  const onSubmit = (data: CreateWarehousePayload) => {
+    if (editingLocation) {
+      updateMutation.mutate({ id: editingLocation.id, data });
+    } else {
+      createMutation.mutate(data);
     }
   };
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     if (!locationToDelete) return;
-    try {
-      await deleteWarehouse(locationToDelete.id);
-      toast.success('Location deleted successfully');
-      setLocations((prev) => prev.filter((loc) => loc.id !== locationToDelete.id));
-    } catch (error: any) {
-      toast.error(error.response?.data?.detail || 'Failed to delete location');
-    } finally {
-      setLocationToDelete(null);
-    }
+    deleteMutation.mutate(locationToDelete.id);
   };
 
   return (
