@@ -27,3 +27,13 @@ export const fetchStaffMembers = async () => {
   const response = await api.get('users/?role__in=staff_manager,staff_cashier');
   return response.data;
 };
+
+export const updateStaffMember = async (id: string, payload: Partial<CreateStaffPayload> & { is_active?: boolean }) => {
+  const response = await api.patch(`users/${id}/`, payload);
+  return response.data;
+};
+
+export const deleteStaffMember = async (id: string) => {
+  const response = await api.delete(`users/${id}/`);
+  return response.data;
+};
