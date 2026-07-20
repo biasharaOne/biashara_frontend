@@ -766,6 +766,64 @@
       }
     }
   },
+  "Team": {
+    "title": "Team Management",
+    "description": "Manage your staff members, cashiers, and store managers.",
+    "addStaff": "Add Staff Member",
+    "addStaffDesc": "Create a new account for your staff. They will use this username and password to log in.",
+    "table": {
+      "user": "User",
+      "role": "Role",
+      "location": "Assigned Location",
+      "status": "Status",
+      "actions": "Actions",
+      "loading": "Loading staff members...",
+      "empty": "No staff members found. Add one above."
+    },
+    "roles": {
+      "manager": "Manager",
+      "cashier": "Cashier",
+      "managerDesc": "Manager (Admin Access)",
+      "cashierDesc": "Cashier (POS Only)"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "edit": "Edit",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "delete": "Delete"
+    },
+    "form": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "username": "Username",
+      "usernamePlaceholder": "john.cashier",
+      "password": "Temporary Password",
+      "passwordPlaceholder": "******",
+      "role": "Role",
+      "rolePlaceholder": "Select a role",
+      "location": "Assign to Zone (Warehouse)",
+      "locationPlaceholder": "Select a warehouse",
+      "loadingWarehouses": "Loading...",
+      "create": "Create Staff Member",
+      "creating": "Creating..."
+    },
+    "success": {
+      "created": "Staff member created successfully",
+      "activated": "Staff member activated",
+      "deactivated": "Staff member deactivated",
+      "deleted": "Staff member deleted"
+    },
+    "error": {
+      "create": "Failed to create staff member",
+      "update": "Failed to update staff member",
+      "delete": "Failed to delete staff member",
+      "loadWarehouses": "Failed to load warehouses"
+    }
+  },
   "Inventory": {
     "Categories": {
       "title": "Categories",
