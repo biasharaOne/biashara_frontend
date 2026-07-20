@@ -17,8 +17,9 @@ export const CreateStaffSchema = z.object({
 export type CreateStaffPayload = z.infer<typeof CreateStaffSchema>;
 
 // Validation schema for editing a staff member
-export const EditStaffSchema = CreateStaffSchema.omit({ password: true }).extend({
+export const EditStaffSchema = CreateStaffSchema.extend({
   username: z.string().min(4, 'Username must be at least 4 characters').optional(),
+  password: z.string().min(6, 'Password must be at least 6 characters').optional().or(z.literal('')),
 });
 
 export type EditStaffPayload = z.infer<typeof EditStaffSchema>;

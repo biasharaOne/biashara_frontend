@@ -8,6 +8,7 @@ import { AuthProvider } from '@/providers/AuthProvider';
 import { SecurityGuard } from '@/components/auth/SecurityGuard';
 import { ThemeProvider } from '../../providers/theme-provider';
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "sonner";
 import "../globals.css";
 
 const outfit = Outfit({
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
               </TooltipProvider>
             </QueryProvider>
           </NextIntlClientProvider>
+          <Toaster position="top-right" richColors />
         </ThemeProvider>
       </body>
     </html>
