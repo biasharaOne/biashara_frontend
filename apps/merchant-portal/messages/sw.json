@@ -638,5 +638,63 @@
         "load": "Imeshindwa kupakia maeneo"
       }
     }
+  },
+  "Team": {
+    "title": "Usimamizi wa Timu",
+    "description": "Simamia wafanyikazi wako, makarani na wasimamizi wa duka.",
+    "addStaff": "Ongeza Mfanyikazi",
+    "addStaffDesc": "Fungua akaunti mpya ya mfanyikazi wako. Watatumia jina hili la mtumiaji na nenosiri kuingia.",
+    "table": {
+      "user": "Mtumiaji",
+      "role": "Jukumu",
+      "location": "Eneo Lililopewa",
+      "status": "Hali",
+      "actions": "Vitendo",
+      "loading": "Inapakia wafanyikazi...",
+      "empty": "Hakuna wafanyikazi waliopatikana. Ongeza mmoja hapo juu."
+    },
+    "roles": {
+      "manager": "Msimamizi",
+      "cashier": "Karani",
+      "managerDesc": "Msimamizi (Ufikiaji wa Msimamizi)",
+      "cashierDesc": "Karani (Sehemu ya Mauzo Tu)"
+    },
+    "status": {
+      "active": "Inafanya kazi",
+      "inactive": "Haifanyi kazi"
+    },
+    "actions": {
+      "edit": "Hariri",
+      "activate": "Washa",
+      "deactivate": "Zima",
+      "delete": "Futa"
+    },
+    "form": {
+      "fullName": "Jina Kamili",
+      "fullNamePlaceholder": "John Doe",
+      "username": "Jina la mtumiaji",
+      "usernamePlaceholder": "john.karani",
+      "password": "Nenosiri la Muda",
+      "passwordPlaceholder": "******",
+      "role": "Jukumu",
+      "rolePlaceholder": "Chagua jukumu",
+      "location": "Mpe Kanda (Ghala)",
+      "locationPlaceholder": "Chagua ghala",
+      "loadingWarehouses": "Inapakia...",
+      "create": "Unda Mfanyikazi",
+      "creating": "Inaunda..."
+    },
+    "success": {
+      "created": "Mfanyikazi ameundwa kikamilifu",
+      "activated": "Mfanyikazi amewashwa",
+      "deactivated": "Mfanyikazi amezimwa",
+      "deleted": "Mfanyikazi amefutwa"
+    },
+    "error": {
+      "create": "Imeshindwa kuunda mfanyikazi",
+      "update": "Imeshindwa kusasisha mfanyikazi",
+      "delete": "Imeshindwa kufuta mfanyikazi",
+      "loadWarehouses": "Imeshindwa kupakia maghala"
+    }
   }
 }
