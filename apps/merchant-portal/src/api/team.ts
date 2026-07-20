@@ -16,6 +16,13 @@ export const CreateStaffSchema = z.object({
 
 export type CreateStaffPayload = z.infer<typeof CreateStaffSchema>;
 
+// Validation schema for editing a staff member
+export const EditStaffSchema = CreateStaffSchema.omit({ password: true }).extend({
+  username: z.string().min(4, 'Username must be at least 4 characters').optional(),
+});
+
+export type EditStaffPayload = z.infer<typeof EditStaffSchema>;
+
 // API Calls
 export const createStaffMember = async (payload: CreateStaffPayload) => {
   const response = await api.post('users/staff/', payload);

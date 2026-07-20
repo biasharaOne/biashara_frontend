@@ -13,7 +13,8 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { fetchStaffMembers, updateStaffMember, deleteStaffMember } from '@/api/team';
 import { AddStaffDialog } from '@/components/features/team/AddStaffDialog';
-import { UserCircle2, MoreHorizontal, ShieldOff, Trash2, CheckCircle2 } from 'lucide-react';
+import { EditStaffDialog } from '@/components/features/team/EditStaffDialog';
+import { UserCircle2, MoreHorizontal, ShieldOff, Trash2, CheckCircle2, Edit } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,7 @@ export default function TeamPage() {
   const t = useTranslations('Team');
   const queryClient = useQueryClient();
   const [userToDelete, setUserToDelete] = useState<any>(null);
+  const [userToEdit, setUserToEdit] = useState<any>(null);
 
   const { data, isLoading } = useQuery({
     queryKey: ['staff'],
@@ -163,6 +165,10 @@ export default function TeamPage() {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => setUserToEdit(user)} className="cursor-pointer">
+                              <Edit className="mr-2 h-4 w-4" />
+                              <span>{t('actions.edit')}</span>
+                            </DropdownMenuItem>
                             {user.is_active ? (
                               <DropdownMenuItem onClick={() => toggleStatus(user)} className="text-amber-600 focus:text-amber-600 focus:bg-amber-50 cursor-pointer">
                                 <ShieldOff className="mr-2 h-4 w-4" />
@@ -204,6 +210,13 @@ export default function TeamPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <EditStaffDialog 
+        user={userToEdit}
+        open={!!userToEdit}
+        onOpenChange={(open) => !open && setUserToEdit(null)}
+        onSuccess={() => queryClient.invalidateQueries({ queryKey: ['staff'] })}
+      />
     </div>
   );
 }

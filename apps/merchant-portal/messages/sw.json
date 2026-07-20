@@ -644,6 +644,8 @@
     "description": "Simamia wafanyikazi wako, makarani na wasimamizi wa duka.",
     "addStaff": "Ongeza Mfanyikazi",
     "addStaffDesc": "Fungua akaunti mpya ya mfanyikazi wako. Watatumia jina hili la mtumiaji na nenosiri kuingia.",
+    "editStaff": "Hariri Mfanyikazi",
+    "editStaffDesc": "Sasisha maelezo na idhini kwa mfanyikazi huyu.",
     "table": {
       "user": "Mtumiaji",
       "role": "Jukumu",
@@ -682,10 +684,13 @@
       "locationPlaceholder": "Chagua ghala",
       "loadingWarehouses": "Inapakia...",
       "create": "Unda Mfanyikazi",
-      "creating": "Inaunda..."
+      "creating": "Inaunda...",
+      "update": "Sasisha Mfanyikazi",
+      "updating": "Inasasisha..."
     },
     "success": {
       "created": "Mfanyikazi ameundwa kikamilifu",
+      "updated": "Mfanyikazi amesasishwa kikamilifu",
       "activated": "Mfanyikazi amewashwa",
       "deactivated": "Mfanyikazi amezimwa",
       "deleted": "Mfanyikazi amefutwa"

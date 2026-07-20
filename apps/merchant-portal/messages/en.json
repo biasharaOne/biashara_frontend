@@ -771,6 +771,8 @@
     "description": "Manage your staff members, cashiers, and store managers.",
     "addStaff": "Add Staff Member",
     "addStaffDesc": "Create a new account for your staff. They will use this username and password to log in.",
+    "editStaff": "Edit Staff Member",
+    "editStaffDesc": "Update the details and permissions for this staff member.",
     "table": {
       "user": "User",
       "role": "Role",
@@ -809,10 +811,13 @@
       "locationPlaceholder": "Select a warehouse",
       "loadingWarehouses": "Loading...",
       "create": "Create Staff Member",
-      "creating": "Creating..."
+      "creating": "Creating...",
+      "update": "Update Staff Member",
+      "updating": "Updating..."
     },
     "success": {
       "created": "Staff member created successfully",
+      "updated": "Staff member updated successfully",
       "activated": "Staff member activated",
       "deactivated": "Staff member deactivated",
       "deleted": "Staff member deleted"
