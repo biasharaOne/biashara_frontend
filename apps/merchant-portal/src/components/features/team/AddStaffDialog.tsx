@@ -97,7 +97,23 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
       setSuccessData({ name: data.name, username: data.username, password: data.password });
       onSuccess();
     } catch (error: any) {
-      toast.error(error.response?.data?.detail || t('error.create'));
+      let errorMessage = t('error.create');
+      const responseData = error.response?.data;
+      
+      if (responseData) {
+        if (responseData.details && typeof responseData.details === 'object') {
+          const firstKey = Object.keys(responseData.details)[0];
+          if (firstKey) {
+            errorMessage = `${firstKey}: ${responseData.details[firstKey][0]}`;
+          }
+        } else if (responseData.message) {
+          errorMessage = responseData.message;
+        } else if (responseData.detail) {
+          errorMessage = responseData.detail;
+        }
+      }
+      
+      toast.error(errorMessage);
     }
   };
 
