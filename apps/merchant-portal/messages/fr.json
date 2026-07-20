@@ -739,6 +739,64 @@
       }
     }
   },
+  "Team": {
+    "title": "Gestion de l'équipe",
+    "description": "Gérez vos employés, caissiers et gérants de magasin.",
+    "addStaff": "Ajouter un employé",
+    "addStaffDesc": "Créez un nouveau compte pour votre employé. Il utilisera ce nom d'utilisateur et ce mot de passe pour se connecter.",
+    "table": {
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "location": "Emplacement assigné",
+      "status": "Statut",
+      "actions": "Actions",
+      "loading": "Chargement des employés...",
+      "empty": "Aucun employé trouvé. Ajoutez-en un ci-dessus."
+    },
+    "roles": {
+      "manager": "Gérant",
+      "cashier": "Caissier",
+      "managerDesc": "Gérant (Accès Admin)",
+      "cashierDesc": "Caissier (Point de Vente uniquement)"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver",
+      "delete": "Supprimer"
+    },
+    "form": {
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Jean Dupont",
+      "username": "Nom d'utilisateur",
+      "usernamePlaceholder": "jean.caissier",
+      "password": "Mot de passe temporaire",
+      "passwordPlaceholder": "******",
+      "role": "Rôle",
+      "rolePlaceholder": "Sélectionnez un rôle",
+      "location": "Assigner à une zone (entrepôt)",
+      "locationPlaceholder": "Sélectionnez un entrepôt",
+      "loadingWarehouses": "Chargement...",
+      "create": "Créer l'employé",
+      "creating": "Création en cours..."
+    },
+    "success": {
+      "created": "Employé créé avec succès",
+      "activated": "Employé activé",
+      "deactivated": "Employé désactivé",
+      "deleted": "Employé supprimé"
+    },
+    "error": {
+      "create": "Échec de la création de l'employé",
+      "update": "Échec de la mise à jour de l'employé",
+      "delete": "Échec de la suppression de l'employé",
+      "loadWarehouses": "Échec du chargement des entrepôts"
+    }
+  },
   "Inventory": {
     "Categories": {
       "title": "Catégories",
