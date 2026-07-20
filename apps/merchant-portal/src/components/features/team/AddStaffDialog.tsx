@@ -37,7 +37,7 @@ import { CreateStaffSchema, CreateStaffPayload, createStaffMember } from '@/api/
 import { fetchWarehouses, Warehouse } from '@/api/inventory/warehouses';
 
 export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
-  const t = useTranslations('settings'); // or team translation namespace
+  const t = useTranslations('Team');
   const [open, setOpen] = useState(false);
   const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
   const [isLoadingWarehouses, setIsLoadingWarehouses] = useState(true);
@@ -58,7 +58,7 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
       setIsLoadingWarehouses(true);
       fetchWarehouses()
         .then(setWarehouses)
-        .catch(() => toast.error('Failed to load warehouses'))
+        .catch(() => toast.error(t('error.loadWarehouses')))
         .finally(() => setIsLoadingWarehouses(false));
       form.reset();
     }
@@ -67,11 +67,11 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
   const onSubmit = async (data: CreateStaffPayload) => {
     try {
       await createStaffMember(data);
-      toast.success('Staff member created successfully');
+      toast.success(t('success.created'));
       setOpen(false);
       onSuccess();
     } catch (error: any) {
-      toast.error(error.response?.data?.detail || 'Failed to create staff member');
+      toast.error(error.response?.data?.detail || t('error.create'));
     }
   };
 
@@ -79,13 +79,13 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <Button onClick={() => setOpen(true)}>
         <Plus className="mr-2 h-4 w-4" />
-        Add Staff Member
+        {t('addStaff')}
       </Button>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Add Staff Member</DialogTitle>
+          <DialogTitle>{t('addStaff')}</DialogTitle>
           <DialogDescription>
-            Create a new account for your staff. They will use this username and password to log in.
+            {t('addStaffDesc')}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -95,9 +95,9 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>{t('form.fullName')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder={t('form.fullNamePlaceholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -108,9 +108,9 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
               name="username"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Username</FormLabel>
+                  <FormLabel>{t('form.username')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="john.cashier" {...field} />
+                    <Input placeholder={t('form.usernamePlaceholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -121,9 +121,9 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Temporary Password</FormLabel>
+                  <FormLabel>{t('form.password')}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="******" {...field} />
+                    <Input type="password" placeholder={t('form.passwordPlaceholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -134,18 +134,18 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role</FormLabel>
+                  <FormLabel>{t('form.role')}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a role">
-                          {field.value === 'staff_manager' ? 'Manager (Admin Access)' : field.value === 'staff_cashier' ? 'Cashier (POS Only)' : 'Select a role'}
+                        <SelectValue placeholder={t('form.rolePlaceholder')}>
+                          {field.value === 'staff_manager' ? t('roles.managerDesc') : field.value === 'staff_cashier' ? t('roles.cashierDesc') : t('form.rolePlaceholder')}
                         </SelectValue>
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="staff_manager">Manager (Admin Access)</SelectItem>
-                      <SelectItem value="staff_cashier">Cashier (POS Only)</SelectItem>
+                      <SelectItem value="staff_manager">{t('roles.managerDesc')}</SelectItem>
+                      <SelectItem value="staff_cashier">{t('roles.cashierDesc')}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -157,7 +157,7 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
               name="assigned_warehouses"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Assign to Zone (Warehouse)</FormLabel>
+                  <FormLabel>{t('form.location')}</FormLabel>
                   <Select 
                     onValueChange={(val) => field.onChange([val])} 
                     defaultValue={field.value?.[0]}
@@ -165,8 +165,8 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
                   >
                     <FormControl>
                       <SelectTrigger className="w-full" disabled={isLoadingWarehouses}>
-                        <SelectValue placeholder={isLoadingWarehouses ? "Loading..." : "Select a warehouse"}>
-                          {field.value?.[0] ? warehouses.find(wh => wh.id.toString() === field.value?.[0])?.name || "Select a warehouse" : isLoadingWarehouses ? "Loading..." : "Select a warehouse"}
+                        <SelectValue placeholder={isLoadingWarehouses ? t('form.loadingWarehouses') : t('form.locationPlaceholder')}>
+                          {field.value?.[0] ? warehouses.find(wh => wh.id.toString() === field.value?.[0])?.name || t('form.locationPlaceholder') : isLoadingWarehouses ? t('form.loadingWarehouses') : t('form.locationPlaceholder')}
                         </SelectValue>
                       </SelectTrigger>
                     </FormControl>
@@ -185,7 +185,7 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
             
             <div className="flex justify-end pt-4">
               <Button type="submit" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? 'Creating...' : 'Create Staff Member'}
+                {form.formState.isSubmitting ? t('form.creating') : t('form.create')}
               </Button>
             </div>
           </form>
