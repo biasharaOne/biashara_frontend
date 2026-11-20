@@ -12,12 +12,10 @@ import { CompanyNavLink } from "./company-nav-link";
 import { MobileMenu } from "./mobile-menu";
 import { CTAButtons } from "../cta-buttons";
 import { useTranslations } from 'next-intl';
-import { useTheme } from "next-themes";
 
 export function Navbar({startTrialLink, demoLink, demoText, startTrialText}: { startTrialLink?: string; demoLink?: string; demoText?: string; startTrialText?: string; }) {
   const t = useTranslations('navbar');
   const [isScrolled, setIsScrolled] = useState(false);
-  const { resolvedTheme } = useTheme();
 
   const COMPANY_LINKS = [
     { label: t('companyLinks.aboutUs'), href: "/about" },
@@ -61,15 +59,20 @@ export function Navbar({startTrialLink, demoLink, demoText, startTrialText}: { s
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-3">
             <Image 
-              src={
-                resolvedTheme === "dark"
-                ? "/logos/BIASHARA_ONE_BLACK.png"
-                : "/logos/BIASHARA_ONE_WHITE.png"
-              }
+              src="/logos/BIASHARA_ONE_WHITE.svg"
               alt="Biashara One Logo" 
               width={48} 
               height={48} 
-              className={`object-contain transition-all duration-500 ease-in-out ${
+              className={`object-contain transition-all duration-500 ease-in-out block dark:hidden ${
+                isScrolled ? "w-10 h-10" : "w-12 h-12"
+              }`}
+            />
+            <Image 
+              src="/logos/BIASHARA_ONE_BLACK.svg"
+              alt="Biashara One Logo" 
+              width={48} 
+              height={48} 
+              className={`object-contain transition-all duration-500 ease-in-out hidden dark:block ${
                 isScrolled ? "w-10 h-10" : "w-12 h-12"
               }`}
             />
