@@ -11,7 +11,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { useTranslations } from 'next-intl';
-import { useTheme } from "next-themes";
 
 interface MobileMenuProps {
   companyLinks: { label: string; href: string }[];
@@ -20,21 +19,23 @@ interface MobileMenuProps {
 
 export function MobileMenu({ companyLinks, resourceLinks }: MobileMenuProps) {
   const t = useTranslations('navbar');
-  const { resolvedTheme } = useTheme();
   return (
     <Sheet>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="xl:hidden">
           <Image 
-            src={
-              resolvedTheme === "dark"
-              ? "/logos/mobile_menu_icon_bg_rm.png" 
-              : "/logos/mobile_menu_icon_bg_rm_white.png"
-            }
+            src="/logos/mobile_menu_icon_bg_rm_white.png"
             alt="Menu" 
             width={24} 
             height={24} 
-            className="object-contain w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12"
+            className="object-contain w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 block dark:hidden"
+          />
+          <Image 
+            src="/logos/mobile_menu_icon_bg_rm.png" 
+            alt="Menu" 
+            width={24} 
+            height={24} 
+            className="object-contain w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 hidden dark:block"
           />
           <span className="sr-only">Toggle Menu</span>
         </Button>
@@ -42,15 +43,18 @@ export function MobileMenu({ companyLinks, resourceLinks }: MobileMenuProps) {
       <SheetContent side="right" className="w-full sm:max-w-md p-6 overflow-y-auto bg-[#1a1414] dark:bg-[#ffffff] border-[#1a1414] dark:border-white">
         <SheetHeader className="mb-6 text-left">
           <Image 
-            src={
-              resolvedTheme === "dark"
-              ? "/logos/BIASHARA_ONE_BLACK.png"
-              : "/logos/BIASHARA_ONE_WHITE.png"
-            }
+            src="/logos/BIASHARA_ONE_WHITE.png"
             alt="Biashara One Logo" 
             width={48} 
             height={48} 
-            className="object-contain transition-all duration-500 ease-in-out w-10 h-10"
+            className="object-contain transition-all duration-500 ease-in-out w-10 h-10 block dark:hidden"
+          />
+          <Image 
+            src="/logos/BIASHARA_ONE_BLACK.png"
+            alt="Biashara One Logo" 
+            width={48} 
+            height={48} 
+            className="object-contain transition-all duration-500 ease-in-out w-10 h-10 hidden dark:block"
           />
         </SheetHeader>
         
