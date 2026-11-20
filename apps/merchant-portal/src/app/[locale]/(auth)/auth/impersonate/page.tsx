@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
  * A high-utility, minimalist bridge page that exchanges a temporary 
  * magic token for a secure tenant session.
  */
-export default function ImpersonateHandshakePage() {
+function ImpersonateContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { setAuth } = useAuthStore();
@@ -84,6 +84,14 @@ export default function ImpersonateHandshakePage() {
         </span>
       </footer>
     </div>
+  );
+}
+
+export default function ImpersonateHandshakePage() {
+  return (
+    <React.Suspense fallback={<LoadingState status="initializing" />}>
+      <ImpersonateContent />
+    </React.Suspense>
   );
 }
 
