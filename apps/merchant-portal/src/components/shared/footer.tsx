@@ -3,11 +3,9 @@ import { Link } from "@/i18n/routing";
 import { FiFacebook, FiTwitter, FiLinkedin, FiInstagram } from "react-icons/fi";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
 
 export function Footer() {
   const t = useTranslations('footer');
-  const { resolvedTheme } = useTheme();
 
   return (
     <footer className="w-full bg-[#1a1414] dark:bg-[#efebe7] text-white pt-24 pb-12 px-6 md:px-12 lg:px-16 mt-0 rounded-t-4xl">
@@ -21,15 +19,18 @@ export function Footer() {
             <div className="flex items-center gap-3 mb-6">
               <Link href="/" className="flex items-center gap-3">
                 <Image
-                  src={
-                    resolvedTheme === "dark"
-                      ? "/logos/bg-transprent-black.png"
-                      : "/logos/bg-tranparent-white.png"
-                  }
+                  src="/logos/bg-tranparent-white.png"
                   alt="Biashara One Logo"
                   width={48}
                   height={48}
-                  className={`object-contain transition-all duration-500 ease-in-out w-24 h-24`}
+                  className="object-contain transition-all duration-500 ease-in-out w-24 h-24 block dark:hidden"
+                />
+                <Image
+                  src="/logos/bg-transprent-black.png"
+                  alt="Biashara One Logo"
+                  width={48}
+                  height={48}
+                  className="object-contain transition-all duration-500 ease-in-out w-24 h-24 hidden dark:block"
                 />
               </Link>
               <span className="font-bold tracking-tight text-2xl text-white dark:text-[#1a1414]">Biashara One</span>
