@@ -38,21 +38,75 @@
       }
     }
   },
+  "navbar": {
+    "brand": "Biashara One",
+    "products": "BIDHAA",
+    "developers": "WATENGENEZAJI",
+    "company": "KAMPUNI",
+    "resources": "NYENZO",
+    "companyLinks": {
+      "aboutUs": "Kutuhusu",
+      "team": "Timu",
+      "careers": "Kazi",
+      "contact": "Wasiliana Nasi",
+      "news": "Habari"
+    },
+    "resourceLinks": {
+      "blog": "Blogu",
+      "events": "Matukio",
+      "customerStories": "Hadithi za Wateja",
+      "helpCenter": "Kituo cha Msaada",
+      "newsletter": "Jarida"
+    },
+    "productsMenu": {
+      "title": "Bidhaa",
+      "features": {
+        "title": "Vipengele",
+        "desc": "Simamia shughuli zote za biashara yako kutoka dashibodi moja."
+      },
+      "offlineBox": {
+        "title": "Sanduku la Nje ya Mtandao",
+        "desc": "Endelea kuuza bila shida hata bila mtandao."
+      },
+      "payments": {
+        "title": "Malipo",
+        "desc": "Pokea Pesa za Simu, Kadi na Pesa Taslimu kwa usalama."
+      },
+      "helpText": "Unahitaji usaidizi wa kusanidi biashara yako?",
+      "talkToSales": "Ongea na timu yetu ya mauzo"
+    },
+    "developersMenu": {
+      "apiDocs": "Nyaraka za API"
+    },
+    "tryForFree": "INGIA",
+    "contactSales": "Jisajili"
+  },
   "footer": {
-    "contact": "Wasiliana na Huduma",
+    "description": "Jukwaa la kila kitu lililoundwa kubadilisha usimamizi wa biashara barani Afrika. Simamia hisa zako, mauzo, na timu zako kwa urahisi kamili.",
+    "product": {
+      "title": "Bidhaa",
+      "features": "Vipengele",
+      "pricing": "Bei",
+      "offline": "Hali ya Nje ya Mtandao",
+      "hardware": "Vifaa (POS)"
+    },
+    "resources": {
+      "title": "Nyenzo",
+      "blog": "Blogu",
+      "guides": "Miongozo ya Usimamizi",
+      "help": "Kituo cha Msaada",
+      "api": "Watengenezaji (API)"
+    },
+    "company": {
+      "title": "Kampuni",
+      "about": "Kutuhusu",
+      "careers": "Kazi",
+      "contact": "Wasiliana Nasi",
+      "partners": "Washirika"
+    },
+    "copyright": "© 2026 Biashara One. Haki zote zimehifadhiwa.",
     "privacy": "Sera ya Faragha",
-    "terms": "Masharti ya Huduma",
-    "company": "Kampuni",
-    "support": "Msaada",
-    "social_title": "Kijamii",
-    "help": "Kituo cha Msaada",
-    "all_rights": "© 2026 Jukwaa la Biashara. Haki zote zimehifadhiwa.",
-    "tagline": "Imeundwa kwa usahihi kwa biashara ya Kiafrika",
-    "social": {
-      "twitter": "Twitter",
-      "linkedin": "LinkedIn",
-      "instagram": "Instagram"
-    }
+    "terms": "Masharti ya Huduma"
   },
   "legal": {
     "privacy": {
@@ -708,6 +762,69 @@
       "update": "Imeshindwa kusasisha mfanyikazi",
       "delete": "Imeshindwa kufuta mfanyikazi",
       "loadWarehouses": "Imeshindwa kupakia maghala"
+    }
+  }
+  ,
+  "Inventory": {
+    "Products": {
+      "title": "Bidhaa na Katalogi",
+      "description": "Dhibiti bidhaa, chaguzi na bei zako.",
+      "addProduct": "Ongeza Bidhaa",
+      "editProduct": "Hariri Bidhaa",
+      "searchPlaceholder": "Tafuta bidhaa...",
+      "table": {
+        "name": "Jina",
+        "category": "Kitengo",
+        "price": "Bei",
+        "stock": "Hisa",
+        "status": "Hali",
+        "actions": "Vitendo"
+      },
+      "form": {
+        "name": "Jina la Bidhaa",
+        "namePlaceholder": "mfano: T-Shirt classic",
+        "description": "Maelezo",
+        "descriptionPlaceholder": "Maelezo ya kina ya bidhaa",
+        "category": "Kitengo",
+        "categoryPlaceholder": "Chagua kitengo",
+        "hasVariants": "Bidhaa hii ina chaguzi nyingi, kama saizi au rangi tofauti",
+        "price": "Bei",
+        "sku": "SKU (Barcode)",
+        "quantity": "Idadi ya Mwanzo",
+        "isActive": "Inatumika",
+        "isActiveDesc": "Fanya bidhaa hii ipatikane kwa mauzo",
+        "save": "Hifadhi Bidhaa",
+        "saving": "Inahifadhi..."
+      },
+      "status": {
+        "active": "Inatumika",
+        "inactive": "Haitumiki"
+      },
+      "actions": {
+        "edit": "Hariri",
+        "delete": "Futa"
+      },
+      "deleteConfirm": {
+        "title": "Futa Bidhaa",
+        "description": "Una uhakika unataka kufuta bidhaa hii? Kitendo hiki hakiwezi kutenduliwa.",
+        "confirm": "Futa",
+        "cancel": "Ghairi"
+      }
+    },
+    "Locations": {
+      "title": "Maeneo",
+      "description": "Dhibiti maeneo ya kimwili ambapo hisa yako imehifadhiwa.",
+      "addLocation": "Ongeza Eneo",
+      "editLocation": "Hariri Eneo"
+    },
+    "Stock": {
+      "title": "Viwango vya Hisa",
+      "description": "Muhtasari wa hisa yako ya sasa katika maeneo yote.",
+      "adjustStock": "Rekebisha Hisa"
+    },
+    "Movements": {
+      "title": "Mienendo ya Hisa",
+      "description": "Kitabu cha mabadiliko yote ya hisa, risiti, na uhamisho."
     }
   }
 }
