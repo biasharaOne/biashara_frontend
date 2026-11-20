@@ -22,7 +22,7 @@ export function ProductGrid() {
     const variant = product.variants[0];
     
     addItem({
-      variantId: variant.id,
+      variantId: String(variant.id),
       name: product.name,
       sku: variant.sku,
       price: Number(variant.price),
