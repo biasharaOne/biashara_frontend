@@ -231,6 +231,30 @@
         "next": "Continue",
         "back": "Go Back",
         "finish": "Complete Setup"
+      },
+      "headerTitle": "Business Setup",
+      "headerSubtitle": "Biashara One Assistant",
+      "chat": {
+        "botWelcome": "Welcome to Biashara One, {name}! I'm here to help you get your store set up. To start, what is the name of your business?",
+        "botContact": "Great name! How can customers contact {name}? Please provide a phone number and an email address.",
+        "botLocation": "Perfect. Next, where is your business located?",
+        "botCurrency": "Got it. Finally, what is your primary currency for transactions?",
+        "botComplete": "Thank you! Your business profile is complete."
+      },
+      "validation": {
+        "nameShort": "Business name is too short",
+        "emailInvalid": "Invalid business email",
+        "addressShort": "Address is too short",
+        "currencyRequired": "Please select a currency",
+        "phoneOrEmailRequired": "Either Phone or Business Email is required to complete onboarding"
+      },
+      "placeholders": {
+        "name": "Type your business name...",
+        "phone": "Phone Number",
+        "email": "Business Email",
+        "address": "Enter full address...",
+        "currency": "Select primary currency",
+        "launch": "Launch Business"
       }
     },
     "forcePasswordChange": {
@@ -777,6 +801,7 @@
       "user": "User",
       "role": "Role",
       "location": "Assigned Location",
+      "pin": "Cashier PIN",
       "status": "Status",
       "actions": "Actions",
       "loading": "Loading staff members...",
@@ -792,8 +817,15 @@
       "active": "Active",
       "inactive": "Inactive"
     },
+    "pin": {
+      "set": "PIN Set",
+      "notSet": "No PIN"
+    },
     "actions": {
       "edit": "Edit",
+      "assignPin": "Assign PIN",
+      "changePin": "Change PIN",
+      "myPin": "My Cashier PIN",
       "activate": "Activate",
       "deactivate": "Deactivate",
       "delete": "Delete"
@@ -878,6 +910,66 @@
         "confirm": "Delete",
         "cancel": "Cancel"
       }
+    },
+    "Products": {
+      "title": "Products & Catalog",
+      "description": "Manage your products, variations, and pricing.",
+      "addProduct": "Add Product",
+      "editProduct": "Edit Product",
+      "searchPlaceholder": "Search products...",
+      "table": {
+        "name": "Name",
+        "category": "Category",
+        "price": "Price",
+        "stock": "Stock",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "form": {
+        "name": "Product Name",
+        "namePlaceholder": "e.g., Classic T-Shirt",
+        "description": "Description",
+        "descriptionPlaceholder": "Detailed description of the product",
+        "category": "Category",
+        "categoryPlaceholder": "Select a category",
+        "hasVariants": "This product has multiple options, like different sizes or colors",
+        "price": "Price",
+        "sku": "SKU (Barcode)",
+        "quantity": "Initial Quantity",
+        "isActive": "Is Active",
+        "isActiveDesc": "Make this product available for sale",
+        "save": "Save Product",
+        "saving": "Saving..."
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "deleteConfirm": {
+        "title": "Delete Product",
+        "description": "Are you sure you want to delete this product? This action cannot be undone.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    },
+    "Locations": {
+      "title": "Locations",
+      "description": "Manage the physical locations where your stock is stored.",
+      "addLocation": "Add Location",
+      "editLocation": "Edit Location"
+    },
+    "Stock": {
+      "title": "Stock Levels",
+      "description": "Overview of your current stock across all locations.",
+      "adjustStock": "Adjust Stock"
+    },
+    "Movements": {
+      "title": "Stock Movements",
+      "description": "Ledger of all stock changes, receipts, and transfers."
     }
   },
   "Pos": {
