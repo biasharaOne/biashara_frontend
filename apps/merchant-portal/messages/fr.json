@@ -231,6 +231,30 @@
         "next": "Continuer",
         "back": "Retour",
         "finish": "Terminer l'Installation"
+      },
+      "headerTitle": "Configuration de l'Entreprise",
+      "headerSubtitle": "Assistant Biashara One",
+      "chat": {
+        "botWelcome": "Bienvenue sur Biashara One, {name} ! Je suis là pour vous aider à configurer votre boutique. Pour commencer, quel est le nom de votre entreprise ?",
+        "botContact": "Excellent nom ! Comment les clients peuvent-ils contacter {name} ? Veuillez fournir un numéro de téléphone et une adresse e-mail.",
+        "botLocation": "Parfait. Ensuite, où se trouve votre entreprise ?",
+        "botCurrency": "C'est noté. Enfin, quelle est votre devise principale pour les transactions ?",
+        "botComplete": "Merci ! Le profil de votre entreprise est complet."
+      },
+      "validation": {
+        "nameShort": "Le nom de l'entreprise est trop court",
+        "emailInvalid": "Email professionnel invalide",
+        "addressShort": "L'adresse est trop courte",
+        "currencyRequired": "Veuillez sélectionner une devise",
+        "phoneOrEmailRequired": "Un téléphone ou un e-mail est requis pour finaliser l'inscription"
+      },
+      "placeholders": {
+        "name": "Tapez le nom de votre entreprise...",
+        "phone": "Numéro de téléphone",
+        "email": "Email professionnel",
+        "address": "Entrez l'adresse complète...",
+        "currency": "Sélectionnez la devise principale",
+        "launch": "Lancer l'Entreprise"
       }
     },
     "forcePasswordChange": {
@@ -750,6 +774,7 @@
       "user": "Utilisateur",
       "role": "Rôle",
       "location": "Emplacement assigné",
+      "pin": "Code PIN POS",
       "status": "Statut",
       "actions": "Actions",
       "loading": "Chargement des employés...",
@@ -765,8 +790,15 @@
       "active": "Actif",
       "inactive": "Inactif"
     },
+    "pin": {
+      "set": "PIN Défini",
+      "notSet": "Aucun PIN"
+    },
     "actions": {
       "edit": "Modifier",
+      "assignPin": "Attribuer un code PIN",
+      "changePin": "Modifier le code PIN",
+      "myPin": "Mon code PIN POS",
       "activate": "Activer",
       "deactivate": "Désactiver",
       "delete": "Supprimer"
@@ -851,6 +883,66 @@
         "confirm": "Supprimer",
         "cancel": "Annuler"
       }
+    },
+    "Products": {
+      "title": "Produits & Catalogue",
+      "description": "Gérez vos produits, variantes et prix.",
+      "addProduct": "Ajouter un produit",
+      "editProduct": "Modifier le produit",
+      "searchPlaceholder": "Rechercher des produits...",
+      "table": {
+        "name": "Nom",
+        "category": "Catégorie",
+        "price": "Prix",
+        "stock": "Stock",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "form": {
+        "name": "Nom du produit",
+        "namePlaceholder": "ex: T-Shirt classique",
+        "description": "Description",
+        "descriptionPlaceholder": "Description détaillée du produit",
+        "category": "Catégorie",
+        "categoryPlaceholder": "Sélectionner une catégorie",
+        "hasVariants": "Ce produit a plusieurs options, comme des tailles ou des couleurs différentes",
+        "price": "Prix",
+        "sku": "SKU (Code-barres)",
+        "quantity": "Quantité initiale",
+        "isActive": "Est actif",
+        "isActiveDesc": "Rendre ce produit disponible à la vente",
+        "save": "Enregistrer le produit",
+        "saving": "Enregistrement..."
+      },
+      "status": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "actions": {
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      },
+      "deleteConfirm": {
+        "title": "Supprimer le produit",
+        "description": "Êtes-vous sûr de vouloir supprimer ce produit ? Cette action est irréversible.",
+        "confirm": "Supprimer",
+        "cancel": "Annuler"
+      }
+    },
+    "Locations": {
+      "title": "Emplacements",
+      "description": "Gérez les emplacements physiques où votre stock est stocké.",
+      "addLocation": "Ajouter un emplacement",
+      "editLocation": "Modifier l'emplacement"
+    },
+    "Stock": {
+      "title": "Niveaux de stock",
+      "description": "Aperçu de votre stock actuel sur tous les emplacements.",
+      "adjustStock": "Ajuster le stock"
+    },
+    "Movements": {
+      "title": "Mouvements de stock",
+      "description": "Registre de tous les changements de stock, réceptions et transferts."
     }
   },
   "Pos": {
