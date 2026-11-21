@@ -18,7 +18,7 @@ export function CashierPinModal() {
     unlockWithPin,
   } = useCashierAuthStore();
 
-  const [username, setUsername] = React.useState('cashier1');
+  const [username, setUsername] = React.useState('');
   const [pin, setPin] = React.useState('');
   const [localError, setLocalError] = React.useState<string | null>(null);
 
@@ -32,10 +32,9 @@ export function CashierPinModal() {
 
   const handleDigit = (digit: string) => {
     setLocalError(null);
-    if (pin.length < 6) {
+    if (pin.length < 4) {
       const nextPin = pin + digit;
       setPin(nextPin);
-      // Auto-submit on 4 digits if desired or allow up to 6
     }
   };
 
@@ -50,8 +49,8 @@ export function CashierPinModal() {
   };
 
   const handleSubmit = async () => {
-    if (pin.length < 4) {
-      setLocalError('Please enter at least 4 digits.');
+    if (pin.length !== 4) {
+      setLocalError('PIN must be exactly 4 digits.');
       return;
     }
 
@@ -82,7 +81,7 @@ export function CashierPinModal() {
           {isLocked ? 'Terminal Locked' : 'Cashier Authentication'}
         </h2>
         <p className="text-xs text-muted-foreground mt-1 max-w-xs">
-          Enter your 4–6 digit cashier security PIN to unlock the Biashara OfflineBox terminal.
+          Enter your 4-digit cashier security PIN to unlock the Biashara OfflineBox terminal.
         </p>
 
         {/* Username identifier (editable if not locked) */}
@@ -158,7 +157,7 @@ export function CashierPinModal() {
 
         {/* Submit Unlock CTA */}
         <Button
-          disabled={pin.length < 4 || isLoading}
+          disabled={pin.length !== 4 || isLoading}
           onClick={handleSubmit}
           className="w-full max-w-xs h-12 rounded-xl mt-6 bg-primary text-primary-foreground font-bold shadow-md hover:bg-primary/90 text-sm"
         >
