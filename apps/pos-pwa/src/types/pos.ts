@@ -78,10 +78,12 @@ export interface CashierUser {
   id: string;
   username: string;
   email?: string;
+  name?: string;
   full_name?: string;
   role: string;
-  store_id: string;
+  store_id?: string;
   store_name?: string;
+  has_pin?: boolean;
 }
 
 export type EdgeConnectionState = 'ONLINE_EDGE' | 'OFFLINE_LOCAL' | 'CLOUD_SYNCING' | 'DISCONNECTED';
