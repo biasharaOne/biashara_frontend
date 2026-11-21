@@ -12,6 +12,7 @@ interface CashierAuthState {
 
   // Actions
   loginWithPin: (identifier: string, pin: string) => Promise<boolean>;
+  loginWithPassword: (identifier: string, password: string) => Promise<boolean>;
   lockTerminal: () => void;
   unlockWithPin: (pin: string) => Promise<boolean>;
   logout: () => void;
@@ -49,12 +50,12 @@ export const useCashierAuthStore = create<CashierAuthState>((set, get) => ({
   loginWithPin: async (identifier: string, pin: string) => {
     set({ isLoading: true, error: null });
 
-    // Call backend endpoint: POST /api/v1/auth/cashier-login/
+    // Call backend endpoint: POST /api/v1/users/auth/cashier-login/
     const response = await edgeFetch<{
       access: string;
       refresh?: string;
-      user: CashierUser;
-    }>('auth/cashier-login/', {
+      user: any;
+    }>('users/auth/cashier-login/', {
       method: 'POST',
       body: JSON.stringify({ identifier, pin }),
     });
@@ -67,7 +68,68 @@ export const useCashierAuthStore = create<CashierAuthState>((set, get) => ({
       return false;
     }
 
-    const { access, user } = response.data;
+    const { access, user: rawUser } = response.data;
+    const user: CashierUser = {
+      id: rawUser.id,
+      username: rawUser.username,
+      email: rawUser.email,
+      name: rawUser.name,
+      full_name: rawUser.name || rawUser.username,
+      role: rawUser.role,
+      store_id: rawUser.tenant?.id || rawUser.store_id || '',
+      store_name: rawUser.tenant?.name || rawUser.store_name || 'Downtown Store',
+      has_pin: rawUser.has_pin,
+    };
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('biashara_pos_token', access);
+      localStorage.setItem('biashara_pos_auth', JSON.stringify({ user, token: access }));
+    }
+
+    set({
+      user,
+      token: access,
+      isAuthenticated: true,
+      isLocked: false,
+      isLoading: false,
+      error: null,
+    });
+    return true;
+  },
+
+  loginWithPassword: async (identifier: string, password: string) => {
+    set({ isLoading: true, error: null });
+
+    // Call backend endpoint: POST /api/v1/users/auth/cashier-login/
+    const response = await edgeFetch<{
+      access: string;
+      refresh?: string;
+      user: any;
+    }>('users/auth/cashier-login/', {
+      method: 'POST',
+      body: JSON.stringify({ identifier, password }),
+    });
+
+    if (response.error || !response.data) {
+      set({
+        isLoading: false,
+        error: response.error || 'Invalid identifier or password.',
+      });
+      return false;
+    }
+
+    const { access, user: rawUser } = response.data;
+    const user: CashierUser = {
+      id: rawUser.id,
+      username: rawUser.username,
+      email: rawUser.email,
+      name: rawUser.name,
+      full_name: rawUser.name || rawUser.username,
+      role: rawUser.role,
+      store_id: rawUser.tenant?.id || rawUser.store_id || '',
+      store_name: rawUser.tenant?.name || rawUser.store_name || 'Downtown Store',
+      has_pin: rawUser.has_pin,
+    };
 
     if (typeof window !== 'undefined') {
       localStorage.setItem('biashara_pos_token', access);
