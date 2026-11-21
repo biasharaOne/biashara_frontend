@@ -1,1 +1,165 @@
 @import "tailwindcss";
+@source "../../../../packages/ui/src";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Minimalist Cream & Navy Design Tokens */
+  --color-navy-950: #090E17;
+  --color-navy-900: #0F1A2C;
+  --color-navy-800: #15243B;
+  --color-navy-700: #1D3150;
+  --color-navy-600: #294269;
+  --color-navy-100: #EDF2F8;
+  --color-navy-50: #F4F7FB;
+
+  --color-cream-50: #FCFAF6;
+  --color-cream-100: #FAF7F2;
+  --color-cream-200: #F3EFE6;
+  --color-cream-300: #ECE6DA;
+  --color-cream-400: #DDD5C4;
+
+  --color-pos-success: #2A6F44;
+  --color-pos-warning: #B36800;
+}
+
+:root {
+  /* =========================================================================
+     Biashara One Minimalist Cream + Navy Palette
+     ========================================================================= */
+  /* Cream Canvas */
+  --background: hsl(40, 33%, 97%);        /* #FAF7F2 - Warm Linen Cream */
+  --foreground: hsl(218, 50%, 12%);       /* #0F1A2C - Deep Navy Ink */
+
+  /* Surface / Cards */
+  --card: hsl(40, 30%, 99%);              /* #FFFDF9 - Crisp Warm Ivory */
+  --card-foreground: hsl(218, 50%, 12%);  /* #0F1A2C */
+
+  --popover: hsl(40, 30%, 99%);
+  --popover-foreground: hsl(218, 50%, 12%);
+
+  /* Primary Deep Navy */
+  --primary: hsl(218, 55%, 15%);          /* #111E33 - Deep Heritage Navy */
+  --primary-foreground: hsl(40, 33%, 97%);/* #FAF7F2 - Warm Cream on Navy */
+
+  /* Secondary Sand */
+  --secondary: hsl(40, 20%, 92%);        /* #ECE8DF - Sand Cream */
+  --secondary-foreground: hsl(218, 50%, 15%);
+
+  /* Muted Elements */
+  --muted: hsl(40, 18%, 91%);            /* #EAE5DB - Muted Cream Stone */
+  --muted-foreground: hsl(218, 15%, 45%);/* #626D7C - Slate Navy */
+
+  /* Accent Highlight */
+  --accent: hsl(218, 35%, 93%);          /* #EDF1F7 - Pale Navy Wash */
+  --accent-foreground: hsl(218, 55%, 15%);
+
+  /* Destructive Actions */
+  --destructive: hsl(4, 75%, 55%);        /* #DF382B - Clean Terracotta */
+  --destructive-foreground: hsl(0, 0%, 100%);
+
+  /* Borders & Separation */
+  --border: hsl(40, 15%, 86%);           /* #DDD7CB - Subtle Oat Border */
+  --input: hsl(40, 15%, 86%);
+  --ring: hsl(218, 55%, 15%);            /* Navy Focus Ring */
+
+  --radius: 0.75rem;                     /* 12px Touch Targets */
+}
+
+.dark {
+  /* Midnight Navy Night-Shift Variant */
+  --background: hsl(218, 48%, 9%);        /* #0B131E - Deep Midnight Navy */
+  --foreground: hsl(40, 33%, 97%);
+
+  --card: hsl(218, 45%, 13%);            /* #111F30 - Elevated Dark Navy */
+  --card-foreground: hsl(40, 33%, 97%);
+
+  --popover: hsl(218, 45%, 13%);
+  --popover-foreground: hsl(40, 33%, 97%);
+
+  --primary: hsl(40, 35%, 90%);          /* #F3EFE6 - Warm Ivory Cream */
+  --primary-foreground: hsl(218, 48%, 12%);
+
+  --secondary: hsl(218, 35%, 18%);
+  --secondary-foreground: hsl(40, 33%, 97%);
+
+  --muted: hsl(218, 35%, 16%);
+  --muted-foreground: hsl(218, 20%, 65%);
+
+  --accent: hsl(218, 35%, 20%);
+  --accent-foreground: hsl(40, 33%, 97%);
+
+  --destructive: hsl(4, 70%, 50%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+
+  --border: hsl(218, 30%, 20%);
+  --input: hsl(218, 30%, 20%);
+  --ring: hsl(40, 35%, 90%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-accent selection:text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    touch-action: manipulation;
+  }
+}
+
+/* Custom Minimalist Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(40, 15%, 82%);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(218, 15%, 60%);
+}
+
+/* Print Styles for ESC/POS Thermal Printing */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
