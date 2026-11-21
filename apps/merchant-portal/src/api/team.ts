@@ -45,3 +45,14 @@ export const deleteStaffMember = async (id: string) => {
   const response = await api.delete(`users/${id}/`);
   return response.data;
 };
+
+export interface SetStaffPinPayload {
+  user_id?: string;
+  pin: string;
+  pin_confirm: string;
+}
+
+export const setStaffPin = async (payload: SetStaffPinPayload) => {
+  const response = await api.post('users/auth/set-pin/', payload);
+  return response.data;
+};
