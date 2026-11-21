@@ -5,11 +5,11 @@ import { usePosStore } from '@/store/usePosStore';
 import { useCashierAuthStore } from '@/store/useCashierAuthStore';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Lock, Maximize2, Minimize2, Radio, Server, Wifi, WifiOff } from 'lucide-react';
+import { Lock, LogOut, Maximize2, Minimize2, Radio, Server, Wifi, WifiOff } from 'lucide-react';
 
 export function PosHeader() {
   const { edgeState, setEdgeState } = usePosStore();
-  const { user, lockTerminal } = useCashierAuthStore();
+  const { user, lockTerminal, logout } = useCashierAuthStore();
   const [isFullscreen, setIsFullscreen] = React.useState(false);
 
   const toggleFullscreen = () => {
@@ -117,11 +117,22 @@ export function PosHeader() {
           variant="outline"
           size="sm"
           onClick={lockTerminal}
-          className="h-9 px-3 gap-1.5 text-muted-foreground hover:text-destructive hover:border-destructive/30"
+          className="h-9 px-3 gap-1.5 text-muted-foreground hover:text-amber-600 hover:border-amber-300"
           title="Lock Terminal"
         >
           <Lock className="h-4 w-4" />
           <span className="hidden sm:inline text-xs font-semibold">Lock</span>
+        </Button>
+
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={logout}
+          className="h-9 px-3 gap-1.5 text-muted-foreground hover:text-destructive hover:border-destructive/30"
+          title="Sign Out Cashier"
+        >
+          <LogOut className="h-4 w-4" />
+          <span className="hidden sm:inline text-xs font-semibold">Logout</span>
         </Button>
       </div>
     </header>
