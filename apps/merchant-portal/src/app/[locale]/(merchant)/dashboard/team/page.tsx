@@ -14,7 +14,8 @@ import { Badge } from '@/components/ui/badge';
 import { fetchStaffMembers, updateStaffMember, deleteStaffMember } from '@/api/team';
 import { AddStaffDialog } from '@/components/features/team/AddStaffDialog';
 import { EditStaffDialog } from '@/components/features/team/EditStaffDialog';
-import { UserCircle2, MoreHorizontal, ShieldOff, Trash2, CheckCircle2, Edit } from 'lucide-react';
+import { SetStaffPinDialog } from '@/components/features/team/SetStaffPinDialog';
+import { UserCircle2, MoreHorizontal, ShieldOff, Trash2, CheckCircle2, Edit, KeyRound } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ export default function TeamPage() {
   const queryClient = useQueryClient();
   const [userToDelete, setUserToDelete] = useState<any>(null);
   const [userToEdit, setUserToEdit] = useState<any>(null);
+  const [userForPin, setUserForPin] = useState<any | 'SELF' | null>(null);
 
   const { data, isLoading } = useQuery({
     queryKey: ['staff'],
@@ -86,7 +88,17 @@ export default function TeamPage() {
             {t('description')}
           </p>
         </div>
-        <AddStaffDialog onSuccess={() => queryClient.invalidateQueries({ queryKey: ['staff'] })} />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={() => setUserForPin('SELF')}
+            className="gap-2"
+          >
+            <KeyRound className="h-4 w-4" />
+            <span>{t('actions.myPin')}</span>
+          </Button>
+          <AddStaffDialog onSuccess={() => queryClient.invalidateQueries({ queryKey: ['staff'] })} />
+        </div>
       </div>
 
       <Card>
@@ -104,6 +116,7 @@ export default function TeamPage() {
                   <TableHead>{t('table.user')}</TableHead>
                   <TableHead>{t('table.role')}</TableHead>
                   <TableHead>{t('table.location')}</TableHead>
+                  <TableHead>{t('table.pin')}</TableHead>
                   <TableHead>{t('table.status')}</TableHead>
                   <TableHead className="text-right pr-6">{t('table.actions')}</TableHead>
                 </TableRow>
@@ -111,13 +124,13 @@ export default function TeamPage() {
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center h-24 text-muted-foreground">
                       {t('table.loading')}
                     </TableCell>
                   </TableRow>
                 ) : staff.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center h-24 text-muted-foreground">
                       {t('table.empty')}
                     </TableCell>
                   </TableRow>
@@ -150,6 +163,17 @@ export default function TeamPage() {
                         </div>
                       </TableCell>
                       <TableCell>
+                        {user.has_pin ? (
+                          <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20 text-xs font-medium">
+                            {t('pin.set')}
+                          </Badge>
+                        ) : (
+                          <Badge variant="outline" className="text-muted-foreground text-xs font-normal">
+                            {t('pin.notSet')}
+                          </Badge>
+                        )}
+                      </TableCell>
+                      <TableCell>
                         {user.is_active ? (
                           <Badge variant="secondary" className="bg-secondary text-secondary-foreground hover:bg-secondary/80">{t('status.active')}</Badge>
                         ) : (
@@ -168,6 +192,10 @@ export default function TeamPage() {
                             <DropdownMenuItem onClick={() => setUserToEdit(user)} className="cursor-pointer">
                               <Edit className="mr-2 h-4 w-4" />
                               <span>{t('actions.edit')}</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setUserForPin(user)} className="cursor-pointer">
+                              <KeyRound className="mr-2 h-4 w-4" />
+                              <span>{user.has_pin ? t('actions.changePin') : t('actions.assignPin')}</span>
                             </DropdownMenuItem>
                             {user.is_active ? (
                               <DropdownMenuItem onClick={() => toggleStatus(user)} className="text-amber-600 focus:text-amber-600 focus:bg-amber-50 cursor-pointer">
@@ -215,6 +243,13 @@ export default function TeamPage() {
         user={userToEdit}
         open={!!userToEdit}
         onOpenChange={(open) => !open && setUserToEdit(null)}
+        onSuccess={() => queryClient.invalidateQueries({ queryKey: ['staff'] })}
+      />
+
+      <SetStaffPinDialog
+        targetUser={userForPin}
+        open={!!userForPin}
+        onOpenChange={(open) => !open && setUserForPin(null)}
         onSuccess={() => queryClient.invalidateQueries({ queryKey: ['staff'] })}
       />
     </div>
