@@ -49,8 +49,8 @@ export function SetStaffPinDialog({
     const cleanPin = pin.trim();
     const cleanConfirm = pinConfirm.trim();
 
-    if (!/^\d{4,6}$/.test(cleanPin)) {
-      setError('PIN must be a 4 to 6 digit numeric code.');
+    if (!/^\d{4}$/.test(cleanPin)) {
+      setError('PIN must be exactly 4 digits.');
       return;
     }
 
@@ -98,8 +98,8 @@ export function SetStaffPinDialog({
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground mt-1 max-w-[280px]">
             {isSelf
-              ? 'Assign or change your personal 4–6 digit PIN for fast terminal access.'
-              : `Assign a 4–6 digit numeric PIN for ${targetUser?.name || targetUser?.username} to unlock POS terminals.`}
+              ? 'Assign or change your personal 4-digit PIN for fast terminal access.'
+              : `Assign a 4-digit numeric PIN for ${targetUser?.name || targetUser?.username} to unlock POS terminals.`}
           </DialogDescription>
         </DialogHeader>
 
@@ -112,7 +112,7 @@ export function SetStaffPinDialog({
 
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
-              New 4–6 Digit PIN
+              New 4-Digit PIN
             </label>
             <div className="relative">
               <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
@@ -120,8 +120,8 @@ export function SetStaffPinDialog({
                 type="password"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                maxLength={6}
-                placeholder="e.g. 1234"
+                maxLength={4}
+                placeholder="••••"
                 value={pin}
                 onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
                 className="pl-9 h-11 rounded-xl font-mono text-center tracking-widest text-base"
@@ -129,7 +129,7 @@ export function SetStaffPinDialog({
                 required
               />
             </div>
-            <p className="text-[11px] text-muted-foreground">Numbers only (4 to 6 digits).</p>
+            <p className="text-[11px] text-muted-foreground">Numbers only (exactly 4 digits).</p>
           </div>
 
           <div className="space-y-1.5">
@@ -142,8 +142,8 @@ export function SetStaffPinDialog({
                 type="password"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                maxLength={6}
-                placeholder="Confirm digits"
+                maxLength={4}
+                placeholder="••••"
                 value={pinConfirm}
                 onChange={(e) => setPinConfirm(e.target.value.replace(/\D/g, ''))}
                 className="pl-9 h-11 rounded-xl font-mono text-center tracking-widest text-base"
@@ -163,7 +163,7 @@ export function SetStaffPinDialog({
             </Button>
             <Button
               type="submit"
-              disabled={isLoading || pin.length < 4 || pin !== pinConfirm}
+              disabled={isLoading || pin.length !== 4 || pin !== pinConfirm}
               className="rounded-xl h-11 px-6 font-bold"
             >
               {isLoading ? 'Saving PIN...' : 'Save PIN'}
