@@ -3,7 +3,11 @@
  * Targets local Caddy reverse proxy at /api/v1/ or configured host
  */
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+const BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname === 'localhost'
+    ? 'http://localhost:8000/api/v1'
+    : '/api/v1');
 
 export interface ApiResponse<T> {
   data?: T;
@@ -40,7 +44,13 @@ export async function edgeFetch<T>(
     const data = isJson ? await res.json() : null;
 
     if (!res.ok) {
-      const errorMessage = data?.detail || data?.message || `HTTP error ${res.status}`;
+      const errorMessage =
+        data?.details?.detail?.[0] ||
+        data?.details?.pin?.[0] ||
+        data?.details?.password?.[0] ||
+        (Array.isArray(data?.detail) ? data?.detail[0] : data?.detail) ||
+        data?.message ||
+        `HTTP error ${res.status}`;
       return { status: res.status, error: errorMessage };
     }
 
