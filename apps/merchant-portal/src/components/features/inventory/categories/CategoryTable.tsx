@@ -2,13 +2,17 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { ColumnDef } from '@tanstack/react-table';
 import { Category } from '@/api/inventory/categories';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Checkbox } from '@/components/ui/checkbox';
+import { DataTable } from '@/components/ui/data-table';
+import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import { useDeleteCategory } from '@/hooks/useCategories';
+import { useMemo, useCallback } from 'react';
 
 interface CategoryTableProps {
   categories: Category[];
@@ -19,84 +23,140 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   const t = useTranslations('Inventory.Categories');
   const deleteCategory = useDeleteCategory();
 
-  const handleDelete = (id: number) => {
+  const handleDelete = useCallback((id: number) => {
     if (window.confirm(t('deleteConfirm.description'))) {
       deleteCategory.mutate(id);
     }
-  };
+  }, [deleteCategory, t]);
 
-  const getParentName = (parentId: number | null) => {
+  const getParentName = useCallback((parentId: number | null) => {
     if (!parentId) return '-';
     const parent = categories.find((c) => c.id === parentId);
     return parent ? parent.name : '-';
-  };
+  }, [categories]);
 
-  if (!categories.length) {
-    return (
-      <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-border/60 bg-muted/10">
-        <p className="text-xs text-muted-foreground">{t('searchPlaceholder')}</p>
-      </div>
-    );
-  }
+  const columns = useMemo<ColumnDef<Category>[]>(() => [
+    {
+      id: 'select',
+      header: ({ table }) => (
+        <Checkbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && 'indeterminate')
+          }
+          onCheckedChange={(value: boolean) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+          className="translate-y-[2px]"
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(value: boolean) => row.toggleSelected(!!value)}
+          aria-label="Select row"
+          className="translate-y-[2px]"
+        />
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      accessorKey: 'name',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.name')} />
+      ),
+      cell: ({ row }) => {
+        const category = row.original;
+        return (
+          <div className="font-medium whitespace-nowrap">
+            {category.name}
+            <span className="block sm:hidden text-[11px] text-muted-foreground mt-0.5">{category.slug}</span>
+          </div>
+        );
+      },
+    },
+    {
+      accessorKey: 'slug',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.slug')} />
+      ),
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs whitespace-nowrap">
+          {row.getValue('slug')}
+        </span>
+      ),
+    },
+    {
+      id: 'parent',
+      accessorFn: (row) => getParentName(row.parent),
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.parent')} />
+      ),
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs whitespace-nowrap">
+          {row.getValue('parent')}
+        </span>
+      ),
+    },
+    {
+      accessorKey: 'is_active',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.status')} />
+      ),
+      cell: ({ row }) => {
+        const isActive = row.getValue('is_active') as boolean;
+        return (
+          <StatusBadge
+            status={isActive ? 'active' : 'suspended'}
+            label={isActive ? t('status.active') : t('status.inactive')}
+          />
+        );
+      },
+    },
+    {
+      id: 'actions',
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row }) => {
+        const category = row.original;
+        return (
+          <div className="text-right">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="h-8 w-8 p-0">
+                  <span className="sr-only">Open menu</span>
+                  <MoreHorizontal className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => onEdit(category)} className="cursor-pointer">
+                  <Edit className="mr-2 size-4" />
+                  {t('actions.edit')}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
+                  onClick={() => handleDelete(category.id)}
+                  disabled={deleteCategory.isPending}
+                >
+                  <Trash2 className="mr-2 size-4" />
+                  {t('actions.delete')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        );
+      },
+    },
+  ], [t, getParentName, handleDelete, onEdit, deleteCategory.isPending]);
 
   return (
-    <div className="rounded-lg border border-border/60 bg-card shadow-none overflow-hidden">
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader className="bg-muted/50">
-            <TableRow>
-              <TableHead>{t('table.name')}</TableHead>
-              <TableHead className="hidden sm:table-cell">{t('table.slug')}</TableHead>
-              <TableHead className="hidden md:table-cell">{t('table.parent')}</TableHead>
-              <TableHead>{t('table.status')}</TableHead>
-              <TableHead className="w-[80px] text-right">{t('table.actions')}</TableHead>
-            </TableRow>
-          </TableHeader>
-        <TableBody>
-          {categories.map((category) => (
-            <TableRow key={category.id} className="group hover:bg-muted/30">
-              <TableCell className="font-medium whitespace-nowrap">
-                {category.name}
-                {/* On mobile, show the slug under the name */}
-                <span className="block sm:hidden text-xs text-muted-foreground mt-1">{category.slug}</span>
-              </TableCell>
-              <TableCell className="hidden sm:table-cell text-muted-foreground whitespace-nowrap">{category.slug}</TableCell>
-              <TableCell className="hidden md:table-cell text-muted-foreground whitespace-nowrap">{getParentName(category.parent)}</TableCell>
-              <TableCell className="whitespace-nowrap">
-                <StatusBadge 
-                  status={category.is_active ? 'active' : 'suspended'} 
-                  label={category.is_active ? t('status.active') : t('status.inactive')} 
-                />
-              </TableCell>
-              <TableCell className="text-right">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="sr-only">Open menu</span>
-                      <MoreHorizontal className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem onClick={() => onEdit(category)}>
-                      <Edit className="mr-2 h-4 w-4" />
-                      {t('actions.edit')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem 
-                      className="text-red-600 focus:text-red-600" 
-                      onClick={() => handleDelete(category.id)}
-                      disabled={deleteCategory.isPending}
-                    >
-                      <Trash2 className="mr-2 h-4 w-4" />
-                      {t('actions.delete')}
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-        </Table>
-      </div>
-    </div>
+    <DataTable
+      columns={columns}
+      data={categories}
+      searchKey="name"
+      searchPlaceholder={t('searchPlaceholder') || "Filter categories..."}
+      onRowClick={(cat: Category) => onEdit(cat)}
+      emptyMessage={t('searchPlaceholder') || "No categories found."}
+    />
   );
 }
