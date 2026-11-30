@@ -10,37 +10,31 @@ type StatusVariant = 'active' | 'suspended' | 'deleted' | 'pending' | 'trialing'
 
 const STATUS_CONFIG: Record<
   StatusVariant,
-  { label: string; className: string }
+  { label: string; dotColor: string }
 > = {
   active: {
     label: 'Active',
-    className:
-      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800',
+    dotColor: 'bg-emerald-500',
   },
   suspended: {
     label: 'Suspended',
-    className:
-      'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/30 dark:text-orange-400 dark:border-orange-800',
+    dotColor: 'bg-amber-500',
   },
   deleted: {
     label: 'Deleted',
-    className:
-      'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800',
+    dotColor: 'bg-destructive',
   },
   pending: {
     label: 'Pending',
-    className:
-      'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/30 dark:text-blue-400 dark:border-blue-800',
+    dotColor: 'bg-blue-500',
   },
   trialing: {
     label: 'Trialing',
-    className:
-      'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/30 dark:text-purple-400 dark:border-purple-800',
+    dotColor: 'bg-purple-500',
   },
   past_due: {
     label: 'Past Due',
-    className:
-      'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800',
+    dotColor: 'bg-destructive',
   },
 };
 
@@ -51,31 +45,23 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, className, label }: StatusBadgeProps) {
-  const key = status.toLowerCase().replace(/ /g, '_') as StatusVariant;
+  const key = (status || '').toLowerCase().replace(/ /g, '_') as StatusVariant;
   const config = STATUS_CONFIG[key];
-
-  if (!config) {
-    return (
-      <Badge
-        variant="outline"
-        className={cn('text-[10px] font-semibold uppercase tracking-wide', className)}
-      >
-        {label || status}
-      </Badge>
-    );
-  }
+  const displayLabel = label || (config ? config.label : status);
+  const dotColor = config ? config.dotColor : 'bg-muted-foreground/40';
+  const isPositive = key === 'active';
 
   return (
-    <Badge
-      variant="outline"
+    <div
       className={cn(
-        'text-[10px] font-semibold uppercase tracking-wide border',
-        config.className,
-        className,
+        'inline-flex items-center gap-1.5 text-xs font-normal',
+        isPositive ? 'text-foreground' : 'text-muted-foreground',
+        className
       )}
     >
-      {label || config.label}
-    </Badge>
+      <span className={cn('size-1.5 rounded-full shrink-0', dotColor)} />
+      <span>{displayLabel}</span>
+    </div>
   );
 }
 
@@ -85,7 +71,7 @@ type PlanTier = 'free' | 'basic' | 'pro' | 'premium' | 'enterprise';
 
 const PLAN_CONFIG: Record<PlanTier, { className: string }> = {
   free: {
-    className: 'bg-muted text-muted-foreground border-border',
+    className: 'bg-muted/50 text-muted-foreground border-border/60',
   },
   basic: {
     className: 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950/30 dark:text-slate-400 dark:border-slate-700',
@@ -111,7 +97,7 @@ export function PlanBadge({ plan, className }: PlanBadgeProps) {
     return (
       <Badge
         variant="outline"
-        className={cn('text-[10px] font-semibold uppercase tracking-wide bg-muted text-muted-foreground border-border', className)}
+        className={cn('text-xs font-normal rounded-md bg-muted/50 text-muted-foreground border-border/60', className)}
       >
         Free
       </Badge>
@@ -129,8 +115,8 @@ export function PlanBadge({ plan, className }: PlanBadgeProps) {
     <Badge
       variant="outline"
       className={cn(
-        'text-[10px] font-semibold uppercase tracking-wide border',
-        config ? config.className : 'bg-muted text-muted-foreground border-border',
+        'text-xs font-normal rounded-md border',
+        config ? config.className : 'bg-muted/50 text-muted-foreground border-border/60',
         className,
       )}
     >
