@@ -41,6 +41,7 @@ import {
   useUploadProductImage,
 } from '@/hooks/useProducts';
 import { useCategories } from '@/hooks/useCategories';
+import { useTenantSettings } from '@/hooks/useTenantSettings';
 import { generateBarcode } from '@/lib/barcode';
 import { ProductImageUpload } from './ProductImageUpload';
 
@@ -50,11 +51,15 @@ interface ProductDialogProps {
   product?: Product | null;
 }
 
+const STANDARD_UNITS = ['Pcs', 'Kg', 'L', 'Box', 'Bottle', 'Pack', 'Sachet', 'M'];
+
 const productFormSchema = z.object({
   barcode: z.string().min(1, 'Barcode or SKU is required'),
   name: z.string().min(2, 'Product Name must be at least 2 characters'),
   price: z.coerce.number().min(0, 'Selling Price must be 0 or greater'),
+  price_currency: z.string().min(2).default('CDF'),
   stock_quantity: z.coerce.number().min(0, 'Stock must be 0 or greater').default(0),
+  unit_of_measure: z.string().default('Pcs'),
   category: z.number().nullable().optional(),
   is_active: z.boolean().default(true),
 
@@ -71,6 +76,14 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
   const updateProduct = useUpdateProduct();
   const uploadProductImage = useUploadProductImage();
   const { data: categories = [] } = useCategories();
+  const { tenantDetails } = useTenantSettings();
+
+  // Currencies: base currency defaults gracefully to CDF
+  const baseCurrency = tenantDetails?.base_currency || 'CDF';
+  const exchangeRateCurrencies = Object.keys(tenantDetails?.settings?.exchange_rates || {});
+  const availableCurrencies = Array.from(
+    new Set([baseCurrency, ...exchangeRateCurrencies, 'CDF', 'USD'])
+  ).filter(Boolean);
 
   const [pendingImages, setPendingImages] = React.useState<File[]>([]);
   const [showAdvanced, setShowAdvanced] = React.useState(false);
@@ -85,7 +98,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
       barcode: '',
       name: '',
       price: 0,
+      price_currency: baseCurrency,
       stock_quantity: 0,
+      unit_of_measure: 'Pcs',
       category: null,
       is_active: true,
       cost_price: 0,
@@ -117,7 +132,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         barcode: firstVariant?.barcode || firstVariant?.sku || '',
         name: product.name,
         price: firstVariant?.price ? Number(firstVariant.price) : 0,
+        price_currency: (firstVariant as any)?.price_currency || baseCurrency,
         stock_quantity: firstVariant?.stock_quantity ?? 0,
+        unit_of_measure: firstVariant?.unit_of_measure || 'Pcs',
         category: product.category ?? null,
         is_active: product.is_active ?? true,
         cost_price: firstVariant?.cost_price ? Number(firstVariant.cost_price) : 0,
@@ -128,7 +145,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         barcode: '',
         name: '',
         price: 0,
+        price_currency: baseCurrency,
         stock_quantity: 0,
+        unit_of_measure: 'Pcs',
         category: null,
         is_active: true,
         cost_price: 0,
@@ -136,12 +155,11 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
       });
     }
     setPendingImages([]);
-  }, [product, open, form]);
+  }, [product, open, form, baseCurrency]);
 
   const handleGenerateBarcode = () => {
     const code = generateBarcode();
     form.setValue('barcode', code, { shouldValidate: true, shouldDirty: true });
-    // Advance focus to name field
     nameInputRef.current?.focus();
   };
 
@@ -156,6 +174,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
   const onSubmit = async (values: ProductFormValues) => {
     try {
       const code = values.barcode.trim();
+      const unit = values.unit_of_measure?.trim() || 'Pcs';
+      const currency = values.price_currency?.trim() || baseCurrency;
+
       const variantsData: Partial<VariantFormData>[] = [
         {
           id: product?.variants?.[0]?.id,
@@ -163,8 +184,12 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
           barcode: code,
           price: values.price,
           stock_quantity: values.stock_quantity,
+          unit_of_measure: unit,
           cost_price: values.cost_price || null,
-          attributes: {},
+          attributes: {
+            currency,
+            unit,
+          },
         },
       ];
 
@@ -215,7 +240,7 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground mt-0.5">
             {isEditing
-              ? 'Update barcode, price, stock, and catalog details.'
+              ? 'Update barcode, price, stock, currency, and unit details.'
               : 'Scan barcode or auto-generate code to add product immediately.'}
           </DialogDescription>
         </DialogHeader>
@@ -249,18 +274,16 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                       </Button>
                     </div>
                     <FormControl>
-                      <div className="relative">
-                        <Input
-                          {...field}
-                          ref={(e) => {
-                            field.ref(e);
-                            (barcodeInputRef as any).current = e;
-                          }}
-                          onKeyDown={handleBarcodeKeyDown}
-                          placeholder="Scan with barcode gun or click Generate"
-                          className="h-8.5 text-xs font-mono rounded-md pr-9"
-                        />
-                      </div>
+                      <Input
+                        {...field}
+                        ref={(e) => {
+                          field.ref(e);
+                          (barcodeInputRef as any).current = e;
+                        }}
+                        onKeyDown={handleBarcodeKeyDown}
+                        placeholder="Scan with barcode gun or click Generate"
+                        className="h-8.5 text-xs font-mono rounded-md"
+                      />
                     </FormControl>
                     <FormDescription className="text-[11px] text-muted-foreground">
                       Point a hardware barcode scanner here or click Generate for local goods.
@@ -293,49 +316,98 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                 )}
               />
 
-              {/* 3. Price & Initial Stock (Side by Side) */}
-              <div className="grid grid-cols-2 gap-3">
-                <FormField
-                  control={form.control}
-                  name="price"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs font-medium">Selling Price</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          min="0"
-                          placeholder="0.00"
-                          className="h-8.5 text-xs rounded-md"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[11px]" />
-                    </FormItem>
-                  )}
-                />
+              {/* 3. Price with Currency & Initial Stock with Editable Unit */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Price + Currency Addon */}
+                <div className="space-y-1.5">
+                  <FormLabel className="text-xs font-medium">Selling Price</FormLabel>
+                  <div className="flex rounded-md shadow-xs">
+                    <FormField
+                      control={form.control}
+                      name="price"
+                      render={({ field }) => (
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            placeholder="0.00"
+                            className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10"
+                            {...field}
+                          />
+                        </FormControl>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="price_currency"
+                      render={({ field }) => (
+                        <Select
+                          onValueChange={field.onChange}
+                          value={field.value || baseCurrency}
+                        >
+                          <FormControl>
+                            <SelectTrigger className="h-8.5 w-[92px] text-xs font-semibold rounded-l-none bg-muted/30 shrink-0">
+                              <SelectValue />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="rounded-md">
+                            {availableCurrencies.map((c) => (
+                              <SelectItem key={c} value={c} className="text-xs font-medium">
+                                {c}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </div>
+                  <FormMessage className="text-[11px]" />
+                </div>
 
-                <FormField
-                  control={form.control}
-                  name="stock_quantity"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs font-medium">Initial Stock Quantity</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="number"
-                          step="1"
-                          min="0"
-                          placeholder="0"
-                          className="h-8.5 text-xs rounded-md"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[11px]" />
-                    </FormItem>
-                  )}
-                />
+                {/* Stock + Unit of Measure Datalist */}
+                <div className="space-y-1.5">
+                  <FormLabel className="text-xs font-medium">Initial Stock &amp; Unit</FormLabel>
+                  <div className="flex rounded-md shadow-xs">
+                    <FormField
+                      control={form.control}
+                      name="stock_quantity"
+                      render={({ field }) => (
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="1"
+                            min="0"
+                            placeholder="0"
+                            className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10"
+                            {...field}
+                          />
+                        </FormControl>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="unit_of_measure"
+                      render={({ field }) => (
+                        <div className="relative shrink-0 w-[105px]">
+                          <Input
+                            list="units-datalist"
+                            placeholder="Unit (Pcs)"
+                            value={field.value}
+                            onChange={(e) => field.onChange(e.target.value)}
+                            className="h-8.5 text-xs rounded-l-none bg-muted/30 font-medium"
+                          />
+                          <datalist id="units-datalist">
+                            {STANDARD_UNITS.map((u) => (
+                              <option key={u} value={u} />
+                            ))}
+                          </datalist>
+                        </div>
+                      )}
+                    />
+                  </div>
+                  <FormMessage className="text-[11px]" />
+                </div>
               </div>
 
               {/* 4. Category (100% Optional) & Active Status */}
