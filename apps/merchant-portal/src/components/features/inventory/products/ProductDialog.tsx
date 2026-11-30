@@ -23,6 +23,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -320,7 +321,7 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Price + Currency Addon */}
                 <div className="space-y-1.5">
-                  <FormLabel className="text-xs font-medium">Selling Price</FormLabel>
+                  <Label className="text-xs font-medium text-foreground">Selling Price</Label>
                   <div className="flex rounded-md shadow-xs">
                     <FormField
                       control={form.control}
@@ -362,12 +363,14 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                       )}
                     />
                   </div>
-                  <FormMessage className="text-[11px]" />
+                  {form.formState.errors.price && (
+                    <p className="text-[11px] text-destructive">{form.formState.errors.price.message}</p>
+                  )}
                 </div>
 
                 {/* Stock + Unit of Measure Datalist */}
                 <div className="space-y-1.5">
-                  <FormLabel className="text-xs font-medium">Initial Stock &amp; Unit</FormLabel>
+                  <Label className="text-xs font-medium text-foreground">Initial Stock &amp; Unit</Label>
                   <div className="flex rounded-md shadow-xs">
                     <FormField
                       control={form.control}
@@ -406,7 +409,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                       )}
                     />
                   </div>
-                  <FormMessage className="text-[11px]" />
+                  {form.formState.errors.stock_quantity && (
+                    <p className="text-[11px] text-destructive">{form.formState.errors.stock_quantity.message}</p>
+                  )}
                 </div>
               </div>
 
