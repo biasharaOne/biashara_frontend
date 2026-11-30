@@ -156,12 +156,9 @@ export default function TeamPage() {
         const role = row.getValue('role') as string;
         const isManager = role === 'STAFF_MANAGER' || role === 'staff_manager';
         return (
-          <Badge
-            variant="outline"
-            className={isManager ? 'bg-secondary text-secondary-foreground text-xs font-normal' : 'text-muted-foreground text-xs font-normal'}
-          >
+          <span className="text-xs text-muted-foreground">
             {isManager ? t('roles.manager') : t('roles.cashier')}
-          </Badge>
+          </span>
         );
       },
     },
@@ -174,17 +171,11 @@ export default function TeamPage() {
       cell: ({ row }) => {
         const warehouses = row.original.assigned_warehouses;
         return (
-          <div className="flex flex-wrap gap-1">
-            {warehouses?.length > 0 ? (
-              warehouses.map((w: any) => (
-                <Badge key={w.id} variant="outline" className="text-xs font-normal">
-                  {w.name}
-                </Badge>
-              ))
-            ) : (
-              <span className="text-muted-foreground text-xs">-</span>
-            )}
-          </div>
+          <span className="text-xs text-muted-foreground">
+            {warehouses?.length > 0
+              ? warehouses.map((w: any) => w.name).join(', ')
+              : '-'}
+          </span>
         );
       },
     },
@@ -196,13 +187,15 @@ export default function TeamPage() {
       cell: ({ row }) => {
         const hasPin = row.getValue('has_pin') as boolean;
         return hasPin ? (
-          <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20 text-xs font-medium">
-            {t('pin.set')}
-          </Badge>
+          <div className="inline-flex items-center gap-1.5 text-xs text-foreground font-normal">
+            <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
+            <span>{t('pin.set')}</span>
+          </div>
         ) : (
-          <Badge variant="outline" className="text-muted-foreground text-xs font-normal">
-            {t('pin.notSet')}
-          </Badge>
+          <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-normal">
+            <span className="size-1.5 rounded-full bg-muted-foreground/30 shrink-0" />
+            <span>{t('pin.notSet')}</span>
+          </div>
         );
       },
     },
@@ -213,14 +206,17 @@ export default function TeamPage() {
       ),
       cell: ({ row }) => {
         const isActive = row.getValue('is_active') as boolean;
-        return isActive ? (
-          <Badge variant="secondary" className="bg-secondary text-secondary-foreground text-xs font-normal">
-            {t('status.active')}
-          </Badge>
-        ) : (
-          <Badge variant="outline" className="text-muted-foreground text-xs font-normal">
-            {t('status.inactive')}
-          </Badge>
+        return (
+          <div className="inline-flex items-center gap-1.5 text-xs font-normal">
+            <span
+              className={`size-1.5 rounded-full shrink-0 ${
+                isActive ? 'bg-emerald-500' : 'bg-muted-foreground/30'
+              }`}
+            />
+            <span className={isActive ? 'text-foreground' : 'text-muted-foreground'}>
+              {isActive ? t('status.active') : t('status.inactive')}
+            </span>
+          </div>
         );
       },
     },
