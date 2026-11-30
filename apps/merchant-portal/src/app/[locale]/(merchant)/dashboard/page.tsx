@@ -1,6 +1,5 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
   TrendingUp, 
@@ -8,10 +7,8 @@ import {
   Package, 
   ShoppingCart, 
   ArrowUpRight, 
-  ArrowDownRight,
-  Activity
+  ArrowDownRight 
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const stats = [
@@ -46,108 +43,91 @@ const stats = [
 ];
 
 export default function DashboardPage() {
-  const t = useTranslations('hero');
-
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
+      {/* Minimalist Vercel-style page header */}
       <div className="flex items-center justify-between">
-        <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/50 bg-clip-text text-transparent">
-            Business Overview
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
+            Overview
           </h1>
-          <p className="text-muted-foreground text-sm font-medium">
-            Real-time analytics and performance metrics for your ecosystem.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 rounded-full border border-border/50 bg-secondary/30 px-4 py-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
-          <Activity className="size-3 text-foreground animate-pulse" />
-          System Health: Optimal
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat, i) => (
-          <motion.div
-            key={stat.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-          >
-            <Card className="group relative overflow-hidden border-0 bg-card backdrop-blur-sm transition-all hover:shadow-lg rounded-3xl ring-1 ring-border">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">
-                  {stat.title}
-                </CardTitle>
-                <div className="flex size-8 items-center justify-center rounded-xl bg-secondary/50 text-foreground/70 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <stat.icon className="size-4" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</div>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className={cn(
-                    "flex items-center gap-0.5 text-[10px] font-bold rounded-full px-1.5 py-0.5",
-                    stat.trend === 'up' ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
-                  )}>
-                    {stat.trend === 'up' ? <ArrowUpRight className="size-2.5" /> : <ArrowDownRight className="size-2.5" />}
-                    {stat.change}
-                  </span>
-                  <span className="text-[10px] font-medium text-muted-foreground">vs last month</span>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+      {/* 4 Stat Cards */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <Card key={stat.title} className="rounded-lg border border-border/60 bg-card p-4 shadow-none">
+            <CardHeader className="flex flex-row items-center justify-between p-0 pb-2">
+              <CardTitle className="text-xs font-medium text-muted-foreground">
+                {stat.title}
+              </CardTitle>
+              <stat.icon className="size-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="text-2xl font-semibold tracking-tight text-foreground">{stat.value}</div>
+              <div className="flex items-center gap-1.5 mt-1">
+                <span className={cn(
+                  "flex items-center gap-0.5 text-[11px] font-medium",
+                  stat.trend === 'up' ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                )}>
+                  {stat.trend === 'up' ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
+                  {stat.change}
+                </span>
+                <span className="text-[11px] text-muted-foreground">vs last month</span>
+              </div>
+            </CardContent>
+          </Card>
         ))}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 border-0 bg-card backdrop-blur-sm rounded-[2.5rem] ring-1 ring-border shadow-lg overflow-hidden">
-          <CardHeader className="flex flex-row items-center justify-between p-8 border-b border-border/50">
-            <div className="space-y-1">
-              <CardTitle className="text-sm font-bold uppercase tracking-widest">Revenue Analytics</CardTitle>
-              <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">January - June 2026</p>
+      {/* Charts & Activity */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="col-span-4 rounded-lg border border-border/60 bg-card shadow-none">
+          <CardHeader className="flex flex-row items-center justify-between px-4 py-3 border-b border-border/40">
+            <div>
+              <CardTitle className="text-xs font-medium text-foreground">Revenue Analytics</CardTitle>
+              <p className="text-[11px] text-muted-foreground mt-0.5">January – June 2026</p>
             </div>
           </CardHeader>
-          <CardContent className="h-[350px] flex items-center justify-center p-8">
-            <div className="grid grid-cols-6 items-end gap-3 w-full h-[200px]">
+          <CardContent className="h-[280px] flex items-center justify-center p-4">
+            <div className="grid grid-cols-6 items-end gap-3 w-full h-[180px]">
               {[60, 80, 40, 95, 70, 85].map((h, i) => (
-                <motion.div 
+                <div 
                   key={i}
-                  initial={{ height: 0 }}
-                  animate={{ height: `${h}%` }}
-                  transition={{ delay: i * 0.1 + 0.5, duration: 1 }}
-                  className="relative group w-full bg-secondary rounded-2xl overflow-hidden hover:bg-primary/10 transition-colors"
+                  className="relative group w-full bg-muted/40 rounded-md overflow-hidden hover:bg-primary/20 transition-colors"
+                  style={{ height: `${h}%` }}
                 >
-                  <motion.div 
-                    className="absolute bottom-0 w-full bg-muted group-hover:bg-primary/40 rounded-t-2xl" 
-                    style={{ height: '30%' }}
+                  <div 
+                    className="absolute bottom-0 w-full bg-primary/60 group-hover:bg-primary rounded-b-md" 
+                    style={{ height: '35%' }}
                   />
-                </motion.div>
+                </div>
               ))}
             </div>
           </CardContent>
         </Card>
 
-        <Card className="col-span-3 border-0 bg-card backdrop-blur-sm rounded-[2.5rem] ring-1 ring-border shadow-lg overflow-hidden">
-          <CardHeader className="p-8 border-b border-border/50">
-            <CardTitle className="text-sm font-bold uppercase tracking-widest">Recent Activity</CardTitle>
+        <Card className="col-span-3 rounded-lg border border-border/60 bg-card shadow-none">
+          <CardHeader className="px-4 py-3 border-b border-border/40">
+            <CardTitle className="text-xs font-medium text-foreground">Recent Activity</CardTitle>
           </CardHeader>
-          <CardContent className="p-8 space-y-6">
+          <CardContent className="p-4 space-y-4">
             {[
               { user: 'Sarah K.', action: 'created product "Silk Scarf"', time: '2m ago' },
               { user: 'James M.', action: 'processed order #4235', time: '15m ago' },
               { user: 'System', action: 'daily backup completed', time: '1h ago' },
               { user: 'Emma L.', action: 'registered as staff', time: '3h ago' },
-            ].map((activity, i) => (
-              <div key={activity.time} className="flex gap-4 items-start">
-                <div className="size-8 rounded-xl bg-secondary/50 flex items-center justify-center text-[10px] font-bold">
+            ].map((activity) => (
+              <div key={activity.time} className="flex gap-3 items-center">
+                <div className="size-6 rounded bg-muted/60 flex items-center justify-center text-[10px] font-semibold text-foreground shrink-0">
                   {activity.user.charAt(0)}
                 </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-xs font-bold text-foreground">{activity.user}</span>
-                  <span className="text-[11px] text-muted-foreground font-medium">{activity.action}</span>
-                  <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-tighter mt-1">{activity.time}</span>
+                <div className="flex flex-col min-w-0 flex-1">
+                  <span className="text-xs font-medium text-foreground truncate">{activity.user}</span>
+                  <span className="text-[11px] text-muted-foreground truncate">{activity.action}</span>
                 </div>
+                <span className="text-[10px] text-muted-foreground shrink-0">{activity.time}</span>
               </div>
             ))}
           </CardContent>
