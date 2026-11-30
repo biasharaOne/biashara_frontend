@@ -16,8 +16,10 @@ export interface ProductVariant {
   sku: string;
   barcode: string;
   price: string | number;
+  price_currency?: string;
   compare_at_price?: string | number | null;
   cost_price?: string | number | null;
+  cost_price_currency?: string;
   stock_quantity: number;
   low_stock_threshold: number;
   unit_of_measure: string;
@@ -55,8 +57,10 @@ export interface VariantFormData {
   sku: string;
   barcode?: string;
   price: number | string;
+  price_currency?: string;
   compare_at_price?: number | string | null;
   cost_price?: number | string | null;
+  cost_price_currency?: string;
   stock_quantity?: number;
   low_stock_threshold?: number;
   unit_of_measure?: string;
