@@ -2,13 +2,17 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { ColumnDef } from '@tanstack/react-table';
 import { Product } from '@/api/inventory/products';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Checkbox } from '@/components/ui/checkbox';
+import { DataTable } from '@/components/ui/data-table';
+import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { MoreHorizontal, Edit, Trash2, Package } from 'lucide-react';
 import { useDeleteProduct } from '@/hooks/useProducts';
+import { useMemo, useCallback } from 'react';
 
 interface ProductListProps {
   products: Product[];
@@ -19,111 +23,165 @@ export function ProductList({ products, onEdit }: ProductListProps) {
   const t = useTranslations('Inventory.Products');
   const deleteProduct = useDeleteProduct();
 
-  const handleDelete = (id: number) => {
+  const handleDelete = useCallback((id: number) => {
     if (window.confirm(t('deleteConfirm.description'))) {
       deleteProduct.mutate(id);
     }
-  };
+  }, [deleteProduct, t]);
 
-  if (!products.length) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-center rounded-lg border border-dashed border-border/60 bg-muted/10">
-        <div className="size-10 rounded-md bg-muted/60 flex items-center justify-center mb-3">
-          <Package className="size-5 text-muted-foreground" />
-        </div>
-        <h3 className="text-sm font-medium text-foreground">No products found</h3>
-        <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-          Get started by adding your first product to your catalog.
-        </p>
-      </div>
-    );
-  }
+  const columns = useMemo<ColumnDef<Product>[]>(() => [
+    {
+      id: 'select',
+      header: ({ table }) => (
+        <Checkbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && 'indeterminate')
+          }
+          onCheckedChange={(value: boolean) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+          className="translate-y-[2px]"
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(value: boolean) => row.toggleSelected(!!value)}
+          aria-label="Select row"
+          className="translate-y-[2px]"
+        />
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      accessorKey: 'name',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.name')} />
+      ),
+      cell: ({ row }) => {
+        const product = row.original;
+        const variantCount = product.variants?.length || 0;
+        return (
+          <div className="flex items-center gap-2.5">
+            <div className="size-8 rounded-md bg-muted/60 flex items-center justify-center shrink-0">
+              <Package className="size-4 text-muted-foreground" />
+            </div>
+            <div>
+              <span className="block truncate max-w-[200px] sm:max-w-[280px] font-medium text-xs text-foreground">
+                {product.name}
+              </span>
+              {variantCount > 1 && (
+                <span className="text-[11px] text-muted-foreground">{variantCount} variants</span>
+              )}
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      accessorKey: 'category_name',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.category')} />
+      ),
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs">
+          {row.getValue('category_name') || '-'}
+        </span>
+      ),
+    },
+    {
+      id: 'price',
+      accessorFn: (row) => (row.variants && row.variants.length > 0 ? row.variants[0].price : '-'),
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.price')} />
+      ),
+      cell: ({ row }) => (
+        <span className="text-xs font-medium text-foreground">
+          {row.getValue('price')}
+        </span>
+      ),
+    },
+    {
+      id: 'stock',
+      accessorFn: (row) =>
+        row.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0,
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.stock')} />
+      ),
+      cell: ({ row }) => {
+        const totalStock = row.getValue('stock') as number;
+        return (
+          <div className="flex items-center gap-1.5 text-xs">
+            <div
+              className={`size-1.5 rounded-full ${
+                totalStock > 0 ? 'bg-emerald-500' : 'bg-destructive'
+              }`}
+            />
+            <span className="font-medium text-foreground">{totalStock} in stock</span>
+          </div>
+        );
+      },
+    },
+    {
+      accessorKey: 'is_active',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t('table.status')} />
+      ),
+      cell: ({ row }) => {
+        const isActive = row.getValue('is_active') as boolean;
+        return (
+          <StatusBadge
+            status={isActive ? 'active' : 'suspended'}
+            label={isActive ? t('status.active') : t('status.inactive')}
+          />
+        );
+      },
+    },
+    {
+      id: 'actions',
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row }) => {
+        const product = row.original;
+        return (
+          <div className="text-right">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="h-8 w-8 p-0">
+                  <span className="sr-only">Open menu</span>
+                  <MoreHorizontal className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-[150px]">
+                <DropdownMenuItem onClick={() => onEdit(product)} className="cursor-pointer">
+                  <Edit className="mr-2 size-4" />
+                  {t('actions.edit')}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
+                  onClick={() => handleDelete(product.id)}
+                  disabled={deleteProduct.isPending}
+                >
+                  <Trash2 className="mr-2 size-4" />
+                  {t('actions.delete')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        );
+      },
+    },
+  ], [t, handleDelete, onEdit, deleteProduct.isPending]);
 
   return (
-    <div className="rounded-lg border border-border/60 bg-card shadow-none overflow-hidden">
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader className="bg-muted/20">
-            <TableRow className="border-b border-border/40 hover:bg-transparent">
-              <TableHead className="text-xs font-medium">{t('table.name')}</TableHead>
-              <TableHead className="hidden sm:table-cell text-xs font-medium">{t('table.category')}</TableHead>
-              <TableHead className="hidden md:table-cell text-xs font-medium">{t('table.price')}</TableHead>
-              <TableHead className="text-xs font-medium">{t('table.stock')}</TableHead>
-              <TableHead className="text-xs font-medium">{t('table.status')}</TableHead>
-              <TableHead className="w-[80px] text-right text-xs font-medium"></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {products.map((product) => {
-              // Calculate aggregate data for display
-              const variantCount = product.variants?.length || 0;
-              const totalStock = product.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0;
-              const displayPrice = variantCount > 0 ? product.variants![0].price : '-';
-
-              return (
-                <TableRow key={product.id} className="group hover:bg-muted/30 transition-colors cursor-pointer" onClick={() => onEdit(product)}>
-                  <TableCell className="font-medium">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-                        {/* Placeholder for image */}
-                        <Package className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                      <div>
-                        <span className="block truncate max-w-[200px] sm:max-w-[300px]">{product.name}</span>
-                        {variantCount > 1 && (
-                          <span className="text-xs text-muted-foreground">{variantCount} variants</span>
-                        )}
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell text-muted-foreground">
-                    {product.category_name || '-'}
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    {displayPrice}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <div className={`h-2 w-2 rounded-full ${totalStock > 0 ? 'bg-green-500' : 'bg-red-500'}`} />
-                      <span>{totalStock} in stock</span>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge 
-                      status={product.is_active ? 'active' : 'suspended'} 
-                      label={product.is_active ? t('status.active') : t('status.inactive')} 
-                    />
-                  </TableCell>
-                  <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <span className="sr-only">Open menu</span>
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-[160px]">
-                        <DropdownMenuItem onClick={() => onEdit(product)}>
-                          <Edit className="mr-2 h-4 w-4" />
-                          {t('actions.edit')}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          className="text-red-600 focus:bg-red-50 focus:text-red-700" 
-                          onClick={() => handleDelete(product.id)}
-                          disabled={deleteProduct.isPending}
-                        >
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          {t('actions.delete')}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+    <DataTable
+      columns={columns}
+      data={products}
+      searchKey="name"
+      searchPlaceholder="Filter products..."
+      onRowClick={(product: Product) => onEdit(product)}
+      emptyMessage="No products found."
+    />
   );
 }
