@@ -33,14 +33,14 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
 
   if (!categories.length) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-border bg-muted/5">
-        <p className="text-sm text-muted-foreground">{t('searchPlaceholder')}</p>
+      <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-border/60 bg-muted/10">
+        <p className="text-xs text-muted-foreground">{t('searchPlaceholder')}</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+    <div className="rounded-lg border border-border/60 bg-card shadow-none overflow-hidden">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader className="bg-muted/50">
