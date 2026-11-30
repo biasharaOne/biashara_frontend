@@ -9,7 +9,6 @@ import { DataTable } from '@/components/ui/data-table';
 import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { StatusBadge } from '@/components/shared/StatusBadge';
 import { MoreHorizontal, Edit, Trash2, Package } from 'lucide-react';
 import { useDeleteProduct } from '@/hooks/useProducts';
 import { useMemo, useCallback } from 'react';
@@ -131,10 +130,16 @@ export function ProductList({ products, onEdit }: ProductListProps) {
       cell: ({ row }) => {
         const isActive = row.getValue('is_active') as boolean;
         return (
-          <StatusBadge
-            status={isActive ? 'active' : 'suspended'}
-            label={isActive ? t('status.active') : t('status.inactive')}
-          />
+          <div className="flex items-center gap-1.5 text-xs">
+            <div
+              className={`size-1.5 rounded-full ${
+                isActive ? 'bg-emerald-500' : 'bg-muted-foreground/60'
+              }`}
+            />
+            <span className="text-muted-foreground text-xs font-normal">
+              {isActive ? t('status.active') : t('status.inactive')}
+            </span>
+          </div>
         );
       },
     },
