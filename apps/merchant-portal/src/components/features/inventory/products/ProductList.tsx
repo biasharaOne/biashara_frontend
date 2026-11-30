@@ -108,26 +108,42 @@ export function ProductList({ products, onEdit }: ProductListProps) {
       },
       {
         id: 'price',
-        accessorFn: (row) =>
-          row.variants && row.variants.length > 0 ? row.variants[0].price : '-',
+        accessorFn: (row) => {
+          const v = row.variants?.[0];
+          if (!v) return '-';
+          const currency = (v as any).price_currency || (v.attributes?.currency as string) || 'CDF';
+          const priceNum = Number(v.price);
+          const formatted = isNaN(priceNum) ? v.price : priceNum.toLocaleString();
+          return `${formatted} ${currency}`;
+        },
         header: ({ column }) => (
           <DataTableColumnHeader column={column} title={t('table.price')} />
         ),
         cell: ({ row }) => (
-          <span className="text-xs font-medium text-foreground">
+          <span className="text-xs font-semibold text-foreground">
             {row.getValue('price')}
           </span>
         ),
       },
       {
         id: 'stock',
-        accessorFn: (row) =>
-          row.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0,
+        accessorFn: (row) => {
+          const totalStock =
+            row.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0;
+          const unit =
+            row.variants?.[0]?.unit_of_measure ||
+            (row.variants?.[0]?.attributes?.unit as string) ||
+            'Pcs';
+          return { totalStock, unit };
+        },
         header: ({ column }) => (
           <DataTableColumnHeader column={column} title={t('table.stock')} />
         ),
         cell: ({ row }) => {
-          const totalStock = row.getValue('stock') as number;
+          const { totalStock, unit } = row.getValue('stock') as {
+            totalStock: number;
+            unit: string;
+          };
           return (
             <div className="flex items-center gap-1.5 text-xs">
               <div
@@ -135,7 +151,9 @@ export function ProductList({ products, onEdit }: ProductListProps) {
                   totalStock > 0 ? 'bg-emerald-500' : 'bg-destructive'
                 }`}
               />
-              <span className="font-medium text-foreground">{totalStock} in stock</span>
+              <span className="font-medium text-foreground">
+                {totalStock} {unit} in stock
+              </span>
             </div>
           );
         },
