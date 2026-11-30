@@ -88,34 +88,34 @@ export function SetStaffPinDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[420px] rounded-3xl p-6">
+      <DialogContent className="sm:max-w-[400px] rounded-lg p-5">
         <DialogHeader className="flex flex-col items-center text-center pb-2">
-          <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-3">
-            <KeyRound className="h-7 w-7" />
+          <div className="size-10 rounded-md bg-primary/10 text-primary flex items-center justify-center mb-2">
+            <KeyRound className="size-5" />
           </div>
-          <DialogTitle className="text-xl font-bold tracking-tight">
+          <DialogTitle className="text-base font-semibold tracking-tight">
             {isSelf ? 'My Cashier PIN' : `Set PIN for ${targetUser?.name || targetUser?.username}`}
           </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground mt-1 max-w-[280px]">
+          <DialogDescription className="text-xs text-muted-foreground mt-0.5 max-w-[280px]">
             {isSelf
               ? 'Assign or change your personal 4-digit PIN for fast terminal access.'
               : `Assign a 4-digit numeric PIN for ${targetUser?.name || targetUser?.username} to unlock POS terminals.`}
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+        <form onSubmit={handleSubmit} className="space-y-4 pt-1">
           {error && (
-            <div className="p-3 rounded-xl bg-destructive/10 text-destructive text-xs font-semibold">
+            <div className="p-2.5 rounded-md bg-destructive/10 text-destructive text-xs font-medium">
               {error}
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
+            <label className="text-xs font-medium text-foreground">
               New 4-Digit PIN
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Lock className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
               <Input
                 type="password"
                 inputMode="numeric"
@@ -124,20 +124,20 @@ export function SetStaffPinDialog({
                 placeholder="••••"
                 value={pin}
                 onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-                className="pl-9 h-11 rounded-xl font-mono text-center tracking-widest text-base"
+                className="pl-8 h-9 rounded-md font-mono text-center tracking-widest text-sm"
                 autoFocus
                 required
               />
             </div>
-            <p className="text-[11px] text-muted-foreground">Numbers only (exactly 4 digits).</p>
+            <p className="text-[10px] text-muted-foreground">Numbers only (exactly 4 digits).</p>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
+            <label className="text-xs font-medium text-foreground">
               Confirm New PIN
             </label>
             <div className="relative">
-              <ShieldCheck className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <ShieldCheck className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
               <Input
                 type="password"
                 inputMode="numeric"
@@ -146,25 +146,27 @@ export function SetStaffPinDialog({
                 placeholder="••••"
                 value={pinConfirm}
                 onChange={(e) => setPinConfirm(e.target.value.replace(/\D/g, ''))}
-                className="pl-9 h-11 rounded-xl font-mono text-center tracking-widest text-base"
+                className="pl-8 h-9 rounded-md font-mono text-center tracking-widest text-sm"
                 required
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3">
+          <div className="flex items-center justify-end gap-2 pt-2">
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => onOpenChange(false)}
-              className="rounded-xl h-11"
+              className="rounded-md h-8 text-xs font-medium"
             >
               Cancel
             </Button>
             <Button
               type="submit"
+              size="sm"
               disabled={isLoading || pin.length !== 4 || pin !== pinConfirm}
-              className="rounded-xl h-11 px-6 font-bold"
+              className="rounded-md h-8 px-4 text-xs font-medium"
             >
               {isLoading ? 'Saving PIN...' : 'Save PIN'}
             </Button>
