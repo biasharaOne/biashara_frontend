@@ -239,21 +239,29 @@ export function ProductList({ products, onEdit }: ProductListProps) {
         searchPlaceholder="Filter products..."
         onRowClick={(product: Product) => onEdit(product)}
         emptyMessage="No products found in catalog."
-        toolbarActions={
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-8 text-xs rounded-md gap-1.5"
-            onClick={() => {
-              setProductsToPrint(products);
-              setIsPrintOpen(true);
-            }}
-            disabled={products.length === 0}
-          >
-            <Printer className="size-3.5 text-muted-foreground" />
-            <span>Print Barcodes</span>
-          </Button>
-        }
+        toolbarActions={(table) => {
+          const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
+          const hasSelection = selectedRows.length > 0;
+          return (
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs rounded-md gap-1.5"
+              onClick={() => {
+                setProductsToPrint(hasSelection ? selectedRows : products);
+                setIsPrintOpen(true);
+              }}
+              disabled={products.length === 0}
+            >
+              <Printer className="size-3.5 text-muted-foreground" />
+              <span>
+                {hasSelection
+                  ? `Print Barcodes (${selectedRows.length})`
+                  : 'Print Barcodes'}
+              </span>
+            </Button>
+          );
+        }}
       />
 
       <PrintBarcodesDialog
