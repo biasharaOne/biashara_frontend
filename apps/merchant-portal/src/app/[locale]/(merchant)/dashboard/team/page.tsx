@@ -83,68 +83,61 @@ export default function TeamPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-          <p className="text-muted-foreground text-sm">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">{t('title')}</h1>
+          <p className="text-muted-foreground text-xs mt-0.5">
             {t('description')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
+            size="sm"
             onClick={() => setUserForPin('SELF')}
-            className="gap-2"
+            className="h-8 rounded-md text-xs font-medium gap-1.5 border-border/60"
           >
-            <KeyRound className="h-4 w-4" />
+            <KeyRound className="size-3.5" />
             <span>{t('actions.myPin')}</span>
           </Button>
           <AddStaffDialog onSuccess={() => queryClient.invalidateQueries({ queryKey: ['staff'] })} />
         </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>
-            {t('description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t('table.user')}</TableHead>
-                  <TableHead>{t('table.contact')}</TableHead>
-                  <TableHead>{t('table.role')}</TableHead>
-                  <TableHead>{t('table.location')}</TableHead>
-                  <TableHead>{t('table.pin')}</TableHead>
-                  <TableHead>{t('table.status')}</TableHead>
-                  <TableHead className="text-right pr-6">{t('table.actions')}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {isLoading ? (
-                  <TableRow>
-                    <TableCell colSpan={7} className="text-center h-24 text-muted-foreground">
-                      {t('table.loading')}
-                    </TableCell>
-                  </TableRow>
-                ) : staff.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={7} className="text-center h-24 text-muted-foreground">
-                      {t('table.empty')}
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  staff.map((user: any) => (
-                    <TableRow key={user.id}>
-                      <TableCell className="flex items-center gap-3">
-                        <UserCircle2 className="h-8 w-8 text-muted-foreground" />
-                        <div>
-                          <p className="font-medium">{user.name || user.username}</p>
-                          <p className="text-xs text-muted-foreground">@{user.username || 'unknown'}</p>
-                        </div>
-                      </TableCell>
+      <Card className="rounded-lg border border-border/60 bg-card shadow-none overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-b border-border/40 hover:bg-transparent">
+              <TableHead className="text-xs font-medium">{t('table.user')}</TableHead>
+              <TableHead className="text-xs font-medium">{t('table.contact')}</TableHead>
+              <TableHead className="text-xs font-medium">{t('table.role')}</TableHead>
+              <TableHead className="text-xs font-medium">{t('table.location')}</TableHead>
+              <TableHead className="text-xs font-medium">{t('table.pin')}</TableHead>
+              <TableHead className="text-xs font-medium">{t('table.status')}</TableHead>
+              <TableHead className="text-right pr-6 text-xs font-medium">{t('table.actions')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              <TableRow>
+                <TableCell colSpan={7} className="text-center h-24 text-muted-foreground text-xs">
+                  {t('table.loading')}
+                </TableCell>
+              </TableRow>
+            ) : staff.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={7} className="text-center h-24 text-muted-foreground text-xs">
+                  {t('table.empty')}
+                </TableCell>
+              </TableRow>
+            ) : (
+              staff.map((user: any) => (
+                <TableRow key={user.id} className="border-b border-border/40">
+                  <TableCell className="flex items-center gap-2.5 py-2.5">
+                    <UserCircle2 className="size-7 text-muted-foreground shrink-0" />
+                    <div>
+                      <p className="font-medium text-xs text-foreground">{user.name || user.username}</p>
+                      <p className="text-[11px] text-muted-foreground">@{user.username || 'unknown'}</p>
+                    </div>
+                  </TableCell>
                       <TableCell>
                         <div className="space-y-1 text-xs">
                           {user.phone_number ? (
@@ -239,8 +232,6 @@ export default function TeamPage() {
                 )}
               </TableBody>
             </Table>
-          </div>
-        </CardContent>
       </Card>
       
       <AlertDialog open={!!userToDelete} onOpenChange={(open) => !open && setUserToDelete(null)}>
