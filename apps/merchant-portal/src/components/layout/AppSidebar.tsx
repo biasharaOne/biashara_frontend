@@ -182,14 +182,14 @@ export function AppSidebar({ className }: { className?: string }) {
         {/* Workspace / Store Switcher Header */}
         <SidebarHeader className="border-b border-sidebar-border/40 p-2">
           <SidebarMenu>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton
                     size="lg"
-                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-md transition-colors group-data-[collapsible=icon]:p-0"
+                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-md transition-colors group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:items-center"
                   >
-                    <div className="flex aspect-square size-7 items-center justify-center rounded bg-primary text-primary-foreground font-semibold text-xs shrink-0">
+                    <div className="flex aspect-square size-8 items-center justify-center rounded bg-primary text-primary-foreground font-semibold text-xs shrink-0">
                       {tenantInitials}
                     </div>
                     <div className="grid flex-1 text-left text-xs leading-tight ml-2 group-data-[collapsible=icon]:hidden">
@@ -316,14 +316,14 @@ export function AppSidebar({ className }: { className?: string }) {
         {/* Minimal Footer */}
         <SidebarFooter className="border-t border-sidebar-border/40 p-2">
           <SidebarMenu>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton 
                     size="lg" 
-                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-md transition-colors group-data-[collapsible=icon]:p-0"
+                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-md transition-colors group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:items-center"
                   >
-                    <Avatar className="size-7 rounded-md border border-border/40 shrink-0">
+                    <Avatar className="size-8 rounded-md border border-border/40 shrink-0">
                       <AvatarFallback className="bg-primary/10 text-primary text-[11px] font-semibold rounded-md">
                         {user?.name?.substring(0, 2).toUpperCase() || 'U'}
                       </AvatarFallback>
