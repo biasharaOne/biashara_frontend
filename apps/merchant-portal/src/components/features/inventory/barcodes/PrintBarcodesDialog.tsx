@@ -57,11 +57,20 @@ export function PrintBarcodesDialog({ open, onOpenChange, products }: PrintBarco
         products.map((p) => {
           const firstVariant = p.variants?.[0];
           const rawCode = firstVariant?.barcode || firstVariant?.sku || `SKU-${p.id}`;
+          const currency =
+            (firstVariant as any)?.price_currency ||
+            (firstVariant?.attributes?.currency as string) ||
+            'CDF';
+          const priceNum = Number(firstVariant?.price || 0);
+          const formattedPrice = `${
+            isNaN(priceNum) ? firstVariant?.price : priceNum.toLocaleString()
+          } ${currency}`;
+
           return {
             id: p.id,
             name: p.name,
             barcode: rawCode,
-            price: firstVariant?.price || '0.00',
+            price: formattedPrice,
             printCount: Math.max(1, Math.min(firstVariant?.stock_quantity || 10, 50)),
           };
         })
