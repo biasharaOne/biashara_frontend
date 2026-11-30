@@ -13,15 +13,37 @@ import {
   SidebarMenuSubButton, 
   SidebarMenuSubItem,
   SidebarGroup,
-  SidebarGroupLabel
+  SidebarGroupLabel,
+  SidebarRail
 } from '@/components/ui/sidebar';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { useAuth } from '@/hooks/useAuth';
 import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { UpgradePlanSheet } from '@/components/features/tenant/billing/UpgradePlanSheet';
-import { Zap, LogOut, LayoutDashboard, Store, Settings, Users, Package, ShoppingCart, BarChart3, ShieldCheck, ChevronRight, Calculator, User, ChevronsUpDown, Warehouse } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { 
+  LogOut, 
+  LayoutDashboard, 
+  Store, 
+  Settings, 
+  Users, 
+  Package, 
+  ShoppingCart, 
+  BarChart3, 
+  ShieldCheck, 
+  ChevronRight, 
+  Calculator, 
+  User, 
+  ChevronsUpDown, 
+  Warehouse,
+  CreditCard,
+  Building2
+} from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,14 +53,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import Image from 'next/image';
-import { useTheme } from 'next-themes';
+
+interface SubNavItem {
+  title: string;
+  url: string;
+}
 
 interface NavItem {
   title: string;
   icon: React.ElementType;
   url: string;
-  items?: { title: string; url: string }[];
+  items?: SubNavItem[];
 }
 
 const tenantNav: NavItem[] = [
@@ -121,13 +146,16 @@ export function AppSidebar({ className }: { className?: string }) {
   const userRole = user?.role?.toUpperCase();
   const isAdmin = userRole === 'ADMIN';
   const [showUpgrade, setShowUpgrade] = React.useState(false);
-  const { resolvedTheme } = useTheme();
   
+  // Tenant details
+  const tenantName = user?.tenant?.name || 'Biashara Store';
+  const planName = user?.tenant?.subdomain ? `@${user.tenant.subdomain}` : 'Store Workspace';
+  const tenantInitials = tenantName.slice(0, 2).toUpperCase();
+
   // Determine base nav items
   let navItems: NavItem[];
   if (isSuperuser || isAdmin) {
     navItems = [...adminNav];
-    // For Biashara One Admins, the overview should point to their dashboard
     if (isAdmin) {
       navItems = navItems.map(item => 
         item.title === 'Overview' ? { ...item, url: '/system-admin' } : item
@@ -135,7 +163,6 @@ export function AppSidebar({ className }: { className?: string }) {
     }
   } else {
     navItems = [...tenantNav];
-    // Adjust dashboard link for staff
     if (userRole === 'STAFF') {
       navItems = navItems.map(item => 
         item.title === 'Dashboard' ? { ...item, url: '/staff' } : item
@@ -145,130 +172,211 @@ export function AppSidebar({ className }: { className?: string }) {
 
   return (
     <>
-      <Sidebar className={className} variant="inset" collapsible="icon">
-        <SidebarHeader className="h-16 border-b border-sidebar-border/50 px-4 flex justify-center">
-          {/* Left: Logo & Brand */}
-          <div className="flex items-center gap-2 overflow-hidden">
-            <Link href="/" className="flex items-center gap-3 w-full">
-              {/* Light Mode Logo */}
-              <Image 
-                src="/logos/BIASHARA_ONE_BLACK.png"
-                alt="Biashara One Logo" 
-                width={48} 
-                height={48} 
-                className="object-contain w-8 h-8 shrink-0 dark:hidden"
-              />
-              {/* Dark Mode Logo */}
-              <Image 
-                src="/logos/BIASHARA_ONE_WHITE.png"
-                alt="Biashara One Logo" 
-                width={48} 
-                height={48} 
-                className="object-contain w-8 h-8 shrink-0 hidden dark:block"
-              />
-              
-              <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden transition-all duration-300">
-                <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white truncate">
-                  Biashara One
-                </span>
-              </div>
-            </Link>
-          </div>
+      <UpgradePlanSheet 
+        open={showUpgrade} 
+        onOpenChange={setShowUpgrade}
+        currentPlanSlug="free"
+      />
+
+      <Sidebar className={cn('border-r border-border/60 bg-sidebar', className)} variant="inset" collapsible="icon">
+        {/* Workspace / Store Switcher Header */}
+        <SidebarHeader className="border-b border-sidebar-border/40 p-2">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <SidebarMenuButton
+                    size="lg"
+                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-12 rounded-lg transition-colors"
+                  >
+                    <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-primary text-primary-foreground font-semibold text-xs shrink-0">
+                      {tenantInitials}
+                    </div>
+                    <div className="grid flex-1 text-left text-xs leading-tight ml-2">
+                      <span className="truncate font-semibold text-sidebar-foreground">{tenantName}</span>
+                      <span className="truncate text-[11px] text-muted-foreground">{planName}</span>
+                    </div>
+                    <ChevronsUpDown className="ml-auto size-4 text-muted-foreground shrink-0" />
+                  </SidebarMenuButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg border-border/60 shadow-md p-1"
+                  align="start"
+                  side="bottom"
+                  sideOffset={4}
+                >
+                  <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground px-2 py-1.5 uppercase tracking-wider">
+                    Store Workspace
+                  </DropdownMenuLabel>
+                  <div className="flex items-center gap-2.5 px-2 py-2 rounded-md bg-accent/40 mb-1">
+                    <div className="flex aspect-square size-7 items-center justify-center rounded bg-primary text-primary-foreground font-semibold text-xs">
+                      {tenantInitials}
+                    </div>
+                    <div className="grid flex-1 text-left text-xs leading-tight">
+                      <span className="truncate font-medium">{tenantName}</span>
+                      <span className="truncate text-[10px] text-muted-foreground">{planName}</span>
+                    </div>
+                  </div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded-md">
+                      <Link href="/dashboard/settings" className="flex items-center w-full">
+                        <Building2 className="mr-2 size-3.5" />
+                        <span>Store Settings</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      onClick={() => setShowUpgrade(true)}
+                      className="text-xs cursor-pointer rounded-md"
+                    >
+                      <CreditCard className="mr-2 size-3.5" />
+                      <span>Subscription & Plan</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent className="py-6 flex flex-col h-full">
+        {/* Navigation Content */}
+        <SidebarContent className="px-2 py-3">
           <SidebarGroup>
-            <SidebarGroupLabel className="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 mb-4">
-              Navigation
+            <SidebarGroupLabel className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70 px-2 mb-1">
+              Platform
             </SidebarGroupLabel>
             <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    tooltip={item.title}
-                    isActive={pathname.startsWith(item.url)}
-                    className="h-11 px-4 rounded-xl transition-all duration-300"
-                  >
-                    <Link href={item.url}>
-                      <item.icon className="size-5" />
-                      <span className="font-medium">{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                  {item.items && item.items.length > 0 && (
-                    <SidebarMenuSub>
-                      {item.items.map((subItem) => (
-                        <SidebarMenuSubItem key={subItem.title}>
-                          <SidebarMenuSubButton asChild isActive={pathname === subItem.url}>
-                            <Link href={subItem.url}>
-                              <span>{subItem.title}</span>
-                            </Link>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  )}
-                </SidebarMenuItem>
-              ))}
+              {navItems.map((item) => {
+                const isExactActive = pathname === item.url;
+                const isChildActive = item.items?.some((sub) => pathname.startsWith(sub.url)) ?? false;
+                const isActive = isExactActive || isChildActive;
+
+                if (item.items && item.items.length > 0) {
+                  return (
+                    <Collapsible
+                      key={item.title}
+                      defaultOpen={isActive}
+                      className="group/collapsible"
+                    >
+                      <SidebarMenuItem>
+                        <CollapsibleTrigger asChild>
+                          <SidebarMenuButton
+                            tooltip={item.title}
+                            isActive={isActive}
+                            className="text-xs font-medium h-9 rounded-md transition-colors"
+                          >
+                            <item.icon className="size-4 shrink-0" />
+                            <span className="truncate">{item.title}</span>
+                            <ChevronRight className="ml-auto size-3.5 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 text-muted-foreground" />
+                          </SidebarMenuButton>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                          <SidebarMenuSub className="my-0.5 ml-3.5 border-l border-sidebar-border/60 pl-2">
+                            {item.items.map((subItem) => {
+                              const isSubActive = pathname === subItem.url || pathname.startsWith(subItem.url + '/');
+                              return (
+                                <SidebarMenuSubItem key={subItem.title}>
+                                  <SidebarMenuSubButton 
+                                    asChild 
+                                    isActive={isSubActive}
+                                    className="text-xs h-7.5 rounded-md"
+                                  >
+                                    <Link href={subItem.url}>
+                                      <span className="truncate">{subItem.title}</span>
+                                    </Link>
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                              );
+                            })}
+                          </SidebarMenuSub>
+                        </CollapsibleContent>
+                      </SidebarMenuItem>
+                    </Collapsible>
+                  );
+                }
+
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      isActive={pathname === item.url || (item.url !== '/dashboard' && pathname.startsWith(item.url))}
+                      className="text-xs font-medium h-9 rounded-md transition-colors"
+                    >
+                      <Link href={item.url}>
+                        <item.icon className="size-4 shrink-0" />
+                        <span className="truncate">{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-sidebar-border/50 p-2">
+        {/* Minimal Footer */}
+        <SidebarFooter className="border-t border-sidebar-border/40 p-2">
           <SidebarMenu>
             <SidebarMenuItem>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton 
                     size="lg" 
-                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-14 rounded-xl"
+                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-lg transition-colors"
                   >
-                    <Avatar className="size-8 border-2 border-background shadow-sm rounded-lg">
-                      <AvatarFallback className="bg-primary/5 text-primary text-xs font-bold rounded-lg">
+                    <Avatar className="size-7 rounded-md border border-border/40 shrink-0">
+                      <AvatarFallback className="bg-primary/10 text-primary text-[11px] font-semibold rounded-md">
                         {user?.name?.substring(0, 2).toUpperCase() || 'U'}
                       </AvatarFallback>
                     </Avatar>
-                    <div className="grid flex-1 text-left text-sm leading-tight ml-1">
-                      <span className="truncate font-semibold">{user?.name}</span>
+                    <div className="grid flex-1 text-left text-xs leading-tight ml-2">
+                      <span className="truncate font-medium">{user?.name}</span>
                       <span className="truncate text-[10px] text-muted-foreground">{user?.email}</span>
                     </div>
-                    <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
+                    <ChevronsUpDown className="ml-auto size-3.5 text-muted-foreground shrink-0" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent 
-                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-xl shadow-lg border-sidebar-border/50" 
+                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg border-border/60 shadow-md p-1" 
                   side="right" 
                   align="end" 
                   sideOffset={4}
                 >
-                  <DropdownMenuLabel className="p-0 font-normal">
-                    <div className="flex items-center gap-3 px-3 py-3 text-left text-sm bg-muted/30">
-                      <Avatar className="size-8 rounded-lg shadow-sm">
-                        <AvatarFallback className="bg-primary text-primary-foreground text-xs font-bold rounded-lg">
+                  <DropdownMenuLabel className="p-2 font-normal">
+                    <div className="flex items-center gap-2.5 text-left text-xs">
+                      <Avatar className="size-7 rounded-md border border-border/40">
+                        <AvatarFallback className="bg-primary text-primary-foreground text-[11px] font-semibold rounded-md">
                           {user?.name?.substring(0, 2).toUpperCase() || 'U'}
                         </AvatarFallback>
                       </Avatar>
-                      <div className="grid flex-1 text-left text-sm leading-tight">
-                        <span className="truncate font-semibold">{user?.name}</span>
-                        <span className="truncate text-xs text-muted-foreground">{user?.email}</span>
+                      <div className="grid flex-1 text-left text-xs leading-tight">
+                        <span className="truncate font-medium">{user?.name}</span>
+                        <span className="truncate text-[10px] text-muted-foreground">{user?.email}</span>
                       </div>
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem asChild className="rounded-lg m-1 cursor-pointer">
+                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded-md">
                       <Link href="/dashboard/settings#personal" className="flex items-center w-full">
-                        <User className="mr-2 size-4" />
-                        <span>View Profile</span>
+                        <User className="mr-2 size-3.5" />
+                        <span>Account Profile</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded-md">
+                      <Link href="/dashboard/settings" className="flex items-center w-full">
+                        <Settings className="mr-2 size-3.5" />
+                        <span>Settings</span>
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem 
                     onClick={logout} 
-                    className="text-red-500 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/30 rounded-lg m-1 cursor-pointer"
+                    className="text-xs text-red-500 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/30 cursor-pointer rounded-md"
                   >
-                    <LogOut className="mr-2 size-4" />
+                    <LogOut className="mr-2 size-3.5" />
                     <span>Sign Out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -276,6 +384,9 @@ export function AppSidebar({ className }: { className?: string }) {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
+
+        {/* Drag/Collapse Rail */}
+        <SidebarRail />
       </Sidebar>
     </>
   );
