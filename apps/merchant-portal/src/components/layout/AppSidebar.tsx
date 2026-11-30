@@ -301,7 +301,7 @@ export function AppSidebar({ className }: { className?: string }) {
                       isActive={pathname === item.url || (item.url !== '/dashboard' && pathname.startsWith(item.url))}
                       className="text-xs font-medium h-8.5 rounded-md transition-colors"
                     >
-                      <Link href={item.url}>
+                      <Link href={item.url} className="flex w-full items-center gap-2">
                         <item.icon className="size-4 shrink-0" />
                         <span className="truncate group-data-[collapsible=icon]:hidden">{item.title}</span>
                       </Link>
