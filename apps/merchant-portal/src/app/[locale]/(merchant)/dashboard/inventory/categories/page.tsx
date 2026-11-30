@@ -76,7 +76,7 @@ export default function CategoriesPage() {
 
       <div className="mt-4">
         {isLoading ? (
-          <div className="flex h-[400px] items-center justify-center rounded-xl border border-border bg-card">
+          <div className="flex h-[400px] items-center justify-center rounded-lg border border-border/60 bg-card">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
           </div>
         ) : (
