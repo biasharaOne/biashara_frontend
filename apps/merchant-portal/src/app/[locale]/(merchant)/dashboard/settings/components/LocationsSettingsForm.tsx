@@ -11,9 +11,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Badge } from '@/components/ui/badge';
 import { 
   Table, 
   TableBody, 
@@ -157,41 +155,41 @@ export function LocationsSettingsForm() {
   };
 
   return (
-    <Card className="border-none shadow-none bg-transparent">
-      <CardHeader className="px-0 pb-6 flex flex-row items-start justify-between">
-        <div>
-          <CardTitle className="text-xl font-bold">
+    <Card className="rounded-lg border border-border/60 bg-card overflow-hidden">
+      <CardHeader className="p-4 sm:p-5 flex flex-row items-center justify-between border-b border-border/40">
+        <div className="space-y-0.5">
+          <CardTitle className="text-sm font-semibold tracking-tight text-foreground">
             {t('title')}
           </CardTitle>
-          <CardDescription className="text-sm font-normal text-muted-foreground">
+          <CardDescription className="text-xs text-muted-foreground">
             {t('description')}
           </CardDescription>
         </div>
         
         <Dialog open={open} onOpenChange={setOpen}>
-          <Button className="rounded-full shadow-sm" size="sm" onClick={openCreateDialog}>
-            <Plus className="mr-2 h-4 w-4" />
+          <Button size="sm" className="h-8 px-3 rounded-md text-xs font-medium" onClick={openCreateDialog}>
+            <Plus className="mr-1.5 h-3.5 w-3.5" />
             {t('addLocation')}
           </Button>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-[425px] rounded-lg">
             <DialogHeader>
-              <DialogTitle>{editingLocation ? t('editLocation') : t('addNewLocation')}</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-sm font-semibold">{editingLocation ? t('editLocation') : t('addNewLocation')}</DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
                 {editingLocation ? t('editDescription') : t('addDescription')}
               </DialogDescription>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3.5 pt-2">
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('name')}</FormLabel>
+                    <FormItem className="space-y-1">
+                      <FormLabel className="text-xs font-medium text-foreground">{t('name')}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('namePlaceholder')} {...field} />
+                        <Input placeholder={t('namePlaceholder')} className="h-8 text-xs rounded-md border-border/60" {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-[11px]" />
                     </FormItem>
                   )}
                 />
@@ -199,12 +197,12 @@ export function LocationsSettingsForm() {
                   control={form.control}
                   name="code"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('code')}</FormLabel>
+                    <FormItem className="space-y-1">
+                      <FormLabel className="text-xs font-medium text-foreground">{t('code')}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('codePlaceholder')} {...field} />
+                        <Input placeholder={t('codePlaceholder')} className="h-8 text-xs rounded-md border-border/60" {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-[11px]" />
                     </FormItem>
                   )}
                 />
@@ -212,12 +210,12 @@ export function LocationsSettingsForm() {
                   control={form.control}
                   name="address"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('address')}</FormLabel>
+                    <FormItem className="space-y-1">
+                      <FormLabel className="text-xs font-medium text-foreground">{t('address')}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('addressPlaceholder')} {...field} />
+                        <Input placeholder={t('addressPlaceholder')} className="h-8 text-xs rounded-md border-border/60" {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-[11px]" />
                     </FormItem>
                   )}
                 />
@@ -225,10 +223,10 @@ export function LocationsSettingsForm() {
                   control={form.control}
                   name="is_active"
                   render={({ field }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                    <FormItem className="flex flex-row items-center justify-between rounded-md border border-border/60 p-3">
                       <div className="space-y-0.5">
-                        <FormLabel className="text-base">{t('activeStatus')}</FormLabel>
-                        <DialogDescription>
+                        <FormLabel className="text-xs font-medium text-foreground">{t('activeStatus')}</FormLabel>
+                        <DialogDescription className="text-[11px] text-muted-foreground">
                           {t('activeStatusDesc')}
                         </DialogDescription>
                       </div>
@@ -242,8 +240,11 @@ export function LocationsSettingsForm() {
                   )}
                 />
                 
-                <div className="flex justify-end pt-4">
-                  <Button type="submit" disabled={form.formState.isSubmitting}>
+                <div className="flex justify-end gap-2 pt-2">
+                  <Button type="button" variant="outline" size="sm" className="h-8 px-3 text-xs rounded-md" onClick={() => setOpen(false)}>
+                    {t('delete.cancel')}
+                  </Button>
+                  <Button type="submit" size="sm" className="h-8 px-3 text-xs rounded-md" disabled={form.formState.isSubmitting}>
                     {form.formState.isSubmitting ? t('saving') : (editingLocation ? t('save') : t('create'))}
                   </Button>
                 </div>
@@ -255,59 +256,69 @@ export function LocationsSettingsForm() {
       
       <CardContent className="p-0">
         <Table>
-          <TableHeader className="bg-muted/20">
-            <TableRow>
-              <TableHead className="pl-6">{t('table.name')}</TableHead>
-              <TableHead>{t('table.code')}</TableHead>
-              <TableHead>{t('table.address')}</TableHead>
-              <TableHead>{t('table.status')}</TableHead>
-              <TableHead className="text-right pr-6">{t('table.actions')}</TableHead>
+          <TableHeader className="bg-muted/30 border-b border-border/40">
+            <TableRow className="hover:bg-transparent border-none">
+              <TableHead className="pl-4 sm:pl-5 text-[11px] font-medium text-muted-foreground h-9">{t('table.name')}</TableHead>
+              <TableHead className="text-[11px] font-medium text-muted-foreground h-9">{t('table.code')}</TableHead>
+              <TableHead className="text-[11px] font-medium text-muted-foreground h-9">{t('table.address')}</TableHead>
+              <TableHead className="text-[11px] font-medium text-muted-foreground h-9">{t('table.status')}</TableHead>
+              <TableHead className="text-right pr-4 sm:pr-5 text-[11px] font-medium text-muted-foreground h-9">{t('table.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
+                <TableCell colSpan={5} className="text-center h-24 text-xs text-muted-foreground">
                   {t('table.loading')}
                 </TableCell>
               </TableRow>
             ) : locations.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
+                <TableCell colSpan={5} className="text-center h-24 text-xs text-muted-foreground">
                   {t('table.empty')}
                 </TableCell>
               </TableRow>
             ) : (
               locations.map((loc) => (
-                <TableRow key={loc.id} className="hover:bg-muted/20">
-                  <TableCell className="pl-6 flex items-center gap-3">
-                    <div className="bg-secondary text-muted-foreground p-2 rounded-lg">
-                      <MapPin className="h-4 w-4" />
+                <TableRow key={loc.id} className="border-b border-border/30 hover:bg-muted/20">
+                  <TableCell className="pl-4 sm:pl-5 py-2.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-7 w-7 rounded-md bg-muted/50 border border-border/40 flex items-center justify-center text-muted-foreground shrink-0">
+                        <MapPin className="h-3.5 w-3.5" />
+                      </div>
+                      <span className="font-medium text-xs text-foreground">{loc.name}</span>
                     </div>
-                    <span className="font-medium text-foreground">{loc.name}</span>
                   </TableCell>
-                  <TableCell>
-                    <span className="text-xs text-muted-foreground font-medium bg-secondary px-2 py-1 rounded-md">
+                  <TableCell className="py-2.5">
+                    <span className="text-[11px] font-mono text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded border border-border/40">
                       {loc.code || '-'}
                     </span>
                   </TableCell>
-                  <TableCell className="text-muted-foreground truncate max-w-[200px]">
+                  <TableCell className="py-2.5 text-xs text-muted-foreground truncate max-w-[200px]">
                     {loc.address || '-'}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="py-2.5">
                     {loc.is_active ? (
-                      <Badge variant="secondary" className="bg-secondary text-secondary-foreground hover:bg-secondary/80">{t('badge.active')}</Badge>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-foreground">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        {t('badge.active')}
+                      </span>
                     ) : (
-                      <Badge variant="outline" className="text-muted-foreground">{t('badge.inactive')}</Badge>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/40" />
+                        {t('badge.inactive')}
+                      </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-right pr-6 flex justify-end gap-2">
-                    <Button className="hover:bg-muted/50" variant="ghost" size="icon" onClick={() => openEditDialog(loc)}>
-                      <PenLine className="h-4 w-4 text-muted-foreground hover:text-foreground" />
-                    </Button>
-                    <Button className="hover:bg-muted/50" variant="ghost" size="icon" onClick={() => setLocationToDelete(loc)}>
-                      <Trash2 className="h-4 w-4 text-destructive hover:text-foreground" />
-                    </Button>
+                  <TableCell className="text-right pr-4 sm:pr-5 py-2.5">
+                    <div className="flex items-center justify-end gap-1">
+                      <Button className="h-7 w-7 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground" variant="ghost" size="icon" onClick={() => openEditDialog(loc)}>
+                        <PenLine className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button className="h-7 w-7 rounded-md hover:bg-destructive/10 text-muted-foreground hover:text-destructive" variant="ghost" size="icon" onClick={() => setLocationToDelete(loc)}>
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))
@@ -317,16 +328,16 @@ export function LocationsSettingsForm() {
       </CardContent>
 
       <AlertDialog open={!!locationToDelete} onOpenChange={(open) => !open && setLocationToDelete(null)}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-lg sm:max-w-[400px]">
           <AlertDialogHeader>
-            <AlertDialogTitle>{t('delete.title')}</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-sm font-semibold">{t('delete.title')}</AlertDialogTitle>
+            <AlertDialogDescription className="text-xs text-muted-foreground">
               {t('delete.description', { name: locationToDelete?.name || '' })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t('delete.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground">{t('delete.confirm')}</AlertDialogAction>
+            <AlertDialogCancel className="h-8 px-3 text-xs rounded-md">{t('delete.cancel')}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete} className="h-8 px-3 text-xs rounded-md bg-destructive hover:bg-destructive/90 text-destructive-foreground">{t('delete.confirm')}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
