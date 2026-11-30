@@ -77,10 +77,11 @@ const tenantNav: NavItem[] = [
     icon: Package,
     url: '/dashboard/inventory',
     items: [
+      { title: 'Overview', url: '/dashboard/inventory' },
       { title: 'Products', url: '/dashboard/inventory/products' },
       { title: 'Categories', url: '/dashboard/inventory/categories' },
       { title: 'Stock', url: '/dashboard/inventory/stock' },
-      { title: 'Locations', url: '/dashboard/inventory/locations' },
+      { title: 'Adjustments', url: '/dashboard/inventory/adjustments' },
       { title: 'Movements', url: '/dashboard/inventory/movements' },
     ]
   },
