@@ -135,20 +135,20 @@ export function EditStaffDialog({ user, open, onOpenChange, onSuccess }: EditSta
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] rounded-lg">
         {successData ? (
-          <div className="flex flex-col items-center justify-center space-y-6 py-6 text-center">
+          <div className="flex flex-col items-center justify-center space-y-4 py-4 text-center">
             <DialogHeader className="flex flex-col items-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-                <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-500" />
+              <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-md bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
+                <CheckCircle2 className="size-5" />
               </div>
-              <DialogTitle className="text-2xl font-bold">{t('form.successScreenTitle')}</DialogTitle>
-              <DialogDescription className="text-center pt-2">
+              <DialogTitle className="text-base font-semibold">{t('form.successScreenTitle')}</DialogTitle>
+              <DialogDescription className="text-center pt-1 text-xs">
                 {t('form.successScreenDesc')}
               </DialogDescription>
             </DialogHeader>
             
-            <div className="bg-muted w-full rounded-xl p-5 space-y-4 text-left border shadow-inner">
+            <div className="bg-muted/40 w-full rounded-md p-3.5 space-y-2.5 text-left border border-border/60">
               <div className="flex items-center space-x-3">
                 <div className="bg-background p-2 rounded-lg border">
                   <User className="h-5 w-5 text-muted-foreground" />
