@@ -5,6 +5,7 @@ import {
   ColumnDef,
   ColumnFiltersState,
   SortingState,
+  Table as TanStackTable,
   VisibilityState,
   flexRender,
   getCoreRowModel,
@@ -42,7 +43,7 @@ export interface DataTableProps<TData, TValue = unknown> {
   enableRowSelection?: boolean
   enableColumnVisibility?: boolean
   emptyMessage?: string
-  toolbarActions?: React.ReactNode
+  toolbarActions?: React.ReactNode | ((table: TanStackTable<TData>) => React.ReactNode)
   onRowClick?: (row: TData) => void
   isLoading?: boolean
   className?: string
@@ -120,7 +121,7 @@ export function DataTable<TData, TValue = unknown>({
         </div>
 
         <div className="flex items-center gap-2 self-end sm:self-auto">
-          {toolbarActions}
+          {typeof toolbarActions === "function" ? toolbarActions(table) : toolbarActions}
           {enableColumnVisibility && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
