@@ -17,7 +17,7 @@ export function AuthHeader() {
         <div className="size-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
           <span className="text-primary-foreground font-bold text-lg leading-none italic">B</span>
         </div>
-        <span className="font-heading font-bold text-xl tracking-tight hidden sm:block bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
+        <span className="font-heading font-semibold text-lg tracking-tight hidden sm:block text-foreground">
           Biashara
         </span>
       </div>
@@ -32,7 +32,7 @@ export function AuthHeader() {
           <Button
             variant="ghost"
             onClick={() => router.back()}
-            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-all duration-300 bg-transparent hover:bg-muted/30 rounded-2xl px-4 h-11"
+            className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-all duration-300 bg-transparent hover:bg-muted/30 rounded-md px-3 h-8.5 text-xs"
           >
             <div className="relative flex items-center justify-center">
               <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
