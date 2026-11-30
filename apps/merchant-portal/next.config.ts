@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false as const,
   output: 'standalone' as const,
   outputFileTracingRoot: path.resolve(process.cwd(), '../../'),
 };
