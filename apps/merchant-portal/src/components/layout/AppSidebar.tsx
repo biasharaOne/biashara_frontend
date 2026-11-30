@@ -178,7 +178,7 @@ export function AppSidebar({ className }: { className?: string }) {
         currentPlanSlug="free"
       />
 
-      <Sidebar className={cn('border-r border-border/60 bg-sidebar', className)} variant="inset" collapsible="icon">
+      <Sidebar className={cn('border-r border-border/60 bg-sidebar', className)} collapsible="icon">
         {/* Workspace / Store Switcher Header */}
         <SidebarHeader className="border-b border-sidebar-border/40 p-2">
           <SidebarMenu>
@@ -187,29 +187,29 @@ export function AppSidebar({ className }: { className?: string }) {
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton
                     size="lg"
-                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-12 rounded-lg transition-colors"
+                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-md transition-colors group-data-[collapsible=icon]:p-0"
                   >
-                    <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-primary text-primary-foreground font-semibold text-xs shrink-0">
+                    <div className="flex aspect-square size-7 items-center justify-center rounded bg-primary text-primary-foreground font-semibold text-xs shrink-0">
                       {tenantInitials}
                     </div>
-                    <div className="grid flex-1 text-left text-xs leading-tight ml-2">
+                    <div className="grid flex-1 text-left text-xs leading-tight ml-2 group-data-[collapsible=icon]:hidden">
                       <span className="truncate font-semibold text-sidebar-foreground">{tenantName}</span>
-                      <span className="truncate text-[11px] text-muted-foreground">{planName}</span>
+                      <span className="truncate text-[10px] text-muted-foreground">{planName}</span>
                     </div>
-                    <ChevronsUpDown className="ml-auto size-4 text-muted-foreground shrink-0" />
+                    <ChevronsUpDown className="ml-auto size-3.5 text-muted-foreground shrink-0 group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
-                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg border-border/60 shadow-md p-1"
+                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-md border-border/60 shadow-md p-1"
                   align="start"
                   side="bottom"
                   sideOffset={4}
                 >
-                  <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground px-2 py-1.5 uppercase tracking-wider">
+                  <DropdownMenuLabel className="text-[10px] font-medium text-muted-foreground px-2 py-1 uppercase tracking-wider">
                     Store Workspace
                   </DropdownMenuLabel>
-                  <div className="flex items-center gap-2.5 px-2 py-2 rounded-md bg-accent/40 mb-1">
-                    <div className="flex aspect-square size-7 items-center justify-center rounded bg-primary text-primary-foreground font-semibold text-xs">
+                  <div className="flex items-center gap-2 px-2 py-1.5 rounded bg-accent/40 mb-1">
+                    <div className="flex aspect-square size-6 items-center justify-center rounded bg-primary text-primary-foreground font-semibold text-[11px]">
                       {tenantInitials}
                     </div>
                     <div className="grid flex-1 text-left text-xs leading-tight">
@@ -219,7 +219,7 @@ export function AppSidebar({ className }: { className?: string }) {
                   </div>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded-md">
+                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded">
                       <Link href="/dashboard/settings" className="flex items-center w-full">
                         <Building2 className="mr-2 size-3.5" />
                         <span>Store Settings</span>
@@ -227,7 +227,7 @@ export function AppSidebar({ className }: { className?: string }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem 
                       onClick={() => setShowUpgrade(true)}
-                      className="text-xs cursor-pointer rounded-md"
+                      className="text-xs cursor-pointer rounded"
                     >
                       <CreditCard className="mr-2 size-3.5" />
                       <span>Subscription & Plan</span>
@@ -240,9 +240,9 @@ export function AppSidebar({ className }: { className?: string }) {
         </SidebarHeader>
 
         {/* Navigation Content */}
-        <SidebarContent className="px-2 py-3">
+        <SidebarContent className="px-2 py-2">
           <SidebarGroup>
-            <SidebarGroupLabel className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70 px-2 mb-1">
+            <SidebarGroupLabel className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70 px-2 mb-1 group-data-[collapsible=icon]:hidden">
               Platform
             </SidebarGroupLabel>
             <SidebarMenu>
@@ -261,16 +261,15 @@ export function AppSidebar({ className }: { className?: string }) {
                       <SidebarMenuItem>
                         <CollapsibleTrigger asChild>
                           <SidebarMenuButton
-                            tooltip={item.title}
                             isActive={isActive}
-                            className="text-xs font-medium h-9 rounded-md transition-colors"
+                            className="text-xs font-medium h-8.5 rounded-md transition-colors"
                           >
                             <item.icon className="size-4 shrink-0" />
-                            <span className="truncate">{item.title}</span>
-                            <ChevronRight className="ml-auto size-3.5 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 text-muted-foreground" />
+                            <span className="truncate group-data-[collapsible=icon]:hidden">{item.title}</span>
+                            <ChevronRight className="ml-auto size-3.5 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 text-muted-foreground group-data-[collapsible=icon]:hidden" />
                           </SidebarMenuButton>
                         </CollapsibleTrigger>
-                        <CollapsibleContent>
+                        <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
                           <SidebarMenuSub className="my-0.5 ml-3.5 border-l border-sidebar-border/60 pl-2">
                             {item.items.map((subItem) => {
                               const isSubActive = pathname === subItem.url || pathname.startsWith(subItem.url + '/');
@@ -279,7 +278,7 @@ export function AppSidebar({ className }: { className?: string }) {
                                   <SidebarMenuSubButton 
                                     asChild 
                                     isActive={isSubActive}
-                                    className="text-xs h-7.5 rounded-md"
+                                    className="text-xs h-7 rounded-md"
                                   >
                                     <Link href={subItem.url}>
                                       <span className="truncate">{subItem.title}</span>
@@ -299,13 +298,12 @@ export function AppSidebar({ className }: { className?: string }) {
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       asChild
-                      tooltip={item.title}
                       isActive={pathname === item.url || (item.url !== '/dashboard' && pathname.startsWith(item.url))}
-                      className="text-xs font-medium h-9 rounded-md transition-colors"
+                      className="text-xs font-medium h-8.5 rounded-md transition-colors"
                     >
                       <Link href={item.url}>
                         <item.icon className="size-4 shrink-0" />
-                        <span className="truncate">{item.title}</span>
+                        <span className="truncate group-data-[collapsible=icon]:hidden">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -323,28 +321,28 @@ export function AppSidebar({ className }: { className?: string }) {
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton 
                     size="lg" 
-                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-lg transition-colors"
+                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-11 rounded-md transition-colors group-data-[collapsible=icon]:p-0"
                   >
                     <Avatar className="size-7 rounded-md border border-border/40 shrink-0">
                       <AvatarFallback className="bg-primary/10 text-primary text-[11px] font-semibold rounded-md">
                         {user?.name?.substring(0, 2).toUpperCase() || 'U'}
                       </AvatarFallback>
                     </Avatar>
-                    <div className="grid flex-1 text-left text-xs leading-tight ml-2">
+                    <div className="grid flex-1 text-left text-xs leading-tight ml-2 group-data-[collapsible=icon]:hidden">
                       <span className="truncate font-medium">{user?.name}</span>
                       <span className="truncate text-[10px] text-muted-foreground">{user?.email}</span>
                     </div>
-                    <ChevronsUpDown className="ml-auto size-3.5 text-muted-foreground shrink-0" />
+                    <ChevronsUpDown className="ml-auto size-3.5 text-muted-foreground shrink-0 group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent 
-                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg border-border/60 shadow-md p-1" 
+                  className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-md border-border/60 shadow-md p-1" 
                   side="right" 
                   align="end" 
                   sideOffset={4}
                 >
                   <DropdownMenuLabel className="p-2 font-normal">
-                    <div className="flex items-center gap-2.5 text-left text-xs">
+                    <div className="flex items-center gap-2 text-left text-xs">
                       <Avatar className="size-7 rounded-md border border-border/40">
                         <AvatarFallback className="bg-primary text-primary-foreground text-[11px] font-semibold rounded-md">
                           {user?.name?.substring(0, 2).toUpperCase() || 'U'}
@@ -358,13 +356,13 @@ export function AppSidebar({ className }: { className?: string }) {
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded-md">
+                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded">
                       <Link href="/dashboard/settings#personal" className="flex items-center w-full">
                         <User className="mr-2 size-3.5" />
                         <span>Account Profile</span>
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded-md">
+                    <DropdownMenuItem asChild className="text-xs cursor-pointer rounded">
                       <Link href="/dashboard/settings" className="flex items-center w-full">
                         <Settings className="mr-2 size-3.5" />
                         <span>Settings</span>
@@ -374,7 +372,7 @@ export function AppSidebar({ className }: { className?: string }) {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem 
                     onClick={logout} 
-                    className="text-xs text-red-500 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/30 cursor-pointer rounded-md"
+                    className="text-xs text-red-500 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/30 cursor-pointer rounded"
                   >
                     <LogOut className="mr-2 size-3.5" />
                     <span>Sign Out</span>
