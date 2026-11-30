@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Plus, RefreshCcw, CheckCircle2, MessageCircle, Copy, Key, User } from 'lucide-react';
+import { Plus, RefreshCcw, CheckCircle2, MessageCircle, Copy, Key, User, Phone, Mail, KeyRound } from 'lucide-react';
 
 import { 
   Dialog, 
@@ -13,11 +13,11 @@ import {
   DialogDescription, 
   DialogHeader, 
   DialogTitle, 
-  DialogTrigger 
 } from '@/components/ui/dialog';
 import { 
   Form, 
   FormControl, 
+  FormDescription, 
   FormField, 
   FormItem, 
   FormLabel, 
@@ -34,67 +34,80 @@ import {
 } from '@/components/ui/select';
 
 import { CreateStaffSchema, CreateStaffPayload, createStaffMember } from '@/api/team';
-import { fetchWarehouses, Warehouse } from '@/api/inventory/warehouses';
+
+interface SuccessCashierData {
+  name: string;
+  phone_number: string;
+  email?: string;
+  username: string;
+  password: string;
+  pin: string;
+}
 
 export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
   const t = useTranslations('Team');
   const [open, setOpen] = useState(false);
-  const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
-  const [isLoadingWarehouses, setIsLoadingWarehouses] = useState(true);
-  const [successData, setSuccessData] = useState<{name: string, username: string, password: string} | null>(null);
+  const [successData, setSuccessData] = useState<SuccessCashierData | null>(null);
 
   const form = useForm<CreateStaffPayload>({
     resolver: zodResolver(CreateStaffSchema),
     defaultValues: {
       name: '',
-      username: '',
+      phone_number: '',
+      email: '',
       password: '',
+      pin: '',
       role: 'staff_cashier',
-      assigned_warehouses: [],
     },
   });
 
-  const generatePassword = (length = 16) => {
-    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
-    
-    // Create a typed array to hold random 32-bit unsigned integers
+  const generatePassword = (length = 12) => {
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
     const randomValues = new Uint32Array(length);
-    
-    // Populate the array with cryptographically secure random numbers
     crypto.getRandomValues(randomValues);
-    
     let password = "";
     for (let i = 0; i < length; i++) {
-      // Use the secure random number modulo the characters length
       password += chars.charAt(randomValues[i] % chars.length);
     }
-    
     return password;
+  };
+
+  const generatePin = () => {
+    const randomValues = new Uint32Array(4);
+    crypto.getRandomValues(randomValues);
+    let pin = "";
+    for (let i = 0; i < 4; i++) {
+      pin += (randomValues[i] % 10).toString();
+    }
+    return pin;
   };
 
   useEffect(() => {
     if (open) {
       setSuccessData(null);
-      setIsLoadingWarehouses(true);
-      fetchWarehouses()
-        .then(setWarehouses)
-        .catch(() => toast.error(t('error.loadWarehouses')))
-        .finally(() => setIsLoadingWarehouses(false));
       form.reset({
         name: '',
-        username: '',
+        phone_number: '',
+        email: '',
         password: generatePassword(),
+        pin: generatePin(),
         role: 'staff_cashier',
-        assigned_warehouses: [],
       });
     }
-  }, [open, form, t]);
+  }, [open, form]);
 
   const onSubmit = async (data: CreateStaffPayload) => {
     try {
-      await createStaffMember(data);
+      const result = await createStaffMember(data);
       toast.success(t('success.created'));
-      setSuccessData({ name: data.name, username: data.username, password: data.password });
+      setSuccessData({
+        name: data.name,
+        phone_number: data.phone_number,
+        email: data.email || '',
+        username: result.username || data.username || data.phone_number,
+        password: data.password,
+        pin: data.pin,
+      });
       onSuccess();
     } catch (error: any) {
       let errorMessage = t('error.create');
@@ -123,42 +136,62 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
         <Plus className="mr-2 h-4 w-4" />
         {t('addStaff')}
       </Button>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[460px] rounded-3xl">
         {successData ? (
-          <div className="flex flex-col items-center justify-center space-y-6 py-6 text-center">
+          <div className="flex flex-col items-center justify-center space-y-5 py-4 text-center">
             <DialogHeader className="flex flex-col items-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-                <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-500" />
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
+                <CheckCircle2 className="h-8 w-8" />
               </div>
-              <DialogTitle className="text-2xl font-bold">{t('form.successScreenTitle')}</DialogTitle>
-              <DialogDescription className="text-center pt-2">
+              <DialogTitle className="text-xl font-bold">{t('form.successScreenTitle')}</DialogTitle>
+              <DialogDescription className="text-center pt-1 text-xs">
                 {t('form.successScreenDesc')}
               </DialogDescription>
             </DialogHeader>
             
-            <div className="bg-muted w-full rounded-xl p-5 space-y-4 text-left border shadow-inner">
+            <div className="bg-muted/60 w-full rounded-2xl p-4 space-y-3 text-left border">
               <div className="flex items-center space-x-3">
                 <div className="bg-background p-2 rounded-lg border">
-                  <User className="h-5 w-5 text-muted-foreground" />
+                  <User className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">{t('form.username')}</p>
-                  <p className="font-semibold">{successData.username}</p>
+                  <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">{t('form.fullName')}</p>
+                  <p className="text-sm font-semibold">{successData.name} <span className="text-xs text-muted-foreground font-normal">(@{successData.username})</span></p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-3">
+                <div className="bg-background p-2 rounded-lg border">
+                  <Phone className="h-4 w-4 text-muted-foreground" />
+                </div>
+                <div className="flex-1">
+                  <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">{t('form.phoneNumber')}</p>
+                  <p className="text-sm font-semibold">{successData.phone_number}</p>
                 </div>
               </div>
               
               <div className="flex items-center space-x-3">
                 <div className="bg-background p-2 rounded-lg border">
-                  <Key className="h-5 w-5 text-muted-foreground" />
+                  <Key className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">{t('form.password')}</p>
-                  <p className="font-mono font-semibold tracking-wide">{successData.password}</p>
+                  <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">{t('form.password')}</p>
+                  <p className="font-mono text-sm font-bold tracking-wide">{successData.password}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-3">
+                <div className="bg-background p-2 rounded-lg border">
+                  <KeyRound className="h-4 w-4 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">{t('form.pin')}</p>
+                  <p className="font-mono text-base font-black text-primary tracking-widest">{successData.pin}</p>
                 </div>
               </div>
             </div>
             
-            <div className="flex w-full space-x-3 pt-4">
+            <div className="flex w-full space-x-3 pt-2">
               <Button 
                 variant="outline" 
                 className="flex-1"
@@ -167,18 +200,14 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
                 {t('form.done')}
               </Button>
               <Button 
-                className="flex-1 bg-[#25D366] hover:bg-[#128C7E] text-white"
+                className="flex-1 bg-[#25D366] hover:bg-[#128C7E] text-white gap-2 font-semibold"
                 onClick={() => {
-                  const msg = t('form.whatsappMessage', { 
-                    name: successData.name, 
-                    username: successData.username, 
-                    password: successData.password, 
-                    url: window.location.origin 
-                  });
+                  const terminalUrl = window.location.origin.replace(':3001', ':3003');
+                  const msg = `Hello ${successData.name}, your cashier account on Biashara POS is ready:\n- Phone: ${successData.phone_number}\n- Username: ${successData.username}\n- Password: ${successData.password}\n- 4-Digit Security PIN: ${successData.pin}\n\nAccess terminal at: ${terminalUrl}`;
                   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
                 }}
               >
-                <MessageCircle className="mr-2 h-4 w-4" />
+                <MessageCircle className="h-4 w-4" />
                 {t('form.shareWhatsApp')}
               </Button>
             </div>
@@ -186,19 +215,20 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle>{t('addStaff')}</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-xl font-bold">{t('addStaff')}</DialogTitle>
+              <DialogDescription className="text-xs">
                 {t('addStaffDesc')}
               </DialogDescription>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3.5 pt-1">
+                {/* Full Name */}
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('form.fullName')}</FormLabel>
+                      <FormLabel className="text-xs font-semibold">{t('form.fullName')} *</FormLabel>
                       <FormControl>
                         <Input placeholder={t('form.fullNamePlaceholder')} {...field} />
                       </FormControl>
@@ -206,25 +236,44 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
                     </FormItem>
                   )}
                 />
+
+                {/* Phone Number */}
                 <FormField
                   control={form.control}
-                  name="username"
+                  name="phone_number"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('form.username')}</FormLabel>
+                      <FormLabel className="text-xs font-semibold">{t('form.phoneNumber')} *</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('form.usernamePlaceholder')} {...field} />
+                        <Input type="tel" placeholder={t('form.phoneNumberPlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
+
+                {/* Email Address (Optional) */}
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-semibold">{t('form.email')}</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder={t('form.emailPlaceholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Password with generator */}
                 <FormField
                   control={form.control}
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('form.password')}</FormLabel>
+                      <FormLabel className="text-xs font-semibold">{t('form.password')} *</FormLabel>
                       <FormControl>
                         <div className="flex gap-2">
                           <Input type="text" placeholder={t('form.passwordPlaceholder')} {...field} />
@@ -243,53 +292,65 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
                     </FormItem>
                   )}
                 />
+
+                {/* 4-Digit Security PIN */}
+                <FormField
+                  control={form.control}
+                  name="pin"
+                  render={({ field }) => (
+                    <FormItem>
+                      <div className="flex items-center justify-between">
+                        <FormLabel className="text-xs font-semibold">{t('form.pin')} *</FormLabel>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-6 text-[10px] text-muted-foreground hover:text-primary px-1.5"
+                          onClick={() => form.setValue('pin', generatePin())}
+                        >
+                          Auto-generate PIN
+                        </Button>
+                      </div>
+                      <FormControl>
+                        <Input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={4}
+                          placeholder={t('form.pinPlaceholder')}
+                          className="font-mono text-center tracking-widest text-base font-bold"
+                          {...field}
+                          onChange={(e) => {
+                            const val = e.target.value.replace(/\D/g, '').slice(0, 4);
+                            field.onChange(val);
+                          }}
+                        />
+                      </FormControl>
+                      <FormDescription className="text-[10px]">
+                        {t('form.pinHelp')}
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Role (Staff Cashier by default) */}
                 <FormField
                   control={form.control}
                   name="role"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('form.role')}</FormLabel>
+                      <FormLabel className="text-xs font-semibold">{t('form.role')}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="w-full">
                             <SelectValue placeholder={t('form.rolePlaceholder')}>
-                              {field.value === 'staff_manager' ? t('roles.managerDesc') : field.value === 'staff_cashier' ? t('roles.cashierDesc') : t('form.rolePlaceholder')}
+                              {field.value === 'staff_manager' ? t('roles.managerDesc') : t('roles.cashierDesc')}
                             </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="staff_manager">{t('roles.managerDesc')}</SelectItem>
                           <SelectItem value="staff_cashier">{t('roles.cashierDesc')}</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="assigned_warehouses"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('form.location')}</FormLabel>
-                      <Select 
-                        onValueChange={(val) => field.onChange([val])} 
-                        defaultValue={field.value?.[0]}
-                        value={field.value?.[0]}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="w-full" disabled={isLoadingWarehouses}>
-                            <SelectValue placeholder={isLoadingWarehouses ? t('form.loadingWarehouses') : t('form.locationPlaceholder')}>
-                              {field.value?.[0] ? warehouses.find(wh => wh.id.toString() === field.value?.[0])?.name || t('form.locationPlaceholder') : isLoadingWarehouses ? t('form.loadingWarehouses') : t('form.locationPlaceholder')}
-                            </SelectValue>
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {warehouses.map(wh => (
-                            <SelectItem key={wh.id} value={wh.id.toString()}>
-                              {wh.name} {wh.code ? `(${wh.code})` : ''}
-                            </SelectItem>
-                          ))}
+                          <SelectItem value="staff_manager">{t('roles.managerDesc')}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -297,8 +358,8 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
                   )}
                 />
                 
-                <div className="flex justify-end pt-4">
-                  <Button type="submit" disabled={form.formState.isSubmitting}>
+                <div className="flex justify-end pt-3">
+                  <Button type="submit" className="w-full sm:w-auto" disabled={form.formState.isSubmitting}>
                     {form.formState.isSubmitting ? t('form.creating') : t('form.create')}
                   </Button>
                 </div>
