@@ -129,7 +129,10 @@ export function ProductList({ products, onEdit }: ProductListProps) {
         id: 'stock',
         accessorFn: (row) => {
           const totalStock =
-            row.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0;
+            row.variants?.reduce(
+              (sum, v) => sum + Number(v.stock_quantity ?? v.total_stock ?? 0),
+              0
+            ) || 0;
           const unit =
             row.variants?.[0]?.unit_of_measure ||
             (row.variants?.[0]?.attributes?.unit as string) ||
