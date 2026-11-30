@@ -180,7 +180,7 @@ export function AppSidebar({ className }: { className?: string }) {
 
       <Sidebar className={cn('border-r border-border/60 bg-sidebar', className)} collapsible="icon">
         {/* Workspace / Store Switcher Header */}
-        <SidebarHeader className="border-b border-sidebar-border/40 p-2">
+        <SidebarHeader className="border-b border-sidebar-border/40 p-2 group-data-[collapsible=icon]:p-1.5">
           <SidebarMenu>
             <SidebarMenuItem className="group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
               <DropdownMenu>
@@ -240,7 +240,7 @@ export function AppSidebar({ className }: { className?: string }) {
         </SidebarHeader>
 
         {/* Navigation Content */}
-        <SidebarContent className="px-2 py-2">
+        <SidebarContent className="px-2 py-2 group-data-[collapsible=icon]:px-1 group-data-[collapsible=icon]:py-2">
           <SidebarGroup>
             <SidebarGroupLabel className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70 px-2 mb-1 group-data-[collapsible=icon]:hidden">
               Platform
@@ -314,7 +314,7 @@ export function AppSidebar({ className }: { className?: string }) {
         </SidebarContent>
 
         {/* Minimal Footer */}
-        <SidebarFooter className="border-t border-sidebar-border/40 p-2">
+        <SidebarFooter className="border-t border-sidebar-border/40 p-2 group-data-[collapsible=icon]:p-1.5">
           <SidebarMenu>
             <SidebarMenuItem className="group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
               <DropdownMenu>
