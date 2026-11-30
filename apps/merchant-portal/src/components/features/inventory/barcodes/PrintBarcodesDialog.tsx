@@ -71,7 +71,10 @@ export function PrintBarcodesDialog({ open, onOpenChange, products }: PrintBarco
             name: p.name,
             barcode: rawCode,
             price: formattedPrice,
-            printCount: Math.max(1, Math.min(firstVariant?.stock_quantity || 10, 50)),
+            printCount: Math.max(
+              1,
+              Math.min(Number(firstVariant?.stock_quantity ?? firstVariant?.total_stock ?? 10), 50)
+            ),
           };
         })
       );
