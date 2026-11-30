@@ -88,6 +88,13 @@ const tenantNav: NavItem[] = [
     title: 'Warehouse',
     icon: Warehouse,
     url: '/dashboard/warehouse',
+    items: [
+      { title: 'Overview', url: '/dashboard/warehouse' },
+      { title: 'Locations', url: '/dashboard/warehouse/locations' },
+      { title: 'Transfers', url: '/dashboard/warehouse/transfers' },
+      { title: 'Receipts', url: '/dashboard/warehouse/receipts' },
+      { title: 'Stock', url: '/dashboard/warehouse/stock' },
+    ]
   },
   {
     title: 'Sales',
@@ -272,7 +279,9 @@ export function AppSidebar({ className }: { className?: string }) {
                         <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
                           <SidebarMenuSub className="my-0.5 ml-3.5 border-l border-sidebar-border/60 pl-2">
                             {item.items.map((subItem) => {
-                              const isSubActive = pathname === subItem.url || pathname.startsWith(subItem.url + '/');
+                              const isSubActive = subItem.url === item.url
+                                ? pathname === subItem.url
+                                : pathname === subItem.url || pathname.startsWith(subItem.url + '/');
                               return (
                                 <SidebarMenuSubItem key={subItem.title}>
                                   <SidebarMenuSubButton 
