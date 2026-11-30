@@ -169,7 +169,7 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         name: product.name,
         price: firstVariant?.price ? Number(firstVariant.price) : 0,
         price_currency: firstVariant?.price_currency || baseCurrency,
-        stock_quantity: firstVariant?.stock_quantity ?? 0,
+        stock_quantity: Number(firstVariant?.stock_quantity ?? firstVariant?.total_stock ?? 0),
         unit_of_measure: firstVariant?.unit_of_measure || 'Pcs',
         category: product.category ?? null,
         is_active: product.is_active ?? true,
