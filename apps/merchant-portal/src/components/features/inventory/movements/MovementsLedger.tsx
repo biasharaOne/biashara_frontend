@@ -2,10 +2,14 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { ColumnDef } from '@tanstack/react-table';
 import { StockMovement } from '@/api/inventory/movements';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Checkbox } from '@/components/ui/checkbox';
+import { DataTable } from '@/components/ui/data-table';
+import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
 import { Badge } from '@/components/ui/badge';
 import { ArrowDownLeft, ArrowRightLeft, ArrowUpRight, FileText, ShoppingCart, Activity } from 'lucide-react';
+import { useMemo } from 'react';
 
 interface MovementsLedgerProps {
   movements: StockMovement[];
@@ -14,114 +18,193 @@ interface MovementsLedgerProps {
 export function MovementsLedger({ movements }: MovementsLedgerProps) {
   const t = useTranslations('Inventory.Movements');
 
-  if (!movements.length) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-center rounded-lg border border-dashed border-border/60 bg-muted/10">
-        <div className="size-10 rounded-md bg-muted/60 flex items-center justify-center mb-3">
-          <Activity className="size-5 text-muted-foreground" />
-        </div>
-        <h3 className="text-sm font-medium text-foreground">No movements found</h3>
-        <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-          Once stock is received, transferred, or sold, it will be recorded here.
-        </p>
-      </div>
-    );
-  }
-
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'RECEIPT': return <ArrowDownLeft className="h-4 w-4 text-green-500" />;
-      case 'TRANSFER': return <ArrowRightLeft className="h-4 w-4 text-blue-500" />;
-      case 'SALE': return <ShoppingCart className="h-4 w-4 text-orange-500" />;
-      case 'RETURN': return <ArrowUpRight className="h-4 w-4 text-purple-500" />;
-      case 'ADJUSTMENT': return <FileText className="h-4 w-4 text-yellow-500" />;
-      default: return <Activity className="h-4 w-4 text-muted-foreground" />;
+      case 'RECEIPT': return <ArrowDownLeft className="size-3.5 text-emerald-500" />;
+      case 'TRANSFER': return <ArrowRightLeft className="size-3.5 text-blue-500" />;
+      case 'SALE': return <ShoppingCart className="size-3.5 text-amber-500" />;
+      case 'RETURN': return <ArrowUpRight className="size-3.5 text-purple-500" />;
+      case 'ADJUSTMENT': return <FileText className="size-3.5 text-yellow-500" />;
+      default: return <Activity className="size-3.5 text-muted-foreground" />;
     }
   };
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'RECEIPT': return 'bg-green-500/10 text-green-600 hover:bg-green-500/20';
+      case 'RECEIPT': return 'bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20';
       case 'TRANSFER': return 'bg-blue-500/10 text-blue-600 hover:bg-blue-500/20';
-      case 'SALE': return 'bg-orange-500/10 text-orange-600 hover:bg-orange-500/20';
+      case 'SALE': return 'bg-amber-500/10 text-amber-600 hover:bg-amber-500/20';
       case 'RETURN': return 'bg-purple-500/10 text-purple-600 hover:bg-purple-500/20';
       case 'ADJUSTMENT': return 'bg-yellow-500/10 text-yellow-600 hover:bg-yellow-500/20';
       default: return 'bg-muted text-muted-foreground hover:bg-muted/80';
     }
   };
 
-  return (
-    <div className="rounded-lg border border-border/60 bg-card shadow-none overflow-hidden">
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader className="bg-muted/30">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Type</TableHead>
-              <TableHead className="font-medium">Product / SKU</TableHead>
-              <TableHead className="font-medium text-right">Qty</TableHead>
-              <TableHead className="hidden md:table-cell font-medium">Locations</TableHead>
-              <TableHead className="hidden lg:table-cell font-medium">User</TableHead>
-              <TableHead className="hidden sm:table-cell font-medium">Reference</TableHead>
-              <TableHead className="text-right font-medium">Date</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {movements.map((movement) => {
-              const qty = Number(movement.quantity);
-              // Format sign based on movement type (roughly)
-              const sign = (movement.type === 'RECEIPT' || movement.type === 'RETURN') ? '+' : 
-                           (movement.type === 'SALE') ? '-' : 
-                           (qty > 0 ? '+' : ''); // Adjustments can be negative
+  const columns = useMemo<ColumnDef<StockMovement>[]>(() => [
+    {
+      id: 'select',
+      header: ({ table }) => (
+        <Checkbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && 'indeterminate')
+          }
+          onCheckedChange={(value: boolean) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+          className="translate-y-[2px]"
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(value: boolean) => row.toggleSelected(!!value)}
+          aria-label="Select row"
+          className="translate-y-[2px]"
+        />
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      accessorKey: 'type',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Type" />
+      ),
+      cell: ({ row }) => {
+        const type = row.getValue('type') as string;
+        return (
+          <Badge variant="secondary" className={`font-normal text-xs ${getTypeColor(type)}`}>
+            <span className="flex items-center gap-1">
+              {getTypeIcon(type)}
+              {type}
+            </span>
+          </Badge>
+        );
+      },
+    },
+    {
+      accessorKey: 'variant_sku',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Product / SKU" />
+      ),
+      cell: ({ row }) => (
+        <span className="block truncate max-w-[180px] font-medium text-xs text-foreground">
+          {row.getValue('variant_sku')}
+        </span>
+      ),
+    },
+    {
+      id: 'quantity',
+      accessorFn: (row) => Number(row.quantity),
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Qty" />
+      ),
+      cell: ({ row }) => {
+        const movement = row.original;
+        const qty = Number(movement.quantity);
+        const sign =
+          movement.type === 'RECEIPT' || movement.type === 'RETURN'
+            ? '+'
+            : movement.type === 'SALE'
+            ? '-'
+            : qty > 0
+            ? '+'
+            : '';
 
-              return (
-                <TableRow key={movement.id} className="group hover:bg-muted/30 transition-colors">
-                  <TableCell>
-                    <Badge variant="secondary" className={`font-medium ${getTypeColor(movement.type)}`}>
-                      <span className="flex items-center gap-1.5">
-                        {getTypeIcon(movement.type)}
-                        {movement.type}
-                      </span>
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    <span className="block truncate max-w-[200px]">{movement.variant_sku}</span>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <span className={`font-semibold ${qty > 0 && ['RECEIPT', 'RETURN'].includes(movement.type) ? 'text-green-600' : qty < 0 || movement.type === 'SALE' ? 'text-red-600' : ''}`}>
-                      {sign}{qty}
-                    </span>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                    {movement.type === 'TRANSFER' ? (
-                      <span className="flex items-center gap-1">
-                        <span className="truncate max-w-[100px]" title="From Warehouse">{movement.from_warehouse}</span>
-                        <ArrowRightLeft className="h-3 w-3" />
-                        <span className="truncate max-w-[100px]" title="To Warehouse">{movement.to_warehouse}</span>
-                      </span>
-                    ) : (
-                      <span className="truncate max-w-[200px]">
-                        {movement.to_warehouse || movement.from_warehouse || '-'}
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="hidden lg:table-cell text-sm text-muted-foreground">
-                    {movement.user_name || '-'}
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell text-sm text-muted-foreground font-mono">
-                    {movement.reference || '-'}
-                  </TableCell>
-                  <TableCell className="text-right text-sm text-muted-foreground">
-                    <div className="flex flex-col items-end">
-                      <span>{new Date(movement.created_at).toLocaleDateString()}</span>
-                      <span className="text-xs">{new Date(movement.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+        const isPositive = qty > 0 && ['RECEIPT', 'RETURN'].includes(movement.type);
+        const isNegative = qty < 0 || movement.type === 'SALE';
+
+        return (
+          <span
+            className={`text-xs font-semibold ${
+              isPositive ? 'text-emerald-600' : isNegative ? 'text-destructive' : 'text-foreground'
+            }`}
+          >
+            {sign}{qty}
+          </span>
+        );
+      },
+    },
+    {
+      id: 'locations',
+      accessorFn: (row) =>
+        row.type === 'TRANSFER'
+          ? `${row.from_warehouse} -> ${row.to_warehouse}`
+          : row.to_warehouse || row.from_warehouse || '-',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Locations" />
+      ),
+      cell: ({ row }) => {
+        const movement = row.original;
+        if (movement.type === 'TRANSFER') {
+          return (
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="truncate max-w-[90px]" title="From Warehouse">
+                {movement.from_warehouse}
+              </span>
+              <ArrowRightLeft className="size-3 shrink-0" />
+              <span className="truncate max-w-[90px]" title="To Warehouse">
+                {movement.to_warehouse}
+              </span>
+            </span>
+          );
+        }
+        return (
+          <span className="truncate max-w-[160px] text-xs text-muted-foreground block">
+            {movement.to_warehouse || movement.from_warehouse || '-'}
+          </span>
+        );
+      },
+    },
+    {
+      accessorKey: 'user_name',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="User" />
+      ),
+      cell: ({ row }) => (
+        <span className="text-xs text-muted-foreground">
+          {row.getValue('user_name') || '-'}
+        </span>
+      ),
+    },
+    {
+      accessorKey: 'reference',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Reference" />
+      ),
+      cell: ({ row }) => (
+        <span className="text-xs text-muted-foreground font-mono">
+          {row.getValue('reference') || '-'}
+        </span>
+      ),
+    },
+    {
+      accessorKey: 'created_at',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Date" />
+      ),
+      cell: ({ row }) => {
+        const dateStr = row.getValue('created_at') as string;
+        const d = new Date(dateStr);
+        return (
+          <div className="flex flex-col text-xs text-muted-foreground">
+            <span>{d.toLocaleDateString()}</span>
+            <span className="text-[11px] text-muted-foreground/70">
+              {d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </span>
+          </div>
+        );
+      },
+    },
+  ], []);
+
+  return (
+    <DataTable
+      columns={columns}
+      data={movements}
+      searchKey="variant_sku"
+      searchPlaceholder="Filter movements by SKU..."
+      emptyMessage="No movements recorded."
+    />
   );
 }
