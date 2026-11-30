@@ -5,7 +5,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useTranslations } from 'next-intl';
-import { Sparkles, ScanBarcode, ChevronDown, ChevronUp, Package } from 'lucide-react';
+import { toast } from 'sonner';
+import { Sparkles, ScanBarcode, ChevronDown, ChevronUp, Package, AlertCircle } from 'lucide-react';
 
 import {
   Dialog,
@@ -66,6 +67,7 @@ const productFormSchema = z.object({
 
   // Advanced / Optional
   cost_price: z.coerce.number().min(0).optional(),
+  cost_price_currency: z.string().min(2).default('CDF'),
   description: z.string().optional(),
 });
 
@@ -81,10 +83,34 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
 
   // Currencies: base currency defaults gracefully to CDF
   const baseCurrency = tenantDetails?.base_currency || 'CDF';
-  const exchangeRateCurrencies = Object.keys(tenantDetails?.settings?.exchange_rates || {});
+  const exchangeRates = tenantDetails?.settings?.exchange_rates || {};
+  const exchangeRateCurrencies = Object.keys(exchangeRates);
   const availableCurrencies = Array.from(
     new Set([baseCurrency, ...exchangeRateCurrencies, 'CDF', 'USD'])
   ).filter(Boolean);
+
+  /**
+   * Validates whether an active exchange rate exists for a selected currency
+   */
+  const hasExchangeRate = React.useCallback(
+    (curr?: string | null) => {
+      if (!curr) return true;
+      if (curr === baseCurrency) return true;
+      if (exchangeRates[curr] && Number(exchangeRates[curr]) > 0) return true;
+
+      // Special fallback check for USD/CDF dual-currency pair with legacy rate
+      const legacyRate = Number(tenantDetails?.current_exchange_rate || 0);
+      if (
+        ((baseCurrency === 'USD' && curr === 'CDF') ||
+          (baseCurrency === 'CDF' && curr === 'USD')) &&
+        legacyRate > 0
+      ) {
+        return true;
+      }
+      return false;
+    },
+    [baseCurrency, exchangeRates, tenantDetails?.current_exchange_rate]
+  );
 
   const [pendingImages, setPendingImages] = React.useState<File[]>([]);
   const [showAdvanced, setShowAdvanced] = React.useState(false);
@@ -105,9 +131,18 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
       category: null,
       is_active: true,
       cost_price: 0,
+      cost_price_currency: baseCurrency,
       description: '',
     },
   });
+
+  const selectedSellingCurrency = form.watch('price_currency');
+  const selectedCostCurrency = form.watch('cost_price_currency');
+  const costPriceValue = form.watch('cost_price');
+
+  const isSellingCurrencyMissingRate = !hasExchangeRate(selectedSellingCurrency);
+  const isCostCurrencyMissingRate =
+    Boolean(costPriceValue && costPriceValue > 0) && !hasExchangeRate(selectedCostCurrency);
 
   // Auto-focus barcode input on modal open for hardware barcode scanners
   React.useEffect(() => {
@@ -133,12 +168,13 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         barcode: firstVariant?.barcode || firstVariant?.sku || '',
         name: product.name,
         price: firstVariant?.price ? Number(firstVariant.price) : 0,
-        price_currency: (firstVariant as any)?.price_currency || baseCurrency,
+        price_currency: firstVariant?.price_currency || baseCurrency,
         stock_quantity: firstVariant?.stock_quantity ?? 0,
         unit_of_measure: firstVariant?.unit_of_measure || 'Pcs',
         category: product.category ?? null,
         is_active: product.is_active ?? true,
         cost_price: firstVariant?.cost_price ? Number(firstVariant.cost_price) : 0,
+        cost_price_currency: firstVariant?.cost_price_currency || baseCurrency,
         description: product.description || '',
       });
     } else {
@@ -152,6 +188,7 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         category: null,
         is_active: true,
         cost_price: 0,
+        cost_price_currency: baseCurrency,
         description: '',
       });
     }
@@ -173,10 +210,31 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
   };
 
   const onSubmit = async (values: ProductFormValues) => {
+    // 1. Verify exchange rate for selling currency if not primary
+    if (!hasExchangeRate(values.price_currency)) {
+      toast.error(
+        `Cannot save product: No exchange rate configured for selling currency ${values.price_currency}. Please set its exchange rate in Settings > Finances first.`
+      );
+      return;
+    }
+
+    // 2. Verify exchange rate for purchase/cost currency if cost price is set and not primary
+    if (
+      values.cost_price &&
+      values.cost_price > 0 &&
+      !hasExchangeRate(values.cost_price_currency)
+    ) {
+      toast.error(
+        `Cannot save product: No exchange rate configured for purchase currency ${values.cost_price_currency}. Please set its exchange rate in Settings > Finances first.`
+      );
+      return;
+    }
+
     try {
       const code = values.barcode.trim();
       const unit = values.unit_of_measure?.trim() || 'Pcs';
       const currency = values.price_currency?.trim() || baseCurrency;
+      const costCurrency = values.cost_price_currency?.trim() || baseCurrency;
 
       const variantsData: Partial<VariantFormData>[] = [
         {
@@ -184,11 +242,14 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
           sku: code,
           barcode: code,
           price: values.price,
+          price_currency: currency,
           stock_quantity: values.stock_quantity,
           unit_of_measure: unit,
           cost_price: values.cost_price || null,
+          cost_price_currency: costCurrency,
           attributes: {
             currency,
+            cost_currency: costCurrency,
             unit,
           },
         },
@@ -349,18 +410,31 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent className="rounded-md">
-                            {availableCurrencies.map((c) => (
-                              <SelectItem key={c} value={c} className="text-xs font-medium">
-                                {c}
-                              </SelectItem>
-                            ))}
+                            {availableCurrencies.map((c) => {
+                              const hasRate = hasExchangeRate(c);
+                              return (
+                                <SelectItem key={c} value={c} className="text-xs font-medium">
+                                  {c} {c === baseCurrency ? '(Base)' : !hasRate ? '⚠️' : ''}
+                                </SelectItem>
+                              );
+                            })}
                           </SelectContent>
                         </Select>
                       )}
                     />
                   </div>
+                  {isSellingCurrencyMissingRate && (
+                    <p className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1 mt-1">
+                      <AlertCircle className="size-3" />
+                      <span>
+                        No exchange rate set for {selectedSellingCurrency}. Set rate in Settings &gt; Finances.
+                      </span>
+                    </p>
+                  )}
                   {form.formState.errors.price && (
-                    <p className="text-[11px] text-destructive">{form.formState.errors.price.message}</p>
+                    <p className="text-[11px] text-destructive">
+                      {form.formState.errors.price.message}
+                    </p>
                   )}
                 </div>
 
@@ -404,7 +478,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                     />
                   </div>
                   {form.formState.errors.stock_quantity && (
-                    <p className="text-[11px] text-destructive">{form.formState.errors.stock_quantity.message}</p>
+                    <p className="text-[11px] text-destructive">
+                      {form.formState.errors.stock_quantity.message}
+                    </p>
                   )}
                 </div>
               </div>
@@ -493,30 +569,74 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                   ) : (
                     <ChevronDown className="size-3.5" />
                   )}
-                  <span>{showAdvanced ? 'Hide Advanced Options' : '+ Cost Price & Description (Optional)'}</span>
+                  <span>
+                    {showAdvanced
+                      ? 'Hide Advanced Options'
+                      : '+ Cost Price (Purchase) & Description (Optional)'}
+                  </span>
                 </button>
 
                 {showAdvanced && (
                   <div className="space-y-3 pt-3 bg-muted/20 p-3 rounded-lg border border-border/40 mt-1">
-                    <FormField
-                      control={form.control}
-                      name="cost_price"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs font-medium">Cost Price (For Profit Tracking)</FormLabel>
-                          <FormControl>
+                    {/* Compound Cost Price + Currency Input */}
+                    <div className="space-y-1.5">
+                      <Label className="text-xs font-medium text-foreground">
+                        Cost Price (Purchase Price)
+                      </Label>
+                      <div className="flex rounded-md shadow-xs">
+                        <FormField
+                          control={form.control}
+                          name="cost_price"
+                          render={({ field }) => (
                             <Input
                               type="number"
                               step="0.01"
                               min="0"
                               placeholder="0.00"
-                              className="h-8 text-xs rounded-md"
+                              className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10 bg-background"
                               {...field}
                             />
-                          </FormControl>
-                        </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="cost_price_currency"
+                          render={({ field }) => (
+                            <Select
+                              onValueChange={field.onChange}
+                              value={field.value || baseCurrency}
+                            >
+                              <SelectTrigger className="h-8.5 w-[92px] text-xs font-semibold rounded-l-none bg-muted/40 shrink-0">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="rounded-md">
+                                {availableCurrencies.map((c) => {
+                                  const hasRate = hasExchangeRate(c);
+                                  return (
+                                    <SelectItem key={c} value={c} className="text-xs font-medium">
+                                      {c} {c === baseCurrency ? '(Base)' : !hasRate ? '⚠️' : ''}
+                                    </SelectItem>
+                                  );
+                                })}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                      </div>
+                      {isCostCurrencyMissingRate && (
+                        <p className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1 mt-1">
+                          <AlertCircle className="size-3 shrink-0" />
+                          <span>
+                            No exchange rate set for purchase currency {selectedCostCurrency}. Set rate in Settings &gt; Finances.
+                          </span>
+                        </p>
                       )}
-                    />
+                      {form.formState.errors.cost_price && (
+                        <p className="text-[11px] text-destructive">
+                          {form.formState.errors.cost_price.message}
+                        </p>
+                      )}
+                    </div>
 
                     <FormField
                       control={form.control}
@@ -555,7 +675,7 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                 type="submit"
                 size="sm"
                 className="h-8 text-xs rounded-md font-medium"
-                disabled={isSaving}
+                disabled={isSaving || isSellingCurrencyMissingRate || isCostCurrencyMissingRate}
               >
                 {isSaving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Product'}
               </Button>
