@@ -15,7 +15,7 @@ import { fetchStaffMembers, updateStaffMember, deleteStaffMember } from '@/api/t
 import { AddStaffDialog } from '@/components/features/team/AddStaffDialog';
 import { EditStaffDialog } from '@/components/features/team/EditStaffDialog';
 import { SetStaffPinDialog } from '@/components/features/team/SetStaffPinDialog';
-import { UserCircle2, MoreHorizontal, ShieldOff, Trash2, CheckCircle2, Edit, KeyRound } from 'lucide-react';
+import { UserCircle2, MoreHorizontal, ShieldOff, Trash2, CheckCircle2, Edit, KeyRound, Phone, Mail } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -114,6 +114,7 @@ export default function TeamPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>{t('table.user')}</TableHead>
+                  <TableHead>{t('table.contact')}</TableHead>
                   <TableHead>{t('table.role')}</TableHead>
                   <TableHead>{t('table.location')}</TableHead>
                   <TableHead>{t('table.pin')}</TableHead>
@@ -124,13 +125,13 @@ export default function TeamPage() {
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center h-24 text-muted-foreground">
+                    <TableCell colSpan={7} className="text-center h-24 text-muted-foreground">
                       {t('table.loading')}
                     </TableCell>
                   </TableRow>
                 ) : staff.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center h-24 text-muted-foreground">
+                    <TableCell colSpan={7} className="text-center h-24 text-muted-foreground">
                       {t('table.empty')}
                     </TableCell>
                   </TableRow>
@@ -142,6 +143,24 @@ export default function TeamPage() {
                         <div>
                           <p className="font-medium">{user.name || user.username}</p>
                           <p className="text-xs text-muted-foreground">@{user.username || 'unknown'}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <div className="space-y-1 text-xs">
+                          {user.phone_number ? (
+                            <div className="flex items-center gap-1.5 text-foreground font-medium">
+                              <Phone className="h-3 w-3 text-muted-foreground" />
+                              <span>{user.phone_number}</span>
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground italic text-[11px]">-</span>
+                          )}
+                          {user.email ? (
+                            <div className="flex items-center gap-1.5 text-muted-foreground text-[11px]">
+                              <Mail className="h-3 w-3" />
+                              <span>{user.email}</span>
+                            </div>
+                          ) : null}
                         </div>
                       </TableCell>
                       <TableCell>
