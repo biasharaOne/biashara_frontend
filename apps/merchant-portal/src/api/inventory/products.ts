@@ -20,7 +20,8 @@ export interface ProductVariant {
   compare_at_price?: string | number | null;
   cost_price?: string | number | null;
   cost_price_currency?: string;
-  stock_quantity: number;
+  stock_quantity?: number;
+  total_stock?: number;
   low_stock_threshold: number;
   unit_of_measure: string;
   weight?: string | number | null;
