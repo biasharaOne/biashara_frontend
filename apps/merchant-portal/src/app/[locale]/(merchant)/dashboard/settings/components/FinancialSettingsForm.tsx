@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Command,
   CommandEmpty,
@@ -47,7 +47,6 @@ const CurrencySelector = ({ field, t }: { field: any, t: any }) => {
   const [search, setSearch] = React.useState("");
 
   const STANDARD_CURRENCIES = ["USD", "CDF", "EUR", "XAF", "XOF", "KES", "ZAR", "RWF", "TZS", "UGX"];
-  // Merge standard currencies with the current custom value if it exists
   const allCurrencies = Array.from(new Set([...STANDARD_CURRENCIES, field.value?.toUpperCase()])).filter(Boolean);
 
   const filteredCurrencies = allCurrencies.filter(c => {
@@ -70,13 +69,13 @@ const CurrencySelector = ({ field, t }: { field: any, t: any }) => {
       <PopoverTrigger
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "w-full justify-between font-normal"
+          "w-full justify-between font-normal h-8 text-xs rounded-md border-border/60"
         )}
         role="combobox"
         aria-expanded={open}
       >
-        {field.value ? getCurrencyLabel(field.value) : t('currencyPlaceholder')}
-        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        <span className="truncate">{field.value ? getCurrencyLabel(field.value) : t('currencyPlaceholder')}</span>
+        <ChevronsUpDown className="ml-1.5 size-3.5 shrink-0 opacity-50" />
       </PopoverTrigger>
       <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
         <Command shouldFilter={false}>
@@ -84,23 +83,24 @@ const CurrencySelector = ({ field, t }: { field: any, t: any }) => {
             placeholder={t('currencyPlaceholder')}
             value={search}
             onValueChange={setSearch}
+            className="h-8 text-xs"
           />
           <CommandList>
             <CommandEmpty>
               {search.length >= 2 ? (
                 <div
-                  className="px-2 py-3 text-sm cursor-pointer hover:bg-muted flex items-center"
+                  className="px-2 py-2 text-xs cursor-pointer hover:bg-muted flex items-center"
                   onClick={() => {
                     field.onChange(search.toUpperCase());
                     setOpen(false);
                     setSearch("");
                   }}
                 >
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 size-3.5" />
                   Create "{search.toUpperCase()}"
                 </div>
               ) : (
-                "No currency found."
+                <span className="text-xs text-muted-foreground p-2 block">No currency found.</span>
               )}
             </CommandEmpty>
             <CommandGroup>
@@ -113,10 +113,11 @@ const CurrencySelector = ({ field, t }: { field: any, t: any }) => {
                     setOpen(false);
                     setSearch("");
                   }}
+                  className="text-xs cursor-pointer"
                 >
                   <Check
                     className={cn(
-                      "mr-2 h-4 w-4",
+                      "mr-2 size-3.5",
                       field.value === c ? "opacity-100" : "opacity-0"
                     )}
                   />
@@ -130,8 +131,9 @@ const CurrencySelector = ({ field, t }: { field: any, t: any }) => {
                     setOpen(false);
                     setSearch("");
                   }}
+                  className="text-xs cursor-pointer"
                 >
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 size-3.5" />
                   Create "{search.toUpperCase()}"
                 </CommandItem>
               )}
@@ -150,21 +152,23 @@ export function FinancialSettingsForm() {
   const formSchema = z.object({
     base_currency: z.string().min(2, "Currency code must be at least 2 characters"),
     tax_mode: z.enum(['inclusive', 'exclusive']),
-    tax_rate_percent: z.coerce.number().min(0).max(100),
+    tax_rate_percent: z.number().min(0).max(100),
     exchange_rates: z.array(
       z.object({
         currency: z.string().min(2, "Currency code must be at least 2 characters"),
-        rate: z.coerce.number().min(0.000001),
+        rate: z.number().min(0.000001),
       })
     )
   });
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema) as any,
+  type FinancialFormValues = z.infer<typeof formSchema>;
+
+  const form = useForm<FinancialFormValues>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
-      base_currency: '',
-      tax_mode: 'inclusive',
-      tax_rate_percent: 0,
+      base_currency: tenantDetails?.base_currency || 'USD',
+      tax_mode: (tenantDetails?.settings?.tax_mode as 'inclusive' | 'exclusive') || 'exclusive',
+      tax_rate_percent: tenantDetails?.settings?.tax_rate_percent || 0,
       exchange_rates: [],
     },
   });
@@ -177,26 +181,25 @@ export function FinancialSettingsForm() {
   React.useEffect(() => {
     if (tenantDetails) {
       const rates = tenantDetails.settings?.exchange_rates || {};
-      const exchangeRatesArray = Object.entries(rates).map(([currency, rate]) => ({
+      const ratesArray = Object.entries(rates).map(([currency, rate]) => ({
         currency,
-        rate: Number(rate)
+        rate: Number(rate),
       }));
 
       form.reset({
-        base_currency: tenantDetails.base_currency || '',
-        tax_mode: tenantDetails.settings?.tax_mode || 'inclusive',
+        base_currency: tenantDetails.base_currency || 'USD',
+        tax_mode: (tenantDetails.settings?.tax_mode as 'inclusive' | 'exclusive') || 'exclusive',
         tax_rate_percent: tenantDetails.settings?.tax_rate_percent || 0,
-        exchange_rates: exchangeRatesArray,
+        exchange_rates: ratesArray,
       });
     }
   }, [tenantDetails, form]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    // Convert array back to object
-    const ratesObject: Record<string, number> = {};
-    values.exchange_rates.forEach(item => {
-      ratesObject[item.currency.toUpperCase()] = item.rate;
-    });
+    const ratesObject = values.exchange_rates.reduce((acc, curr) => {
+      acc[curr.currency] = curr.rate;
+      return acc;
+    }, {} as Record<string, number>);
 
     const newSettings = {
       ...tenantDetails?.settings,
@@ -212,56 +215,55 @@ export function FinancialSettingsForm() {
   };
 
   return (
-    <Card className="border-none shadow-none bg-transparent">
-      <CardHeader className="px-0">
-        <CardTitle>{t('title')}</CardTitle>
-        <CardDescription>
+    <Card className="rounded-lg border border-border/60 bg-card overflow-hidden">
+      <CardHeader className="p-4 sm:p-5 border-b border-border/40">
+        <CardTitle className="text-sm font-semibold">{t('title')}</CardTitle>
+        <CardDescription className="text-xs text-muted-foreground mt-0.5">
           {t('description')}
         </CardDescription>
       </CardHeader>
-      <CardContent className="px-0">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-2xl">
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <CardContent className="p-4 sm:p-5 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
               <FormField
                 control={form.control}
                 name="base_currency"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('currency')}</FormLabel>
-                    <CurrencySelector field={field} t={t} />
-                    <FormDescription>
+                  <FormItem className="space-y-1.5 sm:col-span-2">
+                    <FormLabel className="text-xs font-medium">{t('currency')}</FormLabel>
+                    <div className="max-w-xs">
+                      <CurrencySelector field={field} t={t} />
+                    </div>
+                    <FormDescription className="text-[11px] text-muted-foreground/70">
                       {t('currencyDesc')}
                     </FormDescription>
-                    <FormMessage />
+                    <FormMessage className="text-[11px]" />
                   </FormItem>
                 )}
               />
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
                 name="tax_mode"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('taxMode')}</FormLabel>
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-xs font-medium">{t('taxMode')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                       <FormControl>
-                        <SelectTrigger className="w-full h-10 truncate text-left">
+                        <SelectTrigger className="w-full h-8 text-xs rounded-md border-border/60">
                           <SelectValue />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="inclusive">{t('taxInclusive')}</SelectItem>
-                        <SelectItem value="exclusive">{t('taxExclusive')}</SelectItem>
+                        <SelectItem value="inclusive" className="text-xs">{t('taxInclusive')}</SelectItem>
+                        <SelectItem value="exclusive" className="text-xs">{t('taxExclusive')}</SelectItem>
                       </SelectContent>
                     </Select>
-                    <FormDescription>
+                    <FormDescription className="text-[11px] text-muted-foreground/70">
                       {t('taxModeDesc')}
                     </FormDescription>
-                    <FormMessage />
+                    <FormMessage className="text-[11px]" />
                   </FormItem>
                 )}
               />
@@ -270,63 +272,70 @@ export function FinancialSettingsForm() {
                 control={form.control}
                 name="tax_rate_percent"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('taxRate')}</FormLabel>
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-xs font-medium">{t('taxRate')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.01" {...field} />
+                      <Input 
+                        type="number" 
+                        step="0.01" 
+                        value={field.value}
+                        onChange={(e) => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))}
+                        className="h-8 text-xs rounded-md border-border/60" 
+                      />
                     </FormControl>
-                    <FormDescription>
+                    <FormDescription className="text-[11px] text-muted-foreground/70">
                       {t('taxRateDesc')}
                     </FormDescription>
-                    <FormMessage />
+                    <FormMessage className="text-[11px]" />
                   </FormItem>
                 )}
               />
             </div>
 
-            <div className="space-y-4 pt-4 border-t">
+            <div className="space-y-3 pt-4 border-t border-border/40 max-w-2xl">
               <div>
-                <h3 className="text-lg font-medium">{t('exchangeRates')}</h3>
-                <p className="text-sm text-muted-foreground">{t('exchangeRatesDesc')}</p>
+                <h4 className="text-xs font-medium text-foreground">{t('exchangeRates')}</h4>
+                <p className="text-[11px] text-muted-foreground/70">{t('exchangeRatesDesc')}</p>
               </div>
 
               {fields.map((field, index) => (
                 <div 
                   key={field.id} 
-                  className="flex flex-col sm:flex-row items-start gap-4 p-4 sm:p-0 bg-muted/40 sm:bg-transparent rounded-lg sm:rounded-none relative border sm:border-0"
+                  className="flex items-center gap-3 p-2 bg-muted/20 rounded-md border border-border/40"
                 >
                   <FormField
                     control={form.control}
                     name={`exchange_rates.${index}.currency`}
                     render={({ field: subField }) => (
-                      <FormItem className="w-full sm:flex-1">
-                        <FormLabel className="sm:hidden text-xs text-muted-foreground">Currency</FormLabel>
+                      <div className="w-[140px] shrink-0">
                         <CurrencySelector field={subField} t={t} />
-                        <FormMessage />
-                      </FormItem>
+                      </div>
                     )}
                   />
                   <FormField
                     control={form.control}
                     name={`exchange_rates.${index}.rate`}
                     render={({ field: subField }) => (
-                      <FormItem className="w-full sm:flex-1">
-                        <FormLabel className="sm:hidden text-xs text-muted-foreground">Exchange Rate</FormLabel>
-                        <FormControl>
-                          <Input type="number" step="0.000001" placeholder="Exchange Rate" {...subField} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
+                      <div className="flex-1">
+                        <Input 
+                          type="number" 
+                          step="0.000001" 
+                          placeholder="Rate" 
+                          value={subField.value}
+                          onChange={(e) => subField.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))}
+                          className="h-8 text-xs rounded-md border-border/60"
+                        />
+                      </div>
                     )}
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="absolute top-2 right-2 sm:static text-destructive hover:bg-destructive/10"
+                    className="size-8 text-destructive hover:bg-destructive/10"
                     onClick={() => remove(index)}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="size-3.5" />
                   </Button>
                 </div>
               ))}
@@ -335,20 +344,22 @@ export function FinancialSettingsForm() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="mt-2"
+                className="h-8 px-2.5 text-xs font-medium rounded-md border-border/60"
                 onClick={() => append({ currency: "", rate: 1 })}
               >
-                <Plus className="mr-2 h-4 w-4" />
-                {t('addCurrency')}
+                <Plus className="mr-1.5 size-3.5" />
+                <span>{t('addCurrency')}</span>
               </Button>
             </div>
-
-            <Button type="submit" disabled={isUpdatingSettings} className="w-full sm:w-auto">
+          </CardContent>
+          <CardFooter className="px-4 py-3 sm:px-5 bg-muted/15 border-t border-border/40 flex items-center justify-between">
+            <p className="text-[11px] text-muted-foreground">Currency and tax parameters apply across catalog and POS transactions.</p>
+            <Button type="submit" size="sm" disabled={isUpdatingSettings} className="h-8 px-3 text-xs font-medium rounded-md">
               {isUpdatingSettings ? t('saving') : t('save')}
             </Button>
-          </form>
-        </Form>
-      </CardContent>
+          </CardFooter>
+        </form>
+      </Form>
     </Card>
   );
 }
