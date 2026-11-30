@@ -189,12 +189,12 @@ export default function TeamPage() {
         return hasPin ? (
           <div className="inline-flex items-center gap-1.5 text-xs text-foreground font-normal">
             <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
-            <span>{t('pin.set')}</span>
+            <span className='capitalize '>{t('pin.set')}</span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-normal">
             <span className="size-1.5 rounded-full bg-muted-foreground/30 shrink-0" />
-            <span>{t('pin.notSet')}</span>
+            <span className='capitalize '>{t('pin.notSet')}</span>
           </div>
         );
       },
