@@ -132,24 +132,24 @@ export function AddStaffDialog({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <Button onClick={() => setOpen(true)}>
-        <Plus className="mr-2 h-4 w-4" />
+      <Button onClick={() => setOpen(true)} size="sm" className="h-8 rounded-md px-3 text-xs font-medium shadow-none">
+        <Plus className="mr-1.5 size-3.5" />
         {t('addStaff')}
       </Button>
-      <DialogContent className="sm:max-w-[460px] rounded-3xl">
+      <DialogContent className="sm:max-w-[460px] rounded-lg">
         {successData ? (
           <div className="flex flex-col items-center justify-center space-y-5 py-4 text-center">
             <DialogHeader className="flex flex-col items-center">
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
-                <CheckCircle2 className="h-8 w-8" />
+              <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-md bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
+                <CheckCircle2 className="size-5" />
               </div>
-              <DialogTitle className="text-xl font-bold">{t('form.successScreenTitle')}</DialogTitle>
+              <DialogTitle className="text-base font-semibold">{t('form.successScreenTitle')}</DialogTitle>
               <DialogDescription className="text-center pt-1 text-xs">
                 {t('form.successScreenDesc')}
               </DialogDescription>
             </DialogHeader>
             
-            <div className="bg-muted/60 w-full rounded-2xl p-4 space-y-3 text-left border">
+            <div className="bg-muted/40 w-full rounded-md p-3.5 space-y-2.5 text-left border border-border/60">
               <div className="flex items-center space-x-3">
                 <div className="bg-background p-2 rounded-lg border">
                   <User className="h-4 w-4 text-muted-foreground" />
