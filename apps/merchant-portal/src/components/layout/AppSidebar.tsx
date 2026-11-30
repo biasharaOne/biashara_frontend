@@ -20,7 +20,7 @@ import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UpgradePlanSheet } from '@/components/features/tenant/billing/UpgradePlanSheet';
-import { Zap, LogOut, LayoutDashboard, Store, Settings, Users, Package, ShoppingCart, BarChart3, ShieldCheck, ChevronRight, Calculator, User, ChevronsUpDown } from 'lucide-react';
+import { Zap, LogOut, LayoutDashboard, Store, Settings, Users, Package, ShoppingCart, BarChart3, ShieldCheck, ChevronRight, Calculator, User, ChevronsUpDown, Warehouse } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -54,7 +54,15 @@ const tenantNav: NavItem[] = [
     items: [
       { title: 'Products', url: '/dashboard/inventory/products' },
       { title: 'Categories', url: '/dashboard/inventory/categories' },
+      { title: 'Stock', url: '/dashboard/inventory/stock' },
+      { title: 'Locations', url: '/dashboard/inventory/locations' },
+      { title: 'Movements', url: '/dashboard/inventory/movements' },
     ]
+  },
+  {
+    title: 'Warehouse',
+    icon: Warehouse,
+    url: '/dashboard/warehouse',
   },
   {
     title: 'Sales',
