@@ -327,16 +327,14 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                       control={form.control}
                       name="price"
                       render={({ field }) => (
-                        <FormControl>
-                          <Input
-                            type="number"
-                            step="0.01"
-                            min="0"
-                            placeholder="0.00"
-                            className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10"
-                            {...field}
-                          />
-                        </FormControl>
+                        <Input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          placeholder="0.00"
+                          className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10"
+                          {...field}
+                        />
                       )}
                     />
                     <FormField
@@ -347,11 +345,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                           onValueChange={field.onChange}
                           value={field.value || baseCurrency}
                         >
-                          <FormControl>
-                            <SelectTrigger className="h-8.5 w-[92px] text-xs font-semibold rounded-l-none bg-muted/30 shrink-0">
-                              <SelectValue />
-                            </SelectTrigger>
-                          </FormControl>
+                          <SelectTrigger className="h-8.5 w-[92px] text-xs font-semibold rounded-l-none bg-muted/30 shrink-0">
+                            <SelectValue />
+                          </SelectTrigger>
                           <SelectContent className="rounded-md">
                             {availableCurrencies.map((c) => (
                               <SelectItem key={c} value={c} className="text-xs font-medium">
@@ -376,16 +372,14 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                       control={form.control}
                       name="stock_quantity"
                       render={({ field }) => (
-                        <FormControl>
-                          <Input
-                            type="number"
-                            step="1"
-                            min="0"
-                            placeholder="0"
-                            className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10"
-                            {...field}
-                          />
-                        </FormControl>
+                        <Input
+                          type="number"
+                          step="1"
+                          min="0"
+                          placeholder="0"
+                          className="h-8.5 text-xs rounded-r-none border-r-0 focus-visible:z-10"
+                          {...field}
+                        />
                       )}
                     />
                     <FormField
