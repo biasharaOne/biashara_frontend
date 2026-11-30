@@ -52,6 +52,8 @@ export function EditStaffDialog({ user, open, onOpenChange, onSuccess }: EditSta
     resolver: zodResolver(EditStaffSchema),
     defaultValues: {
       name: '',
+      phone_number: '',
+      email: '',
       username: '',
       role: 'staff_cashier',
       assigned_warehouses: [],
@@ -79,6 +81,8 @@ export function EditStaffDialog({ user, open, onOpenChange, onSuccess }: EditSta
       if (user) {
         form.reset({
           name: user.name || '',
+          phone_number: user.phone_number || '',
+          email: user.email || '',
           username: user.username || '',
           password: '',
           role: user.role === 'STAFF_MANAGER' || user.role === 'staff_manager' ? 'staff_manager' : 'staff_cashier',
@@ -209,6 +213,32 @@ export function EditStaffDialog({ user, open, onOpenChange, onSuccess }: EditSta
                       <FormLabel>{t('form.fullName')}</FormLabel>
                       <FormControl>
                         <Input placeholder={t('form.fullNamePlaceholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phone_number"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('form.phoneNumber')}</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder={t('form.phoneNumberPlaceholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('form.email')}</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder={t('form.emailPlaceholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
