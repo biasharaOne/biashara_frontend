@@ -1,52 +1,144 @@
-import { useQuery } from '@tanstack/react-query';
-import api from '@/api/axios';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { productService, Product, ProductFormData, VariantFormData, ProductVariant } from '@/api/inventory/products';
 
-export interface ProductImage {
-  id: string;
-  image: string;
-  url: string;
-  alt_text: string;
-}
+export type { Product, ProductVariant }; // Re-export for compatibility with ProductGrid
 
-export interface ProductVariant {
-  id: string;
-  sku: string;
-  barcode: string;
-  price: string | number;
-  stock_quantity: number;
-  attributes_display: string[];
-  images: ProductImage[];
-}
-
-export interface Product {
-  id: string;
-  name: string;
-  category: string | null;
-  category_name: string | null;
-  brand: string | null;
-  description: string;
-  variants: ProductVariant[];
-  images: ProductImage[];
-}
-
-export interface PaginatedProducts {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: Product[];
-}
+export const PRODUCT_KEYS = {
+  all: ['products'] as const,
+  list: (search?: string, category?: string) => ['products', search, category] as const,
+  detail: (id: number) => ['products', id] as const,
+};
 
 export const useProducts = (search?: string, category?: string) => {
   return useQuery({
-    queryKey: ['products', search, category],
-    queryFn: async (): Promise<Product[]> => {
-      const params = new URLSearchParams();
-      if (search) params.append('search', search);
-      if (category) params.append('category', category);
-      
-      const response = await api.get<PaginatedProducts>(`/products/?${params.toString()}`);
-      return response.data.results;
-    },
+    queryKey: PRODUCT_KEYS.list(search, category),
+    queryFn: () => productService.getProducts(search, category),
     staleTime: 60000,
   });
 };
+
+export function useCreateProduct() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: ProductFormData) => productService.createProduct(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: ['stocks'] });
+      queryClient.invalidateQueries({ queryKey: ['warehouse'] });
+      toast.success('Product created successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to create product';
+      toast.error(message);
+    },
+  });
+}
+
+export function useUpdateProduct() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: number; data: Partial<ProductFormData> }) => 
+      productService.updateProduct(id, data),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.detail(variables.id) });
+      queryClient.invalidateQueries({ queryKey: ['stocks'] });
+      queryClient.invalidateQueries({ queryKey: ['warehouse'] });
+      toast.success('Product updated successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to update product';
+      toast.error(message);
+    },
+  });
+}
+
+export function useDeleteProduct() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: number) => productService.deleteProduct(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      toast.success('Product deleted successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to delete product';
+      toast.error(message);
+    },
+  });
+}
+
+// Variant hooks
+export function useCreateVariant() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: VariantFormData) => productService.createVariant(data),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.detail(variables.product) });
+      toast.success('Variant created successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to create variant';
+      toast.error(message);
+    },
+  });
+}
+
+export function useUpdateVariant() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data, productId }: { id: number; data: Partial<VariantFormData>; productId: number }) => 
+      productService.updateVariant(id, data),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.detail(variables.productId) });
+      toast.success('Variant updated successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to update variant';
+      toast.error(message);
+    },
+  });
+}
+
+export function useDeleteVariant() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, productId }: { id: number; productId: number }) => productService.deleteVariant(id),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.detail(variables.productId) });
+      toast.success('Variant deleted successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to delete variant';
+      toast.error(message);
+    },
+  });
+}
+
+export function useUploadProductImage() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ productId, file }: { productId: number; file: File }) =>
+      productService.uploadProductImage(productId, file),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.detail(variables.productId) });
+      toast.success('Image uploaded successfully');
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || 'Failed to upload image';
+      toast.error(message);
+    },
+  });
+}
