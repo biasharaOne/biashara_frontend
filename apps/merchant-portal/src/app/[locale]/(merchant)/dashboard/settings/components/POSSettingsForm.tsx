@@ -15,10 +15,9 @@ import {
   FormItem,
   FormLabel,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 
 export function POSSettingsForm() {
@@ -68,26 +67,25 @@ export function POSSettingsForm() {
   };
 
   return (
-    <Card className="border-none shadow-none bg-transparent">
-      <CardHeader className="px-0">
-        <CardTitle>{t('title')}</CardTitle>
-        <CardDescription>
+    <Card className="rounded-lg border border-border/60 bg-card overflow-hidden">
+      <CardHeader className="p-4 sm:p-5 border-b border-border/40">
+        <CardTitle className="text-sm font-semibold">{t('title')}</CardTitle>
+        <CardDescription className="text-xs text-muted-foreground mt-0.5">
           {t('description')}
         </CardDescription>
       </CardHeader>
-      <CardContent className="px-0">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-2xl">
-            
-            <div className="space-y-4">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <CardContent className="p-4 sm:p-5 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
               <FormField
                 control={form.control}
                 name="pos_auto_print_receipt"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                    <div className="space-y-0.5">
-                      <FormLabel className="text-base">{t('autoPrint')}</FormLabel>
-                      <FormDescription>
+                  <FormItem className="flex flex-row items-center justify-between rounded-md border border-border/60 p-3">
+                    <div className="space-y-0.5 pr-2">
+                      <FormLabel className="text-xs font-medium cursor-pointer">{t('autoPrint')}</FormLabel>
+                      <FormDescription className="text-[11px] text-muted-foreground/70">
                         {t('autoPrintDesc')}
                       </FormDescription>
                     </div>
@@ -105,10 +103,10 @@ export function POSSettingsForm() {
                 control={form.control}
                 name="pos_allow_manual_discounts"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                    <div className="space-y-0.5">
-                      <FormLabel className="text-base">{t('manualDiscounts')}</FormLabel>
-                      <FormDescription>
+                  <FormItem className="flex flex-row items-center justify-between rounded-md border border-border/60 p-3">
+                    <div className="space-y-0.5 pr-2">
+                      <FormLabel className="text-xs font-medium cursor-pointer">{t('manualDiscounts')}</FormLabel>
+                      <FormDescription className="text-[11px] text-muted-foreground/70">
                         {t('manualDiscountsDesc')}
                       </FormDescription>
                     </div>
@@ -126,10 +124,10 @@ export function POSSettingsForm() {
                 control={form.control}
                 name="pos_require_customer"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                    <div className="space-y-0.5">
-                      <FormLabel className="text-base">{t('requireCustomer')}</FormLabel>
-                      <FormDescription>
+                  <FormItem className="flex flex-row items-center justify-between rounded-md border border-border/60 p-3">
+                    <div className="space-y-0.5 pr-2">
+                      <FormLabel className="text-xs font-medium cursor-pointer">{t('requireCustomer')}</FormLabel>
+                      <FormDescription className="text-[11px] text-muted-foreground/70">
                         {t('requireCustomerDesc')}
                       </FormDescription>
                     </div>
@@ -147,10 +145,10 @@ export function POSSettingsForm() {
                 control={form.control}
                 name="pos_allow_negative_inventory"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                    <div className="space-y-0.5">
-                      <FormLabel className="text-base text-destructive">{t('negative')}</FormLabel>
-                      <FormDescription>
+                  <FormItem className="flex flex-row items-center justify-between rounded-md border border-border/60 p-3">
+                    <div className="space-y-0.5 pr-2">
+                      <FormLabel className="text-xs font-medium text-destructive cursor-pointer">{t('negative')}</FormLabel>
+                      <FormDescription className="text-[11px] text-muted-foreground/70">
                         {t('negativeDesc')}
                       </FormDescription>
                     </div>
@@ -165,21 +163,21 @@ export function POSSettingsForm() {
               />
             </div>
 
-            <div className="space-y-6 pt-4 border-t">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl pt-4 border-t border-border/40">
               <FormField
                 control={form.control}
                 name="pos_receipt_header"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('header')}</FormLabel>
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-xs font-medium">{t('header')}</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder="Tax ID: 123456789" 
-                        className="resize-none h-20" 
+                        className="resize-none h-16 text-xs rounded-md border-border/60" 
                         {...field} 
                       />
                     </FormControl>
-                    <FormDescription>
+                    <FormDescription className="text-[11px] text-muted-foreground/70">
                       {t('headerDesc')}
                     </FormDescription>
                   </FormItem>
@@ -190,29 +188,31 @@ export function POSSettingsForm() {
                 control={form.control}
                 name="pos_receipt_footer"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('footer')}</FormLabel>
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-xs font-medium">{t('footer')}</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Thank you for shopping with us! No refunds after 7 days." 
-                        className="resize-none h-20" 
+                        placeholder="Thank you for shopping with us!" 
+                        className="resize-none h-16 text-xs rounded-md border-border/60" 
                         {...field} 
                       />
                     </FormControl>
-                    <FormDescription>
+                    <FormDescription className="text-[11px] text-muted-foreground/70">
                       {t('footerDesc')}
                     </FormDescription>
                   </FormItem>
                 )}
               />
             </div>
-
-            <Button type="submit" disabled={isUpdatingSettings}>
+          </CardContent>
+          <CardFooter className="px-4 py-3 sm:px-5 bg-muted/15 border-t border-border/40 flex items-center justify-between">
+            <p className="text-[11px] text-muted-foreground">Changes take effect immediately on all cashier terminals.</p>
+            <Button type="submit" size="sm" disabled={isUpdatingSettings} className="h-8 px-3 text-xs font-medium rounded-md">
               {isUpdatingSettings ? t('saving') : t('save')}
             </Button>
-          </form>
-        </Form>
-      </CardContent>
+          </CardFooter>
+        </form>
+      </Form>
     </Card>
   );
 }
