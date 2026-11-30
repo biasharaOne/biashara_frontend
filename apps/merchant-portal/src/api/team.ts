@@ -8,18 +8,26 @@ export type StaffRoleType = z.infer<typeof StaffRole>;
 // Validation schema for creating a staff member
 export const CreateStaffSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
-  username: z.string().min(4, 'Username must be at least 4 characters'),
+  phone_number: z.string().min(5, 'Please enter a valid phone number'),
+  email: z.string().email('Please enter a valid email address').optional().or(z.literal('')),
   password: z.string().min(6, 'Password must be at least 6 characters'),
+  pin: z.string().regex(/^\d{4}$/, 'PIN must be exactly 4 digits'),
   role: StaffRole,
-  assigned_warehouses: z.array(z.string()).min(1, 'Please select at least one warehouse (zone)'),
+  username: z.string().min(3, 'Username must be at least 3 characters').optional().or(z.literal('')),
+  assigned_warehouses: z.array(z.string()).optional(),
 });
 
 export type CreateStaffPayload = z.infer<typeof CreateStaffSchema>;
 
 // Validation schema for editing a staff member
-export const EditStaffSchema = CreateStaffSchema.extend({
-  username: z.string().min(4, 'Username must be at least 4 characters').optional(),
+export const EditStaffSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  phone_number: z.string().optional().or(z.literal('')),
+  email: z.string().email('Please enter a valid email address').optional().or(z.literal('')),
+  username: z.string().min(3, 'Username must be at least 3 characters').optional().or(z.literal('')),
   password: z.string().min(6, 'Password must be at least 6 characters').optional().or(z.literal('')),
+  role: StaffRole,
+  assigned_warehouses: z.array(z.string()).optional(),
 });
 
 export type EditStaffPayload = z.infer<typeof EditStaffSchema>;
