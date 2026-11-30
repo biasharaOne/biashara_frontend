@@ -7,11 +7,17 @@ import { Product } from '@/api/inventory/products';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DataTable } from '@/components/ui/data-table';
 import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, Edit, Trash2, Package } from 'lucide-react';
+import { MoreHorizontal, Edit, Trash2, Package, Printer, ScanBarcode } from 'lucide-react';
 import { useDeleteProduct } from '@/hooks/useProducts';
 import { useMemo, useCallback } from 'react';
+import { PrintBarcodesDialog } from '@/components/features/inventory/barcodes/PrintBarcodesDialog';
 
 interface ProductListProps {
   products: Product[];
@@ -22,171 +28,218 @@ export function ProductList({ products, onEdit }: ProductListProps) {
   const t = useTranslations('Inventory.Products');
   const deleteProduct = useDeleteProduct();
 
-  const handleDelete = useCallback((id: number) => {
-    if (window.confirm(t('deleteConfirm.description'))) {
-      deleteProduct.mutate(id);
-    }
-  }, [deleteProduct, t]);
+  const [isPrintOpen, setIsPrintOpen] = React.useState(false);
+  const [productsToPrint, setProductsToPrint] = React.useState<Product[]>([]);
 
-  const columns = useMemo<ColumnDef<Product>[]>(() => [
-    {
-      id: 'select',
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && 'indeterminate')
-          }
-          onCheckedChange={(value: boolean) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-          className="translate-y-[2px]"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value: boolean) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-          className="translate-y-[2px]"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
+  const handleDelete = useCallback(
+    (id: number) => {
+      if (window.confirm(t('deleteConfirm.description'))) {
+        deleteProduct.mutate(id);
+      }
     },
-    {
-      accessorKey: 'name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('table.name')} />
-      ),
-      cell: ({ row }) => {
-        const product = row.original;
-        const variantCount = product.variants?.length || 0;
-        return (
-          <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-md bg-muted/60 flex items-center justify-center shrink-0">
-              <Package className="size-4 text-muted-foreground" />
+    [deleteProduct, t]
+  );
+
+  const columns = useMemo<ColumnDef<Product>[]>(
+    () => [
+      {
+        id: 'select',
+        header: ({ table }) => (
+          <Checkbox
+            checked={
+              table.getIsAllPageRowsSelected() ||
+              (table.getIsSomePageRowsSelected() && 'indeterminate')
+            }
+            onCheckedChange={(value: boolean) => table.toggleAllPageRowsSelected(!!value)}
+            aria-label="Select all"
+            className="translate-y-[2px]"
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            checked={row.getIsSelected()}
+            onCheckedChange={(value: boolean) => row.toggleSelected(!!value)}
+            aria-label="Select row"
+            className="translate-y-[2px]"
+          />
+        ),
+        enableSorting: false,
+        enableHiding: false,
+      },
+      {
+        accessorKey: 'name',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title={t('table.name')} />
+        ),
+        cell: ({ row }) => {
+          const product = row.original;
+          const firstVariant = product.variants?.[0];
+          const barcode = firstVariant?.barcode || firstVariant?.sku;
+          return (
+            <div className="flex items-center gap-2.5">
+              <div className="size-8 rounded-md bg-muted/60 flex items-center justify-center shrink-0">
+                <Package className="size-4 text-muted-foreground" />
+              </div>
+              <div className="min-w-0">
+                <span className="block truncate max-w-[200px] sm:max-w-[280px] font-medium text-xs text-foreground">
+                  {product.name}
+                </span>
+                {barcode && (
+                  <span className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                    <ScanBarcode className="size-2.5" />
+                    <span>{barcode}</span>
+                  </span>
+                )}
+              </div>
             </div>
-            <div>
-              <span className="block truncate max-w-[200px] sm:max-w-[280px] font-medium text-xs text-foreground">
-                {product.name}
+          );
+        },
+      },
+      {
+        accessorKey: 'category_name',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title={t('table.category')} />
+        ),
+        cell: ({ row }) => (
+          <span className="text-muted-foreground text-xs">
+            {row.getValue('category_name') || '--'}
+          </span>
+        ),
+      },
+      {
+        id: 'price',
+        accessorFn: (row) =>
+          row.variants && row.variants.length > 0 ? row.variants[0].price : '-',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title={t('table.price')} />
+        ),
+        cell: ({ row }) => (
+          <span className="text-xs font-medium text-foreground">
+            {row.getValue('price')}
+          </span>
+        ),
+      },
+      {
+        id: 'stock',
+        accessorFn: (row) =>
+          row.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0,
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title={t('table.stock')} />
+        ),
+        cell: ({ row }) => {
+          const totalStock = row.getValue('stock') as number;
+          return (
+            <div className="flex items-center gap-1.5 text-xs">
+              <div
+                className={`size-1.5 rounded-full ${
+                  totalStock > 0 ? 'bg-emerald-500' : 'bg-destructive'
+                }`}
+              />
+              <span className="font-medium text-foreground">{totalStock} in stock</span>
+            </div>
+          );
+        },
+      },
+      {
+        accessorKey: 'is_active',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title={t('table.status')} />
+        ),
+        cell: ({ row }) => {
+          const isActive = row.getValue('is_active') as boolean;
+          return (
+            <div className="flex items-center gap-1.5 text-xs">
+              <div
+                className={`size-1.5 rounded-full ${
+                  isActive ? 'bg-emerald-500' : 'bg-muted-foreground/60'
+                }`}
+              />
+              <span className="text-muted-foreground text-xs font-normal">
+                {isActive ? t('status.active') : t('status.inactive')}
               </span>
-              {variantCount > 1 && (
-                <span className="text-[11px] text-muted-foreground">{variantCount} variants</span>
-              )}
             </div>
-          </div>
-        );
+          );
+        },
       },
-    },
-    {
-      accessorKey: 'category_name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('table.category')} />
-      ),
-      cell: ({ row }) => (
-        <span className="text-muted-foreground text-xs">
-          {row.getValue('category_name') || '-'}
-        </span>
-      ),
-    },
-    {
-      id: 'price',
-      accessorFn: (row) => (row.variants && row.variants.length > 0 ? row.variants[0].price : '-'),
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('table.price')} />
-      ),
-      cell: ({ row }) => (
-        <span className="text-xs font-medium text-foreground">
-          {row.getValue('price')}
-        </span>
-      ),
-    },
-    {
-      id: 'stock',
-      accessorFn: (row) =>
-        row.variants?.reduce((sum, v) => sum + (v.stock_quantity || 0), 0) || 0,
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('table.stock')} />
-      ),
-      cell: ({ row }) => {
-        const totalStock = row.getValue('stock') as number;
-        return (
-          <div className="flex items-center gap-1.5 text-xs">
-            <div
-              className={`size-1.5 rounded-full ${
-                totalStock > 0 ? 'bg-emerald-500' : 'bg-destructive'
-              }`}
-            />
-            <span className="font-medium text-foreground">{totalStock} in stock</span>
-          </div>
-        );
+      {
+        id: 'actions',
+        enableSorting: false,
+        enableHiding: false,
+        cell: ({ row }) => {
+          const product = row.original;
+          return (
+            <div className="text-right" onClick={(e) => e.stopPropagation()}>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="h-8 w-8 p-0">
+                    <span className="sr-only">Open menu</span>
+                    <MoreHorizontal className="size-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-[160px]">
+                  <DropdownMenuItem onClick={() => onEdit(product)} className="cursor-pointer">
+                    <Edit className="mr-2 size-4" />
+                    {t('actions.edit')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => {
+                      setProductsToPrint([product]);
+                      setIsPrintOpen(true);
+                    }}
+                    className="cursor-pointer"
+                  >
+                    <Printer className="mr-2 size-4" />
+                    <span>Print Barcodes</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
+                    onClick={() => handleDelete(product.id)}
+                    disabled={deleteProduct.isPending}
+                  >
+                    <Trash2 className="mr-2 size-4" />
+                    {t('actions.delete')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          );
+        },
       },
-    },
-    {
-      accessorKey: 'is_active',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('table.status')} />
-      ),
-      cell: ({ row }) => {
-        const isActive = row.getValue('is_active') as boolean;
-        return (
-          <div className="flex items-center gap-1.5 text-xs">
-            <div
-              className={`size-1.5 rounded-full ${
-                isActive ? 'bg-emerald-500' : 'bg-muted-foreground/60'
-              }`}
-            />
-            <span className="text-muted-foreground text-xs font-normal">
-              {isActive ? t('status.active') : t('status.inactive')}
-            </span>
-          </div>
-        );
-      },
-    },
-    {
-      id: 'actions',
-      enableSorting: false,
-      enableHiding: false,
-      cell: ({ row }) => {
-        const product = row.original;
-        return (
-          <div className="text-right">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-8 w-8 p-0">
-                  <span className="sr-only">Open menu</span>
-                  <MoreHorizontal className="size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[150px]">
-                <DropdownMenuItem onClick={() => onEdit(product)} className="cursor-pointer">
-                  <Edit className="mr-2 size-4" />
-                  {t('actions.edit')}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
-                  onClick={() => handleDelete(product.id)}
-                  disabled={deleteProduct.isPending}
-                >
-                  <Trash2 className="mr-2 size-4" />
-                  {t('actions.delete')}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        );
-      },
-    },
-  ], [t, handleDelete, onEdit, deleteProduct.isPending]);
+    ],
+    [t, handleDelete, onEdit, deleteProduct.isPending]
+  );
 
   return (
-    <DataTable
-      columns={columns}
-      data={products}
-      searchKey="name"
-      searchPlaceholder="Filter products..."
-      onRowClick={(product: Product) => onEdit(product)}
-      emptyMessage="No products found."
-    />
+    <>
+      <DataTable
+        columns={columns}
+        data={products}
+        searchKey="name"
+        searchPlaceholder="Filter products..."
+        onRowClick={(product: Product) => onEdit(product)}
+        emptyMessage="No products found in catalog."
+        toolbarActions={
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 text-xs rounded-md gap-1.5"
+            onClick={() => {
+              setProductsToPrint(products);
+              setIsPrintOpen(true);
+            }}
+            disabled={products.length === 0}
+          >
+            <Printer className="size-3.5 text-muted-foreground" />
+            <span>Print Barcodes</span>
+          </Button>
+        }
+      />
+
+      <PrintBarcodesDialog
+        open={isPrintOpen}
+        onOpenChange={setIsPrintOpen}
+        products={productsToPrint}
+      />
+    </>
   );
 }
