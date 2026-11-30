@@ -17,10 +17,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { authService } from '@/api/auth';
 import { useAuthStore } from '@/store/useAuthStore';
-import { User, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const userProfileSchema = z.object({
@@ -50,7 +50,6 @@ export function UserProfileForm() {
     
     setIsLoading(true);
     try {
-      // Exclude email as it is read-only
       const updateData = {
         name: data.name,
         ...(data.phone_number ? { phone_number: data.phone_number } : {}),
@@ -58,7 +57,6 @@ export function UserProfileForm() {
 
       const updatedUser = await authService.updateProfile(user.id, updateData);
       
-      // Update global auth state
       setAuth({
         ...user,
         ...updatedUser,
@@ -73,30 +71,27 @@ export function UserProfileForm() {
   }
 
   return (
-    <Card className="border-none shadow-none bg-transparent">
-      <CardHeader className="px-0 pt-0">
-        <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <User className="h-5 w-5 text-primary" />
-          {t('title')}
-        </CardTitle>
-        <CardDescription>
+    <Card className="rounded-lg border border-border/60 bg-card overflow-hidden">
+      <CardHeader className="p-4 sm:p-5 border-b border-border/40">
+        <CardTitle className="text-sm font-semibold">{t('title')}</CardTitle>
+        <CardDescription className="text-xs text-muted-foreground mt-0.5">
           {t('description')}
         </CardDescription>
       </CardHeader>
-      <CardContent className="px-0">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 max-w-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <CardContent className="p-4 sm:p-5 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('fullName')}</FormLabel>
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-xs font-medium">{t('fullName')}</FormLabel>
                     <FormControl>
-                      <Input placeholder={t('fullNamePlaceholder')} {...field} />
+                      <Input placeholder={t('fullNamePlaceholder')} {...field} className="h-8 text-xs rounded-md border-border/60" />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[11px]" />
                   </FormItem>
                 )}
               />
@@ -105,15 +100,15 @@ export function UserProfileForm() {
                 control={form.control}
                 name="email"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('email')}</FormLabel>
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-xs font-medium">{t('email')}</FormLabel>
                     <FormControl>
-                      <Input type="email" disabled {...field} className="bg-muted/50" />
+                      <Input type="email" disabled {...field} className="h-8 text-xs rounded-md border-border/60 bg-muted/30 text-muted-foreground" />
                     </FormControl>
-                    <FormDescription>
+                    <FormDescription className="text-[11px] text-muted-foreground/70">
                       {t('emailDesc')}
                     </FormDescription>
-                    <FormMessage />
+                    <FormMessage className="text-[11px]" />
                   </FormItem>
                 )}
               />
@@ -122,26 +117,28 @@ export function UserProfileForm() {
                 control={form.control}
                 name="phone_number"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('phone')}</FormLabel>
+                  <FormItem className="space-y-1.5 sm:col-span-2">
+                    <FormLabel className="text-xs font-medium">{t('phone')}</FormLabel>
                     <FormControl>
-                      <div className="relative">
-                        <Phone className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder={t('phonePlaceholder')} className="pl-10" {...field} />
+                      <div className="relative max-w-xs">
+                        <Phone className="absolute left-2.5 top-2.5 size-3 text-muted-foreground" />
+                        <Input placeholder={t('phonePlaceholder')} className="h-8 pl-8 text-xs rounded-md border-border/60" {...field} />
                       </div>
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[11px]" />
                   </FormItem>
                 )}
               />
             </div>
-
-            <Button type="submit" disabled={isLoading} className="mt-4">
+          </CardContent>
+          <CardFooter className="px-4 py-3 sm:px-5 bg-muted/15 border-t border-border/40 flex items-center justify-between">
+            <p className="text-[11px] text-muted-foreground">Your identity details are private to your workspace.</p>
+            <Button type="submit" size="sm" disabled={isLoading} className="h-8 px-3 text-xs font-medium rounded-md">
               {isLoading ? t('saving') : t('save')}
             </Button>
-          </form>
-        </Form>
-      </CardContent>
+          </CardFooter>
+        </form>
+      </Form>
     </Card>
   );
 }
