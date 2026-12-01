@@ -94,7 +94,6 @@ const tenantNav: NavItem[] = [
       { title: 'Locations', url: '/dashboard/warehouse/locations' },
       { title: 'Transfers', url: '/dashboard/warehouse/transfers' },
       { title: 'Receipts', url: '/dashboard/warehouse/receipts' },
-      { title: 'Stock', url: '/dashboard/warehouse/stock' },
     ]
   },
   {
