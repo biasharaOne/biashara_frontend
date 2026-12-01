@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { categoryService, Category, CategoryFormData } from '@/api/inventory/categories';
+import { categoryService, Category, CategoryFormData, CategoryId } from '@/api/inventory/categories';
 
 export const CATEGORY_KEYS = {
   all: ['categories'] as const,
@@ -47,7 +47,7 @@ export function useUpdateCategory() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<CategoryFormData> }) => 
+    mutationFn: ({ id, data }: { id: CategoryId; data: Partial<CategoryFormData> }) => 
       categoryService.updateCategory(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: CATEGORY_KEYS.all });
@@ -64,7 +64,7 @@ export function useDeleteCategory() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: number) => categoryService.deleteCategory(id),
+    mutationFn: (id: CategoryId) => categoryService.deleteCategory(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: CATEGORY_KEYS.all });
       queryClient.invalidateQueries({ queryKey: ['products'] });
