@@ -45,6 +45,11 @@ import {
 import { useCategories } from '@/hooks/useCategories';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
 import { generateBarcode } from '@/lib/barcode';
+import {
+  getTenantBaseCurrency,
+  getTenantCurrencies,
+  hasConfiguredExchangeRate,
+} from '@/lib/currency';
 import { ProductImageUpload } from './ProductImageUpload';
 
 interface ProductDialogProps {
@@ -81,35 +86,24 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
   const { data: categories = [] } = useCategories();
   const { tenantDetails } = useTenantSettings();
 
-  // Currencies: base currency defaults gracefully to CDF
-  const baseCurrency = tenantDetails?.base_currency || 'CDF';
-  const exchangeRates = tenantDetails?.settings?.exchange_rates || {};
-  const exchangeRateCurrencies = Object.keys(exchangeRates);
-  const availableCurrencies = Array.from(
-    new Set([baseCurrency, ...exchangeRateCurrencies, 'CDF', 'USD'])
-  ).filter(Boolean);
+  // Currencies: strictly tenant's base currency + configured exchange_rates (+ existing edit currency if legacy)
+  const baseCurrency = getTenantBaseCurrency(tenantDetails);
+  const existingVariant = product?.variants?.[0];
+  const availableCurrencies = React.useMemo(
+    () =>
+      getTenantCurrencies(tenantDetails, [
+        existingVariant?.price_currency,
+        existingVariant?.cost_price ? existingVariant?.cost_price_currency : null,
+      ]),
+    [tenantDetails, existingVariant?.price_currency, existingVariant?.cost_price, existingVariant?.cost_price_currency]
+  );
 
   /**
-   * Validates whether an active exchange rate exists for a selected currency
+   * Strictly checks whether a currency matches baseCurrency or has an explicit rate in settings.exchange_rates
    */
   const hasExchangeRate = React.useCallback(
-    (curr?: string | null) => {
-      if (!curr) return true;
-      if (curr === baseCurrency) return true;
-      if (exchangeRates[curr] && Number(exchangeRates[curr]) > 0) return true;
-
-      // Special fallback check for USD/CDF dual-currency pair with legacy rate
-      const legacyRate = Number(tenantDetails?.current_exchange_rate || 0);
-      if (
-        ((baseCurrency === 'USD' && curr === 'CDF') ||
-          (baseCurrency === 'CDF' && curr === 'USD')) &&
-        legacyRate > 0
-      ) {
-        return true;
-      }
-      return false;
-    },
-    [baseCurrency, exchangeRates, tenantDetails?.current_exchange_rate]
+    (curr?: string | null) => hasConfiguredExchangeRate(curr, tenantDetails),
+    [tenantDetails]
   );
 
   const [pendingImages, setPendingImages] = React.useState<File[]>([]);
@@ -174,7 +168,9 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         category: product.category ? String(product.category) : null,
         is_active: product.is_active ?? true,
         cost_price: firstVariant?.cost_price ? Number(firstVariant.cost_price) : 0,
-        cost_price_currency: firstVariant?.cost_price_currency || baseCurrency,
+        cost_price_currency: firstVariant?.cost_price
+          ? firstVariant?.cost_price_currency || baseCurrency
+          : baseCurrency,
         description: product.description || '',
       });
     } else {
