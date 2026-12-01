@@ -797,7 +797,7 @@
       "export": {
         "button": "Hamisha",
         "buttonSelected": "Hamisha ({count})",
-        "success": "Vitengo {count} vimehamishwa kwenye CSV.",
+        "success": "Vitengo {count} vimehamishwa kwenye Excel (.xlsx).",
         "reportTitle": "RIPOTI YA ORODHA YA VITENGO",
         "summaryTitle": "MUHTASARI",
         "meta": {
