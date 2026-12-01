@@ -34,7 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Category, CategoryFormData } from '@/api/inventory/categories';
+import { Category, CategoryFormData, CategoryId } from '@/api/inventory/categories';
 import { useCreateCategory, useUpdateCategory, useCategories } from '@/hooks/useCategories';
 
 interface CategoryDialogProps {
@@ -54,7 +54,7 @@ const PRESET_KEYS = [
 
 const categoryFormSchema = z.object({
   name: z.string().trim().min(2, 'Category Name must be at least 2 characters'),
-  parent: z.number().nullable().optional(),
+  parent: z.union([z.string(), z.number()]).nullable().optional(),
   description: z.string().optional(),
   is_active: z.boolean(),
 });
@@ -64,8 +64,8 @@ type CategoryFormValues = z.infer<typeof categoryFormSchema>;
 /**
  * Recursively collects the category ID and all descendant IDs to prevent cyclical parent selection.
  */
-function collectCategoryAndDescendantIds(category: Category): Set<number> {
-  const excluded = new Set<number>([category.id]);
+function collectCategoryAndDescendantIds(category: Category): Set<CategoryId> {
+  const excluded = new Set<CategoryId>([category.id]);
   const walk = (nodes?: Category[]) => {
     if (!nodes) return;
     for (const node of nodes) {
@@ -322,10 +322,14 @@ export function CategoryDialog({ open, onOpenChange, category }: CategoryDialogP
                             {t('form.parent')}
                           </FormLabel>
                           <Select
-                            onValueChange={(val) =>
-                              field.onChange(val === 'none' || !val ? null : parseInt(val, 10))
-                            }
-                            value={field.value != null ? field.value.toString() : 'none'}
+                            onValueChange={(val) => {
+                              if (val === 'none') {
+                                field.onChange(null);
+                              } else if (val) {
+                                field.onChange(val);
+                              }
+                            }}
+                            value={field.value ? String(field.value) : 'none'}
                           >
                             <FormControl>
                               <SelectTrigger className="h-8 text-xs rounded-md bg-background">
@@ -338,8 +342,8 @@ export function CategoryDialog({ open, onOpenChange, category }: CategoryDialogP
                               </SelectItem>
                               {parentOptions.map((opt) => (
                                 <SelectItem
-                                  key={opt.id}
-                                  value={opt.id.toString()}
+                                  key={String(opt.id)}
+                                  value={String(opt.id)}
                                   className="text-xs"
                                 >
                                   {opt.name}
