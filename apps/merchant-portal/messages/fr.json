@@ -870,6 +870,44 @@
         "active": "Actives",
         "inactive": "Inactives"
       },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "success": "{count} catégories exportées en CSV.",
+        "reportTitle": "RAPPORT DU CATALOGUE DES CATÉGORIES",
+        "summaryTitle": "RÉSUMÉ",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "taxId": "N° Impôt (NIF)",
+          "commerceReg": "Registre de commerce (RCCM)",
+          "address": "Adresse",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeSelected": "Catégories sélectionnées ({count})",
+          "scopeAll": "Toutes les catégories ({count})",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "id": "ID Catégorie",
+          "name": "Nom de la Catégorie",
+          "parent": "Catégorie Parente",
+          "description": "Description",
+          "status": "Statut",
+          "createdAt": "Date de création"
+        },
+        "summary": {
+          "totalExported": "Total exporté",
+          "activeCount": "Catégories actives",
+          "inactiveCount": "Catégories inactives",
+          "topLevelCount": "Catégories principales",
+          "subCategoryCount": "Sous-catégories"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      },
       "form": {
         "name": "Nom de la Catégorie",
         "namePlaceholder": "ex : Boissons, Alimentation, Cosmétiques",
