@@ -10,6 +10,27 @@ export const PRODUCT_KEYS = {
   detail: (id: EntityId) => ['products', id] as const,
 };
 
+function extractProductError(error: any, fallback: string): string {
+  const data = error?.response?.data;
+  if (!data) return fallback;
+  if (typeof data.message === 'string' && data.message) return data.message;
+  if (typeof data.detail === 'string' && data.detail) return data.detail;
+  for (const field of ['variants', 'sku', 'barcode', 'price_currency', 'cost_price_currency']) {
+    const val = data[field];
+    if (Array.isArray(val) && val.length > 0) {
+      const first = val[0];
+      if (typeof first === 'string') return first;
+      if (first && typeof first === 'object') {
+        const nested = Object.values(first).flat()[0];
+        if (typeof nested === 'string') return nested;
+      }
+    } else if (typeof val === 'string' && val) {
+      return val;
+    }
+  }
+  return fallback;
+}
+
 export const useProducts = (search?: string, category?: string) => {
   return useQuery({
     queryKey: PRODUCT_KEYS.list(search, category),
@@ -30,8 +51,7 @@ export function useCreateProduct() {
       toast.success('Product created successfully');
     },
     onError: (error: any) => {
-      const message = error.response?.data?.message || 'Failed to create product';
-      toast.error(message);
+      toast.error(extractProductError(error, 'Failed to create product'));
     },
   });
 }
@@ -50,8 +70,7 @@ export function useUpdateProduct() {
       toast.success('Product updated successfully');
     },
     onError: (error: any) => {
-      const message = error.response?.data?.message || 'Failed to update product';
-      toast.error(message);
+      toast.error(extractProductError(error, 'Failed to update product'));
     },
   });
 }
@@ -63,6 +82,7 @@ export function useDeleteProduct() {
     mutationFn: (id: EntityId) => productService.deleteProduct(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
+      queryClient.invalidateQueries({ queryKey: ['stocks'] });
       toast.success('Product deleted successfully');
     },
     onError: (error: any) => {
