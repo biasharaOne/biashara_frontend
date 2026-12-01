@@ -900,7 +900,7 @@
       "export": {
         "button": "Export",
         "buttonSelected": "Export ({count})",
-        "success": "Exported {count} categories to CSV.",
+        "success": "Exported {count} categories to Excel (.xlsx).",
         "reportTitle": "CATEGORIES CATALOG REPORT",
         "summaryTitle": "SUMMARY",
         "meta": {
