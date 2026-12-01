@@ -53,7 +53,8 @@ export function hasConfiguredExchangeRate(
 
 /**
  * Converts a monetary amount from `fromCurrency` into `tenantDetails.base_currency`
- * using `settings.exchange_rates` (where 1 base_currency = rate secondary_currency).
+ * using `settings.exchange_rates` (where 1 secondary_currency = rate base_currency,
+ * e.g. 1 USD = 2300 RWF or 1 USD = 2800 CDF).
  */
 export function convertToBaseCurrency(
   amount: number | string | null | undefined,
@@ -78,7 +79,7 @@ export function convertToBaseCurrency(
   }
 
   return {
-    amountInBase: numAmount / rate,
+    amountInBase: numAmount * rate,
     baseCurrency,
     rateUsed: rate,
     missingRate: false,
