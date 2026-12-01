@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -43,7 +44,7 @@ import {
 } from '@/lib/currency';
 
 const receiptSchema = z.object({
-  variant_id: z.string().min(1, 'Please select a product variant'),
+  variant_id: z.string().min(1, 'Please select a product'),
   warehouse_id: z.string().min(1, 'Please select receiving location'),
   quantity: z.number().min(0.001, 'Quantity must be greater than 0'),
   unit_cost: z.number().min(0).optional(),
@@ -68,6 +69,7 @@ export function StockReceiptDialog({
   defaultVariantId,
   onSuccess,
 }: StockReceiptDialogProps) {
+  const t = useTranslations('Inventory.Receipts');
   const queryClient = useQueryClient();
   const { tenantDetails } = useTenantSettings();
   const baseCurrency = getTenantBaseCurrency(tenantDetails);
@@ -87,9 +89,9 @@ export function StockReceiptDialog({
     return products.flatMap((product) =>
       (product.variants || []).map((variant) => ({
         id: String(variant.id),
-        sku: variant.sku,
+        sku: variant.barcode || variant.sku,
         productName: product.name,
-        price: variant.price,
+        unit: variant.unit_of_measure || (variant.attributes?.unit as string) || 'Pcs',
       }))
     );
   }, [products]);
@@ -139,7 +141,7 @@ export function StockReceiptDialog({
         reference: values.reference || undefined,
       }),
     onSuccess: () => {
-      toast.success('Inbound stock received successfully');
+      toast.success(t('dialog.success'));
       queryClient.invalidateQueries({ queryKey: ['stocks'] });
       queryClient.invalidateQueries({ queryKey: ['products'] });
       queryClient.invalidateQueries({ queryKey: ['movements'] });
@@ -158,8 +160,9 @@ export function StockReceiptDialog({
       const data = error.response?.data;
       const message =
         data?.detail ||
+        data?.message ||
         (Array.isArray(data?.currency) ? data.currency[0] : null) ||
-        'Failed to receive stock';
+        t('dialog.errorFallback');
       toast.error(message);
     },
   });
@@ -171,7 +174,7 @@ export function StockReceiptDialog({
       !hasConfiguredExchangeRate(values.currency || baseCurrency, tenantDetails)
     ) {
       toast.error(
-        `No exchange rate configured for ${values.currency}. Configure it in Settings > Finances first.`
+        t('dialog.missingRateToast', { currency: values.currency || baseCurrency })
       );
       return;
     }
@@ -183,10 +186,10 @@ export function StockReceiptDialog({
       <DialogContent className="sm:max-w-[425px] rounded-lg">
         <DialogHeader>
           <DialogTitle className="text-sm font-semibold text-foreground">
-            Receive Inbound Goods
+            {t('dialog.title')}
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Record incoming shipments and goods receipts from suppliers into a warehouse.
+            {t('dialog.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -198,12 +201,12 @@ export function StockReceiptDialog({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs font-medium text-foreground">
-                    Product Variant
+                    {t('dialog.product')}
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="h-8 text-xs rounded-md border-border/60">
-                        <SelectValue placeholder="Select product variant" />
+                        <SelectValue placeholder={t('dialog.selectProduct')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -223,32 +226,34 @@ export function StockReceiptDialog({
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="warehouse_id"
-              render={({ field }) => (
-                <FormItem className="space-y-1">
-                  <FormLabel className="text-xs font-medium text-foreground">
-                    Receiving Location
-                  </FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="h-8 text-xs rounded-md border-border/60">
-                        <SelectValue placeholder="Select warehouse" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {activeWarehouses.map((wh) => (
-                        <SelectItem key={wh.id} value={wh.id} className="text-xs">
-                          {wh.name} {wh.code ? `(${wh.code})` : ''}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage className="text-[11px]" />
-                </FormItem>
-              )}
-            />
+            {activeWarehouses.length > 1 && (
+              <FormField
+                control={form.control}
+                name="warehouse_id"
+                render={({ field }) => (
+                  <FormItem className="space-y-1">
+                    <FormLabel className="text-xs font-medium text-foreground">
+                      {t('dialog.location')}
+                    </FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="h-8 text-xs rounded-md border-border/60">
+                          <SelectValue placeholder={t('dialog.selectLocation')} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {activeWarehouses.map((wh) => (
+                          <SelectItem key={wh.id} value={wh.id} className="text-xs">
+                            {wh.name} {wh.code ? `(${wh.code})` : ''}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage className="text-[11px]" />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <FormField
               control={form.control}
@@ -256,7 +261,7 @@ export function StockReceiptDialog({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs font-medium text-foreground">
-                    Quantity Received
+                    {t('dialog.quantity')}
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -278,7 +283,8 @@ export function StockReceiptDialog({
             {/* Optional Unit Purchase Cost + Currency */}
             <div className="space-y-1">
               <Label className="text-xs font-medium text-foreground">
-                Unit Supply Cost <span className="text-muted-foreground font-normal">(Optional)</span>
+                {t('dialog.unitCost')}{' '}
+                <span className="text-muted-foreground font-normal">{t('dialog.optional')}</span>
               </Label>
               <div className="flex rounded-md shadow-xs">
                 <FormField
@@ -320,7 +326,7 @@ export function StockReceiptDialog({
               {isCostCurrencyMissingRate && (
                 <p className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1 mt-1">
                   <AlertCircle className="size-3 shrink-0" />
-                  <span>No exchange rate configured for {selectedCostCurrency}.</span>
+                  <span>{t('dialog.missingRate', { currency: selectedCostCurrency })}</span>
                 </p>
               )}
             </div>
@@ -331,11 +337,11 @@ export function StockReceiptDialog({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs font-medium text-foreground">
-                    Purchase Order / Reference
+                    {t('dialog.reference')}
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="e.g. PO-1042, Supplier delivery"
+                      placeholder={t('dialog.referencePlaceholder')}
                       className="h-8 text-xs rounded-md border-border/60"
                       {...field}
                     />
@@ -353,7 +359,7 @@ export function StockReceiptDialog({
                 className="h-8 px-3 text-xs rounded-md border-border/60"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {t('dialog.cancel')}
               </Button>
               <Button
                 type="submit"
@@ -361,7 +367,7 @@ export function StockReceiptDialog({
                 className="h-8 px-3 text-xs rounded-md"
                 disabled={receiptMutation.isPending || isCostCurrencyMissingRate}
               >
-                {receiptMutation.isPending ? 'Recording...' : 'Record Receipt'}
+                {receiptMutation.isPending ? t('dialog.submitting') : t('dialog.submit')}
               </Button>
             </div>
           </form>
