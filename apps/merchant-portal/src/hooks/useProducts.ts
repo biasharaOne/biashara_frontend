@@ -1,13 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { productService, Product, ProductFormData, VariantFormData, ProductVariant } from '@/api/inventory/products';
+import { productService, Product, ProductFormData, VariantFormData, ProductVariant, EntityId } from '@/api/inventory/products';
 
 export type { Product, ProductVariant }; // Re-export for compatibility with ProductGrid
 
 export const PRODUCT_KEYS = {
   all: ['products'] as const,
   list: (search?: string, category?: string) => ['products', search, category] as const,
-  detail: (id: number) => ['products', id] as const,
+  detail: (id: EntityId) => ['products', id] as const,
 };
 
 export const useProducts = (search?: string, category?: string) => {
@@ -40,7 +40,7 @@ export function useUpdateProduct() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<ProductFormData> }) => 
+    mutationFn: ({ id, data }: { id: EntityId; data: Partial<ProductFormData> }) => 
       productService.updateProduct(id, data),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
@@ -60,7 +60,7 @@ export function useDeleteProduct() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: number) => productService.deleteProduct(id),
+    mutationFn: (id: EntityId) => productService.deleteProduct(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
       toast.success('Product deleted successfully');
@@ -94,7 +94,7 @@ export function useUpdateVariant() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data, productId }: { id: number; data: Partial<VariantFormData>; productId: number }) => 
+    mutationFn: ({ id, data, productId }: { id: EntityId; data: Partial<VariantFormData>; productId: EntityId }) => 
       productService.updateVariant(id, data),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
@@ -112,7 +112,7 @@ export function useDeleteVariant() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, productId }: { id: number; productId: number }) => productService.deleteVariant(id),
+    mutationFn: ({ id, productId }: { id: EntityId; productId: EntityId }) => productService.deleteVariant(id),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.detail(variables.productId) });
@@ -129,7 +129,7 @@ export function useUploadProductImage() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ productId, file }: { productId: number; file: File }) =>
+    mutationFn: ({ productId, file }: { productId: EntityId; file: File }) =>
       productService.uploadProductImage(productId, file),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: PRODUCT_KEYS.all });
