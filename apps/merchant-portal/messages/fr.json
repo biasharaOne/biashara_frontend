@@ -1004,8 +1004,93 @@
     },
     "Stock": {
       "title": "Niveaux de stock",
-      "description": "Aperçu de votre stock actuel sur tous les emplacements.",
-      "adjustStock": "Ajuster le stock"
+      "description": "Suivez vos quantités en rayon, alertes de rupture et valeur totale du stock.",
+      "receiveStock": "Réceptionner",
+      "adjustStock": "Ajuster / Compter",
+      "searchPlaceholder": "Rechercher par nom de produit ou code-barres...",
+      "empty": "Aucun article en stock ne correspond au filtre actuel.",
+      "cards": {
+        "outOfStock": "Ruptures de stock",
+        "outOfStockDesc": "Articles à 0 unité — cliquer pour filtrer",
+        "lowStock": "Alertes stock bas",
+        "lowStockDesc": "Sous le seuil minimum — cliquer pour filtrer",
+        "totalUnits": "Unités disponibles",
+        "totalUnitsDesc": "Sur {skus} articles dans {locations} dépôt(s)",
+        "stockValue": "Valeur du stock ({currency})",
+        "stockValueDesc": "Vente potentielle : {retailValue}",
+        "missingRateWarning": "Certains articles ont une devise sans taux configuré et sont exclus du total."
+      },
+      "filters": {
+        "allStatuses": "Tous les statuts",
+        "needsRestock": "À réapprovisionner",
+        "outOfStock": "Rupture",
+        "lowStock": "Stock bas",
+        "healthy": "En stock",
+        "allLocations": "Tous les dépôts"
+      },
+      "table": {
+        "product": "Produit",
+        "location": "Emplacement",
+        "onHand": "Disponible",
+        "status": "Statut",
+        "value": "Valeur",
+        "lastCounted": "Dernier comptage",
+        "actions": "Actions",
+        "minThreshold": "Min : {threshold}"
+      },
+      "status": {
+        "inStock": "En stock",
+        "lowStock": "Stock bas",
+        "outOfStock": "Rupture"
+      },
+      "actions": {
+        "restock": "Réapprovisionner",
+        "adjust": "Ajuster / Compter",
+        "transfer": "Transférer"
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "success": "{count} articles de stock exportés en Excel (.xlsx).",
+        "reportTitle": "RAPPORT D'INVENTAIRE & VALORISATION DU STOCK",
+        "summaryTitle": "RÉSUMÉ DU STOCK",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "taxId": "N° Impôt (NIF)",
+          "commerceReg": "Registre de commerce (RCCM)",
+          "address": "Adresse",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeSelected": "Articles sélectionnés ({count})",
+          "scopeAll": "Tous les articles ({count})",
+          "baseCurrency": "Devise de référence",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "sku": "Code-barres / SKU",
+          "product": "Nom du produit",
+          "location": "Emplacement",
+          "quantity": "Quantité",
+          "unit": "Unité",
+          "status": "Statut",
+          "unitCost": "Coût unitaire",
+          "valueBase": "Valeur coût ({currency})",
+          "lastCounted": "Dernier comptage"
+        },
+        "summary": {
+          "totalItems": "Lignes exportées",
+          "totalUnits": "Unités totales",
+          "outOfStockCount": "Ruptures de stock",
+          "lowStockCount": "Alertes stock bas",
+          "totalCostValue": "Valeur d'achat totale ({currency})",
+          "totalRetailValue": "Valeur de vente potentielle ({currency})"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
     },
     "Movements": {
       "title": "Mouvements de stock",
