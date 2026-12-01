@@ -298,47 +298,60 @@ export function FinancialSettingsForm() {
                 <p className="text-[11px] text-muted-foreground/70">{t('exchangeRatesDesc')}</p>
               </div>
 
-              {fields.map((field, index) => (
-                <div 
-                  key={field.id} 
-                  className="flex items-center gap-3 p-2 bg-muted/20 rounded-md border border-border/40"
+              {fields.map((field, index) => {
+                const baseCurr = form.watch('base_currency') || 'CDF';
+                const rowCurrency = form.watch(`exchange_rates.${index}.currency`);
+                const rowRate = form.watch(`exchange_rates.${index}.rate`);
+
+                return (
+                <div
+                  key={field.id}
+                  className="space-y-1.5 p-2.5 bg-muted/20 rounded-md border border-border/40"
                 >
-                  <FormField
-                    control={form.control}
-                    name={`exchange_rates.${index}.currency`}
-                    render={({ field: subField }) => (
-                      <div className="w-[140px] shrink-0">
-                        <CurrencySelector field={subField} t={t} />
-                      </div>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name={`exchange_rates.${index}.rate`}
-                    render={({ field: subField }) => (
-                      <div className="flex-1">
-                        <Input 
-                          type="number" 
-                          step="0.000001" 
-                          placeholder="Rate" 
-                          value={subField.value}
-                          onChange={(e) => subField.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))}
-                          className="h-8 text-xs rounded-md border-border/60"
-                        />
-                      </div>
-                    )}
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-8 text-destructive hover:bg-destructive/10"
-                    onClick={() => remove(index)}
-                  >
-                    <Trash2 className="size-3.5" />
-                  </Button>
+                  <div className="flex items-center gap-3">
+                    <FormField
+                      control={form.control}
+                      name={`exchange_rates.${index}.currency`}
+                      render={({ field: subField }) => (
+                        <div className="w-[150px] shrink-0">
+                          <CurrencySelector field={subField} t={t} />
+                        </div>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name={`exchange_rates.${index}.rate`}
+                      render={({ field: subField }) => (
+                        <div className="flex-1">
+                          <Input 
+                            type="number" 
+                            step="0.000001" 
+                            placeholder="Rate" 
+                            value={subField.value}
+                            onChange={(e) => subField.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))}
+                            className="h-8 text-xs rounded-md border-border/60"
+                          />
+                        </div>
+                      )}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-8 text-destructive hover:bg-destructive/10"
+                      onClick={() => remove(index)}
+                    >
+                      <Trash2 className="size-3.5" />
+                    </Button>
+                  </div>
+                  {rowCurrency && Number(rowRate) > 0 && (
+                    <p className="text-[11px] text-muted-foreground pl-0.5">
+                      1 {baseCurr} = {Number(rowRate).toLocaleString(undefined, { maximumFractionDigits: 6 })} {rowCurrency}
+                    </p>
+                  )}
                 </div>
-              ))}
+                );
+              })}
 
               <Button
                 type="button"
