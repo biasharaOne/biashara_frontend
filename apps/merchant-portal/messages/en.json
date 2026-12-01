@@ -929,6 +929,7 @@
         "name": "Name",
         "category": "Category",
         "price": "Price",
+        "costPrice": "Cost Price",
         "stock": "Stock",
         "status": "Status",
         "actions": "Actions"
