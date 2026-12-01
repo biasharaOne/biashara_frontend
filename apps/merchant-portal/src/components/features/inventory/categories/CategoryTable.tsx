@@ -9,8 +9,14 @@ import { DataTable } from '@/components/ui/data-table';
 import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { StatusBadge } from '@/components/shared/StatusBadge';
-import { MoreHorizontal, Edit, Trash2 } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { MoreHorizontal, Edit, Trash2, FolderTree } from 'lucide-react';
 import { useDeleteCategory } from '@/hooks/useCategories';
 import { useMemo, useCallback } from 'react';
 
@@ -19,9 +25,12 @@ interface CategoryTableProps {
   onEdit: (category: Category) => void;
 }
 
+type StatusFilter = 'all' | 'active' | 'inactive';
+
 export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   const t = useTranslations('Inventory.Categories');
   const deleteCategory = useDeleteCategory();
+  const [statusFilter, setStatusFilter] = React.useState<StatusFilter>('all');
 
   const handleDelete = useCallback((id: number) => {
     if (window.confirm(t('deleteConfirm.description'))) {
@@ -30,10 +39,17 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   }, [deleteCategory, t]);
 
   const getParentName = useCallback((parentId: number | null) => {
-    if (!parentId) return '-';
+    if (!parentId) return '--';
     const parent = categories.find((c) => c.id === parentId);
-    return parent ? parent.name : '-';
+    return parent ? parent.name : '--';
   }, [categories]);
+
+  const filteredCategories = useMemo(() => {
+    if (statusFilter === 'all') return categories;
+    return categories.filter((c) =>
+      statusFilter === 'active' ? c.is_active : !c.is_active
+    );
+  }, [categories, statusFilter]);
 
   const columns = useMemo<ColumnDef<Category>[]>(() => [
     {
@@ -68,23 +84,23 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       cell: ({ row }) => {
         const category = row.original;
         return (
-          <div className="font-medium whitespace-nowrap">
-            {category.name}
-            <span className="block sm:hidden text-[11px] text-muted-foreground mt-0.5">{category.slug}</span>
+          <div className="flex items-center gap-2.5">
+            <div className="size-8 rounded-md bg-muted/60 flex items-center justify-center shrink-0">
+              <FolderTree className="size-4 text-muted-foreground" />
+            </div>
+            <div className="min-w-0">
+              <span className="block truncate max-w-[200px] sm:max-w-[280px] font-medium text-xs text-foreground">
+                {category.name}
+              </span>
+              {category.description && (
+                <span className="block truncate max-w-[200px] sm:max-w-[280px] text-[11px] text-muted-foreground">
+                  {category.description}
+                </span>
+              )}
+            </div>
           </div>
         );
       },
-    },
-    {
-      accessorKey: 'slug',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('table.slug')} />
-      ),
-      cell: ({ row }) => (
-        <span className="text-muted-foreground text-xs whitespace-nowrap">
-          {row.getValue('slug')}
-        </span>
-      ),
     },
     {
       id: 'parent',
@@ -106,10 +122,16 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       cell: ({ row }) => {
         const isActive = row.getValue('is_active') as boolean;
         return (
-          <StatusBadge
-            status={isActive ? 'active' : 'suspended'}
-            label={isActive ? t('status.active') : t('status.inactive')}
-          />
+          <div className="flex items-center gap-1.5 text-xs">
+            <div
+              className={`size-1.5 rounded-full ${
+                isActive ? 'bg-emerald-500' : 'bg-muted-foreground/60'
+              }`}
+            />
+            <span className="text-muted-foreground text-xs font-normal">
+              {isActive ? t('status.active') : t('status.inactive')}
+            </span>
+          </div>
         );
       },
     },
@@ -120,7 +142,7 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       cell: ({ row }) => {
         const category = row.original;
         return (
-          <div className="text-right">
+          <div className="text-right" onClick={(e) => e.stopPropagation()}>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="h-8 w-8 p-0">
@@ -128,7 +150,7 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
                   <MoreHorizontal className="size-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="w-[150px]">
                 <DropdownMenuItem onClick={() => onEdit(category)} className="cursor-pointer">
                   <Edit className="mr-2 size-4" />
                   {t('actions.edit')}
@@ -152,11 +174,32 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   return (
     <DataTable
       columns={columns}
-      data={categories}
+      data={filteredCategories}
       searchKey="name"
-      searchPlaceholder={t('searchPlaceholder') || "Filter categories..."}
+      searchPlaceholder={t('searchPlaceholder')}
       onRowClick={(cat: Category) => onEdit(cat)}
-      emptyMessage={t('searchPlaceholder') || "No categories found."}
+      emptyMessage={t('empty')}
+      toolbarActions={
+        <Select
+          value={statusFilter}
+          onValueChange={(val) => setStatusFilter(val as StatusFilter)}
+        >
+          <SelectTrigger className="h-8 w-[120px] text-xs rounded-md border-border/60 bg-transparent">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent align="end" className="rounded-md">
+            <SelectItem value="all" className="text-xs">
+              {t('filters.all')}
+            </SelectItem>
+            <SelectItem value="active" className="text-xs">
+              {t('filters.active')}
+            </SelectItem>
+            <SelectItem value="inactive" className="text-xs">
+              {t('filters.inactive')}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      }
     />
   );
 }
