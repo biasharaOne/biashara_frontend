@@ -880,10 +880,11 @@
   "Inventory": {
     "Categories": {
       "title": "Categories",
-      "description": "Manage hierarchical categories to organize your products efficiently.",
+      "description": "Group your products into simple departments for faster checkout and inventory.",
       "addCategory": "Add Category",
       "editCategory": "Edit Category",
-      "searchPlaceholder": "Search categories...",
+      "searchPlaceholder": "Filter categories...",
+      "empty": "No categories yet. Create your first department to organize products.",
       "table": {
         "name": "Name",
         "slug": "Slug",
@@ -891,17 +892,36 @@
         "status": "Status",
         "actions": "Actions"
       },
+      "filters": {
+        "all": "All",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
       "form": {
         "name": "Category Name",
-        "namePlaceholder": "e.g., Laptops",
-        "parent": "Parent Category",
-        "parentPlaceholder": "Select a parent (optional)",
-        "description": "Description",
-        "descriptionPlaceholder": "Short description of this category",
+        "namePlaceholder": "e.g., Beverages, Groceries, Cosmetics",
+        "quickPickLabel": "Quick suggestions",
+        "presets": {
+          "beverages": "Beverages",
+          "groceries": "Groceries",
+          "cosmetics": "Cosmetics",
+          "electronics": "Electronics",
+          "household": "Household",
+          "clothing": "Clothing"
+        },
+        "moreOptions": "Parent Category & Note (Optional)",
+        "hideMoreOptions": "Hide Extra Options",
+        "parent": "Parent Category (Optional)",
+        "parentPlaceholder": "None (Top-level category)",
+        "description": "Note / Description",
+        "descriptionPlaceholder": "Optional short note about products in this group...",
         "ordering": "Display Order",
-        "isActive": "Is Active",
-        "isActiveDesc": "Make this category visible in the POS and Storefront.",
-        "save": "Save Category",
+        "isActive": "Visible in POS & Catalog",
+        "isActiveDesc": "Cashiers can browse products under this category",
+        "duplicateError": "A category with this name already exists.",
+        "save": "Save Changes",
+        "create": "Create Category",
+        "saveAndAddAnother": "Save & Add Another",
         "saving": "Saving..."
       },
       "status": {
