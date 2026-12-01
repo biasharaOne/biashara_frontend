@@ -16,9 +16,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { MoreHorizontal, Edit, Trash2, FolderTree } from 'lucide-react';
+import { MoreHorizontal, Edit, Trash2, FolderTree, Download } from 'lucide-react';
+import { toast } from 'sonner';
 import { useDeleteCategory } from '@/hooks/useCategories';
 import { useMemo, useCallback } from 'react';
+import { exportToCsv } from '@/lib/csv';
 
 interface CategoryTableProps {
   categories: Category[];
@@ -50,6 +52,36 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       statusFilter === 'active' ? c.is_active : !c.is_active
     );
   }, [categories, statusFilter]);
+
+  const handleExport = useCallback(
+    (targetCategories: Category[]) => {
+      if (targetCategories.length === 0) return;
+
+      const headers = [
+        t('export.columns.name'),
+        t('export.columns.parent'),
+        t('export.columns.description'),
+        t('export.columns.status'),
+        t('export.columns.createdAt'),
+      ];
+
+      const rows = targetCategories.map((cat) => {
+        const parentName = cat.parent
+          ? categories.find((c) => c.id === cat.parent)?.name || ''
+          : '';
+        const statusLabel = cat.is_active ? t('status.active') : t('status.inactive');
+        const createdAt = cat.created_at
+          ? new Date(cat.created_at).toISOString().split('T')[0]
+          : '';
+        return [cat.name, parentName, cat.description || '', statusLabel, createdAt];
+      });
+
+      const dateStamp = new Date().toISOString().split('T')[0];
+      exportToCsv(`categories-${dateStamp}.csv`, headers, rows);
+      toast.success(t('export.success', { count: targetCategories.length }));
+    },
+    [categories, t]
+  );
 
   const columns = useMemo<ColumnDef<Category>[]>(() => [
     {
@@ -179,27 +211,52 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       searchPlaceholder={t('searchPlaceholder')}
       onRowClick={(cat: Category) => onEdit(cat)}
       emptyMessage={t('empty')}
-      toolbarActions={
-        <Select
-          value={statusFilter}
-          onValueChange={(val) => setStatusFilter(val as StatusFilter)}
-        >
-          <SelectTrigger className="h-8 w-[120px] text-xs rounded-md border-border/60 bg-transparent">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align="end" className="rounded-md">
-            <SelectItem value="all" className="text-xs">
-              {t('filters.all')}
-            </SelectItem>
-            <SelectItem value="active" className="text-xs">
-              {t('filters.active')}
-            </SelectItem>
-            <SelectItem value="inactive" className="text-xs">
-              {t('filters.inactive')}
-            </SelectItem>
-          </SelectContent>
-        </Select>
-      }
+      toolbarActions={(table) => {
+        const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
+        const allFilteredRows = table.getFilteredRowModel().rows.map((row) => row.original);
+        const hasSelection = selectedRows.length > 0;
+        const rowsToExport = hasSelection ? selectedRows : allFilteredRows;
+
+        return (
+          <div className="flex items-center gap-2">
+            <Select
+              value={statusFilter}
+              onValueChange={(val) => setStatusFilter(val as StatusFilter)}
+            >
+              <SelectTrigger className="h-8 w-[120px] text-xs rounded-md border-border/60 bg-transparent">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="end" className="rounded-md">
+                <SelectItem value="all" className="text-xs">
+                  {t('filters.all')}
+                </SelectItem>
+                <SelectItem value="active" className="text-xs">
+                  {t('filters.active')}
+                </SelectItem>
+                <SelectItem value="inactive" className="text-xs">
+                  {t('filters.inactive')}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs rounded-md border-border/60 gap-1.5"
+              onClick={() => handleExport(rowsToExport)}
+              disabled={rowsToExport.length === 0}
+            >
+              <Download className="size-3.5 text-muted-foreground" />
+              <span>
+                {hasSelection
+                  ? t('export.buttonSelected', { count: selectedRows.length })
+                  : t('export.button')}
+              </span>
+            </Button>
+          </div>
+        );
+      }}
     />
   );
 }
