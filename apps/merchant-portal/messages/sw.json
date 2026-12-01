@@ -1035,6 +1035,95 @@
         "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
       }
     },
+    "Receipts": {
+      "title": "Risiti za Hisa Zinazoingia",
+      "description": "Rekodi mizigo inayoingia, usambazaji na gharama za ununuzi.",
+      "receiveStock": "Pokea Hisa",
+      "searchPlaceholder": "Tafuta kwa bidhaa, msimbopau au kumbukumbu...",
+      "empty": "Hakuna risiti za hisa zilizorekodiwa bado.",
+      "allLocations": "Maeneo Yote",
+      "cards": {
+        "total": "Jumla ya Risiti",
+        "totalDesc": "Mizigo iliyorekodiwa",
+        "units": "Idadi Iliyopokelewa",
+        "unitsDesc": "Jumla iliyoongezwa kwenye hisa",
+        "purchaseValue": "Thamani ya Ununuzi",
+        "purchaseValueDesc": "Gharama ya jumla ({currency})",
+        "products": "Bidhaa Zilizoongezwa",
+        "productsDesc": "Aina tofauti zilizopokelewa"
+      },
+      "table": {
+        "product": "Bidhaa",
+        "location": "Eneo",
+        "quantity": "Kiasi Kilichopokelewa",
+        "unitCost": "Gharama ya Kimoja",
+        "totalValue": "Thamani Jumla",
+        "operator": "Aliyerekodi",
+        "dateReference": "Tarehe & Kumbukumbu",
+        "defaultRef": "Risiti ya Hisa"
+      },
+      "dialog": {
+        "title": "Pokea Bidhaa Zinazoingia",
+        "description": "Rekodi mizigo inayoingia kutoka kwa wasambazaji.",
+        "product": "Bidhaa",
+        "selectProduct": "Chagua bidhaa",
+        "location": "Eneo la Kupokelea",
+        "selectLocation": "Chagua eneo",
+        "quantity": "Kiasi Kilichopokelewa",
+        "unitCost": "Gharama ya Kimoja",
+        "optional": "(Si lazima)",
+        "missingRate": "Hakuna kiwango cha ubadilishaji kwa {currency}.",
+        "missingRateToast": "Hakuna kiwango cha {currency}. Weka kwenye Mipangilio > Fedha kwanza.",
+        "reference": "Agizo la Ununuzi / Kumbukumbu",
+        "referencePlaceholder": "mf. PO-1042, Mzigo wa msambazaji",
+        "cancel": "Ghairi",
+        "submit": "Hifadhi Risiti",
+        "submitting": "Inahifadhi...",
+        "success": "Hisa imepokelewa kikamilifu",
+        "errorFallback": "Imeshindwa kupokea hisa"
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "reportTitle": "RIPOTI YA RISITI ZA HISA ZINAZOINGIA",
+        "summaryTitle": "MUHTASARI WA RISITI",
+        "success": "Risiti {count} zimehamishwa kwenda Excel.",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "taxId": "Nambari ya Kodi",
+          "commerceReg": "Usajili wa Biashara",
+          "address": "Anwani",
+          "phone": "Simu",
+          "email": "Barua pepe",
+          "reportId": "Kumbukumbu ya Ripoti",
+          "scope": "Upeo",
+          "scopeAll": "Risiti Zote ({count})",
+          "scopeSelected": "Safu Zilizochaguliwa ({count})",
+          "baseCurrency": "Sarafu ya Msingi",
+          "exportedBy": "Aliyehamisha",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "date": "Tarehe",
+          "sku": "Msimbopau / SKU",
+          "product": "Bidhaa",
+          "location": "Eneo",
+          "quantity": "Kiasi",
+          "unit": "Kipimo",
+          "unitCost": "Gharama ya Kimoja",
+          "totalValue": "Thamani Jumla ({currency})",
+          "operator": "Aliyerekodi",
+          "reference": "Kumbukumbu"
+        },
+        "summary": {
+          "totalEntries": "Jumla ya Risiti",
+          "totalUnits": "Jumla ya Bidhaa Zilizopokelewa",
+          "totalPurchaseValue": "Thamani ya Ununuzi ({currency})"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
+    },
     "Stock": {
       "title": "Viwango vya Hisa",
       "description": "Fuatilia upatikanaji wa bidhaa, arifa za hisa ndogo na thamani ya duka.",
