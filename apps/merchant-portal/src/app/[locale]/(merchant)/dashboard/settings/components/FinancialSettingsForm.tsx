@@ -346,7 +346,7 @@ export function FinancialSettingsForm() {
                   </div>
                   {rowCurrency && Number(rowRate) > 0 && (
                     <p className="text-[11px] text-muted-foreground pl-0.5">
-                      1 {baseCurr} = {Number(rowRate).toLocaleString(undefined, { maximumFractionDigits: 6 })} {rowCurrency}
+                      1 {rowCurrency} = {Number(rowRate).toLocaleString(undefined, { maximumFractionDigits: 6 })} {baseCurr}
                     </p>
                   )}
                 </div>
