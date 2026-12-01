@@ -1124,6 +1124,95 @@
         "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
       }
     },
+    "Transfers": {
+      "title": "Uhamisho wa Hisa",
+      "description": "Hamisha bidhaa kati ya maduka au maghala yako kwa ufuatiliaji kamili.",
+      "transferStock": "Hamisha Hisa",
+      "searchPlaceholder": "Tafuta kwa bidhaa, msimbopau au kumbukumbu...",
+      "empty": "Hakuna uhamisho wa hisa uliorekodiwa bado.",
+      "allLocations": "Maeneo Yote",
+      "singleLocationNotice": "Kwa sasa una eneo 1 tu linalofanya kazi. Ongeza duka au ghala lingine chini ya Maeneo ili uweze kuhamisha hisa.",
+      "cards": {
+        "total": "Jumla ya Uhamisho",
+        "totalDesc": "Uhamisho kati ya maeneo",
+        "units": "Idadi Iliyohamishwa",
+        "unitsDesc": "Jumla ya kiasi kilichohamishwa",
+        "locations": "Maeneo Yanayofanya Kazi",
+        "locationsDesc": "Maduka & maghala yanayopatikana",
+        "products": "Bidhaa Zilizohamishwa",
+        "productsDesc": "Aina tofauti zilizohamishwa"
+      },
+      "table": {
+        "product": "Bidhaa",
+        "route": "Njia ya Uhamisho",
+        "quantity": "Kiasi",
+        "operator": "Aliyerekodi",
+        "dateReference": "Tarehe & Kumbukumbu",
+        "defaultRef": "Uhamisho",
+        "external": "Nje"
+      },
+      "dialog": {
+        "title": "Hamisha Hisa Kati ya Maeneo",
+        "description": "Hamisha bidhaa mara moja kutoka duka au ghala moja kwenda lingine.",
+        "product": "Bidhaa",
+        "selectProduct": "Chagua bidhaa ya kuhamisha",
+        "availableStock": "Inapatikana: {qty} {unit}",
+        "sourceLocation": "Eneo la Kutoka",
+        "selectSource": "Chagua asili",
+        "destinationLocation": "Eneo la Kwenda",
+        "selectDestination": "Chagua lengwa",
+        "quantity": "Kiasi cha Kuhamisha",
+        "reference": "Kumbukumbu au Maelezo",
+        "referencePlaceholder": "mf. TR-2026-001, Jaza tawi",
+        "cancel": "Ghairi",
+        "submit": "Tekeleza Uhamisho",
+        "submitting": "Inahamisha...",
+        "success": "Hisa imehamishwa kikamilifu",
+        "errorFallback": "Imeshindwa kuhamisha hisa",
+        "sameLocationError": "Eneo la kwenda lazima liwe tofauti na eneo la kutoka",
+        "insufficientStockError": "Ni {qty} {unit} pekee zinazopatikana katika eneo la kutoka."
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "reportTitle": "RIPOTI YA UHAMISHO WA HISA KATI YA MAENEO",
+        "summaryTitle": "MUHTASARI WA UHAMISHO",
+        "success": "Uhamisho {count} umehamishwa kwenda Excel.",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "taxId": "Nambari ya Kodi",
+          "commerceReg": "Usajili wa Biashara",
+          "address": "Anwani",
+          "phone": "Simu",
+          "email": "Barua pepe",
+          "reportId": "Kumbukumbu ya Ripoti",
+          "scope": "Upeo",
+          "scopeAll": "Uhamisho Wote ({count})",
+          "scopeSelected": "Safu Zilizochaguliwa ({count})",
+          "baseCurrency": "Sarafu ya Msingi",
+          "exportedBy": "Aliyehamisha",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "date": "Tarehe",
+          "sku": "Msimbopau / SKU",
+          "product": "Bidhaa",
+          "fromLocation": "Kutoka",
+          "toLocation": "Kwenda",
+          "quantity": "Kiasi",
+          "unit": "Kipimo",
+          "operator": "Aliyerekodi",
+          "reference": "Kumbukumbu"
+        },
+        "summary": {
+          "totalEntries": "Jumla ya Uhamisho",
+          "totalUnits": "Jumla ya Bidhaa Zilizohamishwa",
+          "distinctProducts": "Bidhaa Tofauti Zilizohamishwa"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
+    },
     "Stock": {
       "title": "Viwango vya Hisa",
       "description": "Fuatilia upatikanaji wa bidhaa, arifa za hisa ndogo na thamani ya duka.",
