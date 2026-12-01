@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { ColumnDef } from '@tanstack/react-table';
-import { Category } from '@/api/inventory/categories';
+import { Category, CategoryId } from '@/api/inventory/categories';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DataTable } from '@/components/ui/data-table';
 import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
@@ -43,13 +43,13 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   const user = useAuthStore((state) => state.user);
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>('all');
 
-  const handleDelete = useCallback((id: number) => {
+  const handleDelete = useCallback((id: CategoryId) => {
     if (window.confirm(t('deleteConfirm.description'))) {
       deleteCategory.mutate(id);
     }
   }, [deleteCategory, t]);
 
-  const getParentName = useCallback((parentId: number | null) => {
+  const getParentName = useCallback((parentId: CategoryId | null) => {
     if (!parentId) return '--';
     const parent = categories.find((c) => c.id === parentId);
     return parent ? parent.name : '--';
