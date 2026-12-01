@@ -1459,6 +1459,139 @@
     }
   },
   "Sales": {
+    "Payments": {
+      "title": "Paiements & Journal de caisse",
+      "description": "Rapprochez les encaissements quotidiens Espèces, Mobile Money et Banque.",
+      "searchPlaceholder": "Rechercher par client, référence ou vente...",
+      "empty": "Aucun paiement enregistré pour le moment.",
+      "allStatuses": "Tous les statuts",
+      "allMethods": "Tous les modes",
+      "walkIn": "Client comptoir",
+      "cards": {
+        "totalCollected": "Total encaissé",
+        "totalCollectedDesc": "Entrées réussies ({currency})",
+        "cashInflows": "Entrées Espèces",
+        "cashInflowsDesc": "Caisse physique — cliquer pour filtrer",
+        "mobileMoney": "Mobile Money",
+        "mobileMoneyDesc": "M-Pesa, Airtel, Orange — cliquer pour filtrer",
+        "transactions": "Transactions",
+        "transactionsDesc": "Écritures de paiement"
+      },
+      "statuses": {
+        "PENDING": "En attente",
+        "SUCCESS": "Réussi",
+        "FAILED": "Échoué",
+        "REFUNDED": "Remboursé"
+      },
+      "table": {
+        "reference": "Référence & Date",
+        "method": "Mode",
+        "customer": "Client / Vente",
+        "amount": "Montant ({currency})",
+        "original": "Montant d'origine",
+        "status": "Statut",
+        "recordedBy": "Enregistré par"
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "reportTitle": "JOURNAL DE CAISSE & PAIEMENTS",
+        "summaryTitle": "RÉSUMÉ DES ENCAISSEMENTS",
+        "success": "{count} paiement(s) exporté(s) vers Excel.",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeAll": "Tous les paiements ({count})",
+          "scopeSelected": "Lignes sélectionnées ({count})",
+          "baseCurrency": "Devise de base",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "date": "Date",
+          "reference": "Référence",
+          "method": "Mode",
+          "customer": "Client",
+          "status": "Statut",
+          "amountBase": "Montant ({currency})",
+          "original": "Montant d'origine",
+          "recordedBy": "Enregistré par"
+        },
+        "summary": {
+          "totalEntries": "Total paiements",
+          "totalCollected": "Total encaissé ({currency})",
+          "cashTotal": "Total Espèces ({currency})",
+          "mobileTotal": "Total Mobile Money ({currency})"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
+    },
+    "Invoices": {
+      "title": "Factures & Proformas",
+      "description": "Générez des factures officielles, vérifiez leur authenticité et partagez-les.",
+      "generate": "Générer une facture",
+      "verify": "Vérifier un fichier",
+      "searchPlaceholder": "Rechercher par numéro de facture...",
+      "empty": "Aucune facture générée pour le moment.",
+      "allTypes": "Tous les formats",
+      "cards": {
+        "total": "Total factures",
+        "totalDesc": "Documents officiels générés",
+        "pdf": "Factures PDF",
+        "pdfDesc": "PDF imprimables & partageables",
+        "excel": "Documents Excel",
+        "excelDesc": "Factures tableur",
+        "verified": "Infalsifiables",
+        "verifiedDesc": "Signées SHA-256 & vérifiables"
+      },
+      "table": {
+        "number": "N° Facture & Date",
+        "source": "Source",
+        "format": "Format",
+        "language": "Langue",
+        "signature": "Empreinte",
+        "actions": "Actions",
+        "download": "Télécharger",
+        "send": "Envoyer"
+      },
+      "generateDialog": {
+        "title": "Générer une facture officielle",
+        "description": "Créez une facture PDF ou Excel signée à partir d'une vente.",
+        "sale": "Sélectionner une vente",
+        "selectSale": "Choisir une transaction",
+        "language": "Langue du document",
+        "format": "Format du document",
+        "cancel": "Annuler",
+        "submit": "Générer",
+        "submitting": "Génération...",
+        "success": "Facture générée avec succès"
+      },
+      "verifyDialog": {
+        "title": "Vérifier l'authenticité d'une facture",
+        "description": "Importez un fichier PDF ou Excel pour vérifier sa signature cryptographique.",
+        "fileLabel": "Fichier facture",
+        "cancel": "Fermer",
+        "submit": "Vérifier",
+        "verifying": "Vérification...",
+        "authentic": "Facture authentique : {number}",
+        "invalid": "Échec : fichier modifié ou non émis par Biashara One."
+      },
+      "deliverDialog": {
+        "title": "Envoyer la facture {number}",
+        "description": "Envoyez cette facture directement par E-mail ou WhatsApp.",
+        "channel": "Canal d'envoi",
+        "email": "E-mail",
+        "whatsapp": "WhatsApp",
+        "recipient": "E-mail / Téléphone du destinataire",
+        "recipientPlaceholder": "client@exemple.com ou +243...",
+        "cancel": "Annuler",
+        "submit": "Envoyer",
+        "sending": "Envoi...",
+        "success": "Facture mise en file d'envoi"
+      }
+    },
     "Overview": {
       "title": "Aperçu des ventes",
       "description": "Suivez vos revenus quotidiens, encaissements et crédits clients.",
