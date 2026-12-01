@@ -775,6 +775,67 @@
   }
   ,
   "Inventory": {
+    "Categories": {
+      "title": "Vitengo",
+      "description": "Panga bidhaa zako katika makundi rahisi kwa mauzo ya haraka na hesabu.",
+      "addCategory": "Ongeza Kitengo",
+      "editCategory": "Hariri Kitengo",
+      "searchPlaceholder": "Chuja vitengo...",
+      "empty": "Hakuna vitengo bado. Unda kitengo chako cha kwanza kupanga bidhaa.",
+      "table": {
+        "name": "Jina",
+        "slug": "Slug",
+        "parent": "Kitengo Kikuu",
+        "status": "Hali",
+        "actions": "Vitendo"
+      },
+      "filters": {
+        "all": "Vyote",
+        "active": "Inatumika",
+        "inactive": "Haitumiki"
+      },
+      "form": {
+        "name": "Jina la Kitengo",
+        "namePlaceholder": "mfano: Vinywaji, Chakula, Vipodozi",
+        "quickPickLabel": "Mapendekezo ya haraka",
+        "presets": {
+          "beverages": "Vinywaji",
+          "groceries": "Chakula",
+          "cosmetics": "Vipodozi",
+          "electronics": "Elektroniki",
+          "household": "Vifaa vya Nyumbani",
+          "clothing": "Nguo"
+        },
+        "moreOptions": "Kitengo Kikuu na Maelezo (Hiari)",
+        "hideMoreOptions": "Ficha Chaguo za Ziada",
+        "parent": "Kitengo Kikuu (Hiari)",
+        "parentPlaceholder": "Hakuna (Kitengo cha juu)",
+        "description": "Maelezo mafupi",
+        "descriptionPlaceholder": "Maelezo mafupi ya hiari kuhusu kundi hili...",
+        "ordering": "Mpangilio",
+        "isActive": "Inaonekana kwenye POS na Katalogi",
+        "isActiveDesc": "Wauzaji wanaweza kuona bidhaa chini ya kitengo hiki",
+        "duplicateError": "Kitengo chenye jina hili tayari kipo.",
+        "save": "Hifadhi Mabadiliko",
+        "create": "Unda Kitengo",
+        "saveAndAddAnother": "Hifadhi na Ongeza Kingine",
+        "saving": "Inahifadhi..."
+      },
+      "status": {
+        "active": "Inatumika",
+        "inactive": "Haitumiki"
+      },
+      "actions": {
+        "edit": "Hariri",
+        "delete": "Futa"
+      },
+      "deleteConfirm": {
+        "title": "Futa Kitengo",
+        "description": "Una uhakika unataka kufuta kitengo hiki? Kitendo hiki hakiwezi kutenduliwa.",
+        "confirm": "Futa",
+        "cancel": "Ghairi"
+      }
+    },
     "Products": {
       "title": "Bidhaa na Katalogi",
       "description": "Dhibiti bidhaa, chaguzi na bei zako.",
