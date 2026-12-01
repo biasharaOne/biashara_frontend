@@ -24,6 +24,22 @@ interface ProductListProps {
   onEdit: (product: Product) => void;
 }
 
+/**
+ * Formats a numeric or string monetary amount with its currency code.
+ * Returns null if the amount is unset (null, undefined, or empty string).
+ */
+function formatCurrencyAmount(
+  amount: string | number | null | undefined,
+  currency: string
+): string | null {
+  if (amount === null || amount === undefined || amount === '') {
+    return null;
+  }
+  const num = Number(amount);
+  const formatted = Number.isNaN(num) ? String(amount) : num.toLocaleString();
+  return `${formatted} ${currency}`;
+}
+
 export function ProductList({ products, onEdit }: ProductListProps) {
   const t = useTranslations('Inventory.Products');
   const deleteProduct = useDeleteProduct();
@@ -111,10 +127,8 @@ export function ProductList({ products, onEdit }: ProductListProps) {
         accessorFn: (row) => {
           const v = row.variants?.[0];
           if (!v) return '-';
-          const currency = (v as any).price_currency || (v.attributes?.currency as string) || 'CDF';
-          const priceNum = Number(v.price);
-          const formatted = isNaN(priceNum) ? v.price : priceNum.toLocaleString();
-          return `${formatted} ${currency}`;
+          const currency = v.price_currency || (v.attributes?.currency as string) || 'CDF';
+          return formatCurrencyAmount(v.price, currency) ?? '-';
         },
         header: ({ column }) => (
           <DataTableColumnHeader column={column} title={t('table.price')} />
@@ -124,6 +138,34 @@ export function ProductList({ products, onEdit }: ProductListProps) {
             {row.getValue('price')}
           </span>
         ),
+      },
+      {
+        id: 'costPrice',
+        accessorFn: (row) => {
+          const v = row.variants?.[0];
+          if (!v) return null;
+          const currency =
+            v.cost_price_currency ||
+            (v.attributes?.cost_currency as string) ||
+            v.price_currency ||
+            (v.attributes?.currency as string) ||
+            'CDF';
+          return formatCurrencyAmount(v.cost_price, currency);
+        },
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title={t('table.costPrice')} />
+        ),
+        cell: ({ row }) => {
+          const formattedCost = row.getValue('costPrice') as string | null;
+          if (!formattedCost) {
+            return <span className="text-xs text-muted-foreground/60">--</span>;
+          }
+          return (
+            <span className="text-xs font-medium text-muted-foreground">
+              {formattedCost}
+            </span>
+          );
+        },
       },
       {
         id: 'stock',
