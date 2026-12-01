@@ -16,6 +16,8 @@ export interface AdjustStockPayload {
   variant_id: string | number;
   warehouse_id: string;
   quantity: number;
+  unit_cost?: number;
+  currency?: string;
   reference?: string;
   metadata?: Record<string, any>;
 }
