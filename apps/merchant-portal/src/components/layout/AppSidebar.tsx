@@ -104,6 +104,8 @@ const tenantNav: NavItem[] = [
       { title: 'Overview', url: '/dashboard/sales' },
       { title: 'Transactions', url: '/dashboard/sales/orders' },
       { title: 'Customers', url: '/dashboard/sales/customers' },
+      { title: 'Invoices', url: '/dashboard/sales/invoices' },
+      { title: 'Payments', url: '/dashboard/sales/payments' },
     ],
   },
   {
