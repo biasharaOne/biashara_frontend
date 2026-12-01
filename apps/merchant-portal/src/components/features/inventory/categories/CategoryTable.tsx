@@ -19,8 +19,10 @@ import {
 import { MoreHorizontal, Edit, Trash2, FolderTree, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDeleteCategory } from '@/hooks/useCategories';
+import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { useAuthStore } from '@/store/useAuthStore';
 import { useMemo, useCallback } from 'react';
-import { exportToCsv } from '@/lib/csv';
+import { exportReportCsv, CsvReportMetadataRow } from '@/lib/csv';
 
 interface CategoryTableProps {
   categories: Category[];
@@ -32,6 +34,8 @@ type StatusFilter = 'all' | 'active' | 'inactive';
 export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   const t = useTranslations('Inventory.Categories');
   const deleteCategory = useDeleteCategory();
+  const { tenantDetails, businessProfile } = useTenantSettings();
+  const user = useAuthStore((state) => state.user);
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>('all');
 
   const handleDelete = useCallback((id: number) => {
@@ -54,10 +58,56 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
   }, [categories, statusFilter]);
 
   const handleExport = useCallback(
-    (targetCategories: Category[]) => {
+    (targetCategories: Category[], isSelection: boolean) => {
       if (targetCategories.length === 0) return;
 
-      const headers = [
+      const now = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const dateStamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const timeStamp = `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      const formattedDateTime = `${dateStamp} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const reportId = `EXP-CAT-${dateStamp.replace(/-/g, '')}-${timeStamp}`;
+
+      const profile = businessProfile || tenantDetails?.business_profile;
+      const businessName = tenantDetails?.name || user?.tenant?.name || 'Biashara One Merchant';
+      const exportedBy = user
+        ? `${user.name || user.email}${user.role ? ` (${user.role})` : ''}`
+        : 'Merchant Portal';
+
+      const headerRows: CsvReportMetadataRow[] = [
+        [t('export.meta.businessName'), businessName],
+      ];
+      if (profile?.tax_id) {
+        headerRows.push([t('export.meta.taxId'), profile.tax_id]);
+      }
+      if (profile?.commerce_reg) {
+        headerRows.push([t('export.meta.commerceReg'), profile.commerce_reg]);
+      }
+      if (profile?.address) {
+        headerRows.push([t('export.meta.address'), profile.address]);
+      }
+      if (profile?.phone) {
+        headerRows.push([t('export.meta.phone'), profile.phone]);
+      }
+      if (profile?.email) {
+        headerRows.push([t('export.meta.email'), profile.email]);
+      }
+
+      headerRows.push(
+        [t('export.meta.reportId'), reportId],
+        [
+          t('export.meta.scope'),
+          isSelection
+            ? t('export.meta.scopeSelected', { count: targetCategories.length })
+            : t('export.meta.scopeAll', { count: targetCategories.length }),
+        ],
+        [t('export.meta.exportedBy'), exportedBy],
+        [t('export.meta.generatedOn'), formattedDateTime]
+      );
+
+      const columns = [
+        t('export.columns.rowNumber'),
+        t('export.columns.id'),
         t('export.columns.name'),
         t('export.columns.parent'),
         t('export.columns.description'),
@@ -65,7 +115,7 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
         t('export.columns.createdAt'),
       ];
 
-      const rows = targetCategories.map((cat) => {
+      const rows = targetCategories.map((cat, index) => {
         const parentName = cat.parent
           ? categories.find((c) => c.id === cat.parent)?.name || ''
           : '';
@@ -73,14 +123,50 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
         const createdAt = cat.created_at
           ? new Date(cat.created_at).toISOString().split('T')[0]
           : '';
-        return [cat.name, parentName, cat.description || '', statusLabel, createdAt];
+        return [
+          index + 1,
+          cat.id,
+          cat.name,
+          parentName,
+          cat.description || '',
+          statusLabel,
+          createdAt,
+        ];
       });
 
-      const dateStamp = new Date().toISOString().split('T')[0];
-      exportToCsv(`categories-${dateStamp}.csv`, headers, rows);
+      const activeCount = targetCategories.filter((c) => c.is_active).length;
+      const inactiveCount = targetCategories.length - activeCount;
+      const topLevelCount = targetCategories.filter((c) => !c.parent).length;
+      const subCategoryCount = targetCategories.length - topLevelCount;
+
+      const summaryRows: CsvReportMetadataRow[] = [
+        [t('export.summary.totalExported'), targetCategories.length],
+        [t('export.summary.activeCount'), activeCount],
+        [t('export.summary.inactiveCount'), inactiveCount],
+        [t('export.summary.topLevelCount'), topLevelCount],
+        [t('export.summary.subCategoryCount'), subCategoryCount],
+      ];
+
+      const footerLines: string[] = [];
+      const customFooter = tenantDetails?.settings?.pos_receipt_footer;
+      if (customFooter) {
+        footerLines.push(customFooter);
+      }
+      footerLines.push(t('export.footer', { business: businessName }));
+
+      exportReportCsv({
+        filename: `categories-report-${dateStamp}.csv`,
+        title: t('export.reportTitle'),
+        headerRows,
+        columns,
+        rows,
+        summaryTitle: t('export.summaryTitle'),
+        summaryRows,
+        footerLines,
+      });
       toast.success(t('export.success', { count: targetCategories.length }));
     },
-    [categories, t]
+    [businessProfile, categories, t, tenantDetails, user]
   );
 
   const columns = useMemo<ColumnDef<Category>[]>(() => [
@@ -244,7 +330,7 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
               variant="outline"
               size="sm"
               className="h-8 text-xs rounded-md border-border/60 gap-1.5"
-              onClick={() => handleExport(rowsToExport)}
+              onClick={() => handleExport(rowsToExport, hasSelection)}
               disabled={rowsToExport.length === 0}
             >
               <Download className="size-3.5 text-muted-foreground" />
