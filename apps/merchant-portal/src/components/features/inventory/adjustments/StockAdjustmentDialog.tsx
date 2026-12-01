@@ -98,9 +98,12 @@ export function StockAdjustmentDialog({
   });
 
   React.useEffect(() => {
-    if (defaultWarehouseId) form.setValue('warehouse_id', defaultWarehouseId);
+    if (!open) return;
+    const autoWarehouse =
+      defaultWarehouseId || (activeWarehouses.length === 1 ? activeWarehouses[0].id : '');
+    if (autoWarehouse) form.setValue('warehouse_id', autoWarehouse);
     if (defaultVariantId) form.setValue('variant_id', defaultVariantId);
-  }, [defaultWarehouseId, defaultVariantId, form]);
+  }, [open, defaultWarehouseId, defaultVariantId, activeWarehouses, form]);
 
   const mutation = useMutation({
     mutationFn: (values: AdjustmentFormValues) => {
@@ -124,7 +127,9 @@ export function StockAdjustmentDialog({
     onSuccess: () => {
       toast.success('Inventory adjustment recorded successfully');
       queryClient.invalidateQueries({ queryKey: ['stocks'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
       queryClient.invalidateQueries({ queryKey: ['movements'] });
+      queryClient.invalidateQueries({ queryKey: ['adjustments'] });
       onOpenChange(false);
       form.reset();
       onSuccess?.();
