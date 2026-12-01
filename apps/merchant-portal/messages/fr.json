@@ -1203,7 +1203,81 @@
     },
     "Movements": {
       "title": "Mouvements de stock",
-      "description": "Registre de tous les changements de stock, réceptions et transferts."
+      "description": "Registre d'audit de toutes les réceptions, ventes, transferts, retours et ajustements.",
+      "searchPlaceholder": "Rechercher par produit, code-barres ou référence...",
+      "empty": "Aucun mouvement de stock enregistré.",
+      "allTypes": "Tous les types",
+      "allLocations": "Tous les emplacements",
+      "cards": {
+        "total": "Total mouvements",
+        "totalDesc": "Écritures enregistrées",
+        "stockIn": "Entrées de stock",
+        "stockInDesc": "Réceptions, retours & ajouts — cliquer pour filtrer",
+        "stockOut": "Sorties de stock",
+        "stockOutDesc": "Ventes & retraits — cliquer pour filtrer",
+        "transfers": "Transferts",
+        "transfersDesc": "Mouvements entre magasins — cliquer pour filtrer"
+      },
+      "types": {
+        "RECEIPT": "Réception",
+        "SALE": "Vente",
+        "TRANSFER": "Transfert",
+        "ADJUSTMENT": "Ajustement",
+        "RETURN": "Retour",
+        "SHIPMENT": "Expédition"
+      },
+      "table": {
+        "type": "Type",
+        "product": "Produit",
+        "quantity": "Qté",
+        "costValue": "Coût / Valeur",
+        "locations": "Emplacements",
+        "user": "Enregistré par",
+        "reference": "Référence",
+        "date": "Date"
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "reportTitle": "REGISTRE D'AUDIT DES MOUVEMENTS DE STOCK",
+        "summaryTitle": "RÉSUMÉ DES MOUVEMENTS",
+        "success": "{count} mouvement(s) exporté(s) vers Excel.",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "taxId": "Numéro fiscal",
+          "commerceReg": "RCCM",
+          "address": "Adresse",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeAll": "Tous les mouvements ({count})",
+          "scopeSelected": "Lignes sélectionnées ({count})",
+          "baseCurrency": "Devise de base",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "date": "Date",
+          "type": "Type",
+          "sku": "Code-barres / SKU",
+          "product": "Produit",
+          "quantity": "Qté",
+          "unit": "Unité",
+          "costValue": "Valeur ({currency})",
+          "locations": "Emplacements",
+          "user": "Enregistré par",
+          "reference": "Référence"
+        },
+        "summary": {
+          "totalEntries": "Total mouvements",
+          "totalIn": "Total unités entrées",
+          "totalOut": "Total unités sorties",
+          "totalTransfers": "Transferts internes"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
     }
   },
   "Pos": {
