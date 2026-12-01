@@ -873,7 +873,7 @@
       "export": {
         "button": "Exporter",
         "buttonSelected": "Exporter ({count})",
-        "success": "{count} catégories exportées en CSV.",
+        "success": "{count} catégories exportées en Excel (.xlsx).",
         "reportTitle": "RAPPORT DU CATALOGUE DES CATÉGORIES",
         "summaryTitle": "RÉSUMÉ",
         "meta": {
