@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,20 +33,16 @@ import {
 } from '@/components/ui/form';
 import { fetchWarehouses } from '@/api/inventory/warehouses';
 import { useProducts } from '@/hooks/useProducts';
+import { useStocks } from '@/hooks/useStocks';
 import { stockService } from '@/api/inventory/stocks';
 
-const transferSchema = z
-  .object({
-    variant_id: z.string().min(1, 'Please select a product variant'),
-    from_warehouse_id: z.string().min(1, 'Please select source location'),
-    to_warehouse_id: z.string().min(1, 'Please select destination location'),
-    quantity: z.number().min(0.001, 'Quantity must be greater than 0'),
-    reference: z.string().optional(),
-  })
-  .refine((data) => data.from_warehouse_id !== data.to_warehouse_id, {
-    message: 'Destination location must be different from source location',
-    path: ['to_warehouse_id'],
-  });
+const transferSchema = z.object({
+  variant_id: z.string().min(1),
+  from_warehouse_id: z.string().min(1),
+  to_warehouse_id: z.string().min(1),
+  quantity: z.number().min(0.001),
+  reference: z.string().optional(),
+});
 
 type TransferFormValues = z.infer<typeof transferSchema>;
 
@@ -57,6 +54,23 @@ interface StockTransferDialogProps {
   onSuccess?: () => void;
 }
 
+function extractTransferError(error: any, fallback: string): string {
+  const data = error?.response?.data;
+  if (!data) return fallback;
+  if (typeof data.message === 'string' && data.message) return data.message;
+  if (typeof data.detail === 'string' && data.detail) return data.detail;
+  if (Array.isArray(data.non_field_errors) && data.non_field_errors.length > 0) {
+    return String(data.non_field_errors[0]);
+  }
+  for (const val of Object.values(data)) {
+    if (Array.isArray(val) && val.length > 0 && typeof val[0] === 'string') {
+      return val[0];
+    }
+    if (typeof val === 'string' && val) return val;
+  }
+  return fallback;
+}
+
 export function StockTransferDialog({
   open,
   onOpenChange,
@@ -64,6 +78,7 @@ export function StockTransferDialog({
   defaultVariantId,
   onSuccess,
 }: StockTransferDialogProps) {
+  const t = useTranslations('Inventory.Transfers');
   const queryClient = useQueryClient();
 
   const { data: warehouses = [] } = useQuery({
@@ -72,15 +87,15 @@ export function StockTransferDialog({
   });
 
   const { data: products = [] } = useProducts();
+  const { data: stocks = [] } = useStocks();
 
-  // Flatten all variants across products for quick selection
   const variantsList = React.useMemo(() => {
     return products.flatMap((product) =>
       (product.variants || []).map((variant) => ({
         id: String(variant.id),
-        sku: variant.sku,
+        sku: variant.barcode || variant.sku,
         productName: product.name,
-        price: variant.price,
+        unit: variant.unit_of_measure || (variant.attributes?.unit as string) || 'Pcs',
       }))
     );
   }, [products]);
@@ -100,6 +115,24 @@ export function StockTransferDialog({
       reference: '',
     },
   });
+
+  const selectedVariantId = form.watch('variant_id');
+  const selectedFromWarehouseId = form.watch('from_warehouse_id');
+
+  const selectedVariant = React.useMemo(
+    () => variantsList.find((v) => v.id === selectedVariantId),
+    [variantsList, selectedVariantId]
+  );
+
+  const availableAtSource = React.useMemo(() => {
+    if (!selectedVariantId || !selectedFromWarehouseId) return null;
+    const match = stocks.find(
+      (s) =>
+        String(s.variant_details?.id || s.variant) === selectedVariantId &&
+        s.warehouse === selectedFromWarehouseId
+    );
+    return match ? Number(match.quantity || 0) : 0;
+  }, [stocks, selectedVariantId, selectedFromWarehouseId]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -121,7 +154,7 @@ export function StockTransferDialog({
         reference: values.reference || undefined,
       }),
     onSuccess: () => {
-      toast.success('Stock transferred successfully');
+      toast.success(t('dialog.success'));
       queryClient.invalidateQueries({ queryKey: ['stocks'] });
       queryClient.invalidateQueries({ queryKey: ['products'] });
       queryClient.invalidateQueries({ queryKey: ['movements'] });
@@ -130,24 +163,38 @@ export function StockTransferDialog({
       onSuccess?.();
     },
     onError: (error: any) => {
-      const message = error.response?.data?.detail || 'Failed to transfer stock';
-      toast.error(message);
+      toast.error(extractTransferError(error, t('dialog.errorFallback')));
     },
   });
 
   const onSubmit = (values: TransferFormValues) => {
+    if (values.from_warehouse_id === values.to_warehouse_id) {
+      form.setError('to_warehouse_id', { message: t('dialog.sameLocationError') });
+      return;
+    }
+    if (availableAtSource !== null && values.quantity > availableAtSource) {
+      form.setError('quantity', {
+        message: t('dialog.insufficientStockError', {
+          qty: availableAtSource,
+          unit: selectedVariant?.unit || 'Pcs',
+        }),
+      });
+      return;
+    }
     transferMutation.mutate(values);
   };
+
+  const unitLabel = selectedVariant?.unit || 'Pcs';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[450px] rounded-lg">
         <DialogHeader>
           <DialogTitle className="text-sm font-semibold text-foreground">
-            Transfer Stock Between Locations
+            {t('dialog.title')}
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Move inventory units immediately from one warehouse facility to another.
+            {t('dialog.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -158,13 +205,20 @@ export function StockTransferDialog({
               name="variant_id"
               render={({ field }) => (
                 <FormItem className="space-y-1">
-                  <FormLabel className="text-xs font-medium text-foreground">
-                    Product Variant
-                  </FormLabel>
+                  <div className="flex items-center justify-between gap-2">
+                    <FormLabel className="text-xs font-medium text-foreground">
+                      {t('dialog.product')}
+                    </FormLabel>
+                    {availableAtSource !== null && (
+                      <span className="text-[11px] font-medium text-muted-foreground bg-muted/50 px-2 py-0.5 rounded">
+                        {t('dialog.availableStock', { qty: availableAtSource, unit: unitLabel })}
+                      </span>
+                    )}
+                  </div>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="h-8 text-xs rounded-md border-border/60">
-                        <SelectValue placeholder="Select variant to transfer" />
+                        <SelectValue placeholder={t('dialog.selectProduct')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -191,12 +245,12 @@ export function StockTransferDialog({
                 render={({ field }) => (
                   <FormItem className="space-y-1">
                     <FormLabel className="text-xs font-medium text-foreground">
-                      Source Location
+                      {t('dialog.sourceLocation')}
                     </FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="h-8 text-xs rounded-md border-border/60">
-                          <SelectValue placeholder="Select origin" />
+                          <SelectValue placeholder={t('dialog.selectSource')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -218,12 +272,12 @@ export function StockTransferDialog({
                 render={({ field }) => (
                   <FormItem className="space-y-1">
                     <FormLabel className="text-xs font-medium text-foreground">
-                      Destination Location
+                      {t('dialog.destinationLocation')}
                     </FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="h-8 text-xs rounded-md border-border/60">
-                          <SelectValue placeholder="Select destination" />
+                          <SelectValue placeholder={t('dialog.selectDestination')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -246,7 +300,7 @@ export function StockTransferDialog({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs font-medium text-foreground">
-                    Quantity to Transfer
+                    {t('dialog.quantity')}
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -271,11 +325,11 @@ export function StockTransferDialog({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs font-medium text-foreground">
-                    Reference or Note
+                    {t('dialog.reference')}
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="e.g. Tr-2026-001, Restock store"
+                      placeholder={t('dialog.referencePlaceholder')}
                       className="h-8 text-xs rounded-md border-border/60"
                       {...field}
                     />
@@ -293,7 +347,7 @@ export function StockTransferDialog({
                 className="h-8 px-3 text-xs rounded-md border-border/60"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {t('dialog.cancel')}
               </Button>
               <Button
                 type="submit"
@@ -301,7 +355,7 @@ export function StockTransferDialog({
                 className="h-8 px-3 text-xs rounded-md"
                 disabled={transferMutation.isPending}
               >
-                {transferMutation.isPending ? 'Transferring...' : 'Execute Transfer'}
+                {transferMutation.isPending ? t('dialog.submitting') : t('dialog.submit')}
               </Button>
             </div>
           </form>
