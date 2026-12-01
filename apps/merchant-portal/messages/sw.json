@@ -574,6 +574,239 @@
     },
     "cancel": "Ghairi"
   },
+  "Sales": {
+    "Overview": {
+      "title": "Muhtasari wa Mauzo",
+      "description": "Fuatilia mapato ya kila siku, malipo na mikopo ya wateja.",
+      "openPos": "Fungua POS",
+      "viewTransactions": "Mauzo Yote",
+      "viewCustomers": "Wateja & Mikopo",
+      "recentTitle": "Mauzo ya Hivi Karibuni",
+      "cards": {
+        "totalRevenue": "Jumla ya Mapato",
+        "totalRevenueDesc": "Katika {currency}",
+        "collected": "Malipo Yaliyokusanywa",
+        "collectedDesc": "Taslimu & Mobile Money",
+        "credit": "Mikopo Inayodaiwa",
+        "creditDesc": "Salio la wateja lisilolipwa",
+        "transactions": "Miamala",
+        "transactionsDesc": "Mauzo yaliyorekodiwa"
+      }
+    },
+    "Orders": {
+      "title": "Miamala ya Mauzo",
+      "description": "Kagua mauzo, njia za malipo na salio la mikopo.",
+      "searchPlaceholder": "Tafuta kwa mteja, simu au kumbukumbu...",
+      "empty": "Hakuna mauzo yaliyorekodiwa bado.",
+      "allStatuses": "Hali Zote",
+      "allMethods": "Njia Zote",
+      "walkInCustomer": "Mteja wa Kawaida",
+      "cards": {
+        "total": "Jumla ya Mauzo",
+        "totalDesc": "Miamala iliyorekodiwa",
+        "revenue": "Jumla ya Mapato",
+        "revenueDesc": "Katika {currency}",
+        "creditSales": "Mkopo / Nusu",
+        "creditSalesDesc": "Haijalipwa yote — bofya kuchuja",
+        "paidSales": "Imelipwa",
+        "paidSalesDesc": "Mauzo yaliyokamilika — bofya kuchuja"
+      },
+      "statuses": {
+        "DRAFT": "Rasimu",
+        "PENDING_PAYMENT": "Inasubiri",
+        "PARTIALLY_PAID": "Nusu",
+        "PAID": "Imelipwa",
+        "FULFILLED": "Imekabidhiwa",
+        "CANCELLED": "Imefutwa"
+      },
+      "methods": {
+        "CASH": "Taslimu",
+        "M_PESA": "M-Pesa",
+        "AIRTEL": "Airtel Money",
+        "ORANGE": "Orange Money",
+        "AFRIMONEY": "AfriMoney",
+        "BANK": "Benki",
+        "DEBT": "Mkopo",
+        "MIXED": "Mchanganyiko"
+      },
+      "table": {
+        "reference": "Kumbukumbu & Tarehe",
+        "customer": "Mteja",
+        "cashier": "Mhasibu",
+        "method": "Njia",
+        "status": "Hali",
+        "total": "Jumla",
+        "balance": "Imelipwa / Deni",
+        "paidLabel": "Imelipwa",
+        "debtLabel": "Deni",
+        "actions": "Vitendo",
+        "viewDetails": "Maelezo",
+        "markPaid": "Thibitisha Malipo",
+        "cancel": "Futa Mauzo"
+      },
+      "drawer": {
+        "title": "Maelezo ya Mauzo",
+        "subtitle": "Mchanganuo wa muamala na bidhaa",
+        "customer": "Mteja",
+        "cashier": "Mhasibu",
+        "method": "Njia ya Malipo",
+        "status": "Hali",
+        "itemsTitle": "Bidhaa Zilizouzwa ({count})",
+        "qtyPrice": "{qty} × {price}",
+        "total": "Jumla",
+        "paid": "Imelipwa",
+        "debt": "Deni Lililobaki"
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "reportTitle": "RIPOTI YA MIAMALA YA MAUZO",
+        "summaryTitle": "MUHTASARI WA MAUZO",
+        "success": "Mauzo {count} yamehamishwa kwenda Excel.",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "reportId": "Kumbukumbu ya Ripoti",
+          "scope": "Upeo",
+          "scopeAll": "Mauzo Yote ({count})",
+          "scopeSelected": "Safu Zilizochaguliwa ({count})",
+          "baseCurrency": "Sarafu ya Msingi",
+          "exportedBy": "Aliyehamisha",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "date": "Tarehe",
+          "reference": "Kumbukumbu",
+          "customer": "Mteja",
+          "cashier": "Mhasibu",
+          "method": "Njia",
+          "status": "Hali",
+          "totalBase": "Jumla ({currency})",
+          "paidBase": "Imelipwa ({currency})",
+          "debtBase": "Deni ({currency})"
+        },
+        "summary": {
+          "totalEntries": "Jumla ya Miamala",
+          "totalRevenue": "Jumla ya Mapato ({currency})",
+          "totalCollected": "Jumla Yaliyokusanywa ({currency})",
+          "totalDebt": "Deni Linalodaiwa ({currency})"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
+    },
+    "Customers": {
+      "title": "Wateja & Daftari la Mikopo",
+      "description": "Dhibiti wateja wa kawaida, viwango vya mikopo na ukusanyaji wa madeni.",
+      "addCustomer": "Ongeza Mteja",
+      "searchPlaceholder": "Tafuta kwa jina, simu au anwani...",
+      "empty": "Hakuna wateja waliosajiliwa bado.",
+      "allFilter": "Wateja Wote",
+      "withDebtFilter": "Wenye Deni",
+      "overLimitFilter": "Wamezidi Kiwango",
+      "cards": {
+        "total": "Jumla ya Wateja",
+        "totalDesc": "Wateja waliosajiliwa",
+        "withDebt": "Wateja Wenye Deni",
+        "withDebtDesc": "Wenye salio — bofya kuchuja",
+        "receivables": "Jumla ya Madai",
+        "receivablesDesc": "Jumla inayodaiwa ({currency})",
+        "overLimit": "Wamezidi Kiwango",
+        "overLimitDesc": "Kikomo kimezidiwa — bofya kuchuja"
+      },
+      "table": {
+        "customer": "Mteja",
+        "contact": "Simu & Anwani",
+        "creditLimit": "Kikomo cha Mkopo",
+        "totalDebt": "Deni la Sasa",
+        "status": "Hali",
+        "active": "Hai",
+        "inactive": "Si Hai",
+        "actions": "Vitendo",
+        "collect": "Kusanya",
+        "history": "Historia",
+        "edit": "Hariri"
+      },
+      "dialog": {
+        "addTitle": "Ongeza Mteja",
+        "editTitle": "Hariri Mteja",
+        "description": "Hifadhi mawasiliano ya mteja na kikomo cha mkopo.",
+        "name": "Jina Kamili",
+        "namePlaceholder": "mf. Jean-Pierre Mukendi",
+        "phone": "Nambari ya Simu",
+        "phonePlaceholder": "mf. +243 990 000 000",
+        "email": "Barua pepe (Si lazima)",
+        "address": "Anwani / Mtaa",
+        "addressPlaceholder": "mf. Quartier Himbi, Goma",
+        "creditLimit": "Kikomo cha Mkopo ({currency})",
+        "cancel": "Ghairi",
+        "save": "Hifadhi Mteja",
+        "saving": "Inahifadhi...",
+        "createdSuccess": "Mteja ameongezwa kikamilifu",
+        "updatedSuccess": "Mteja amesasishwa kikamilifu"
+      },
+      "payment": {
+        "title": "Kusanya Malipo ya Deni",
+        "description": "Rekodi malipo ya nusu au kamili kwa {name}.",
+        "currentDebt": "Salio linalodaiwa sasa: {amount}",
+        "amount": "Kiasi Kilichopokelewa ({currency})",
+        "method": "Njia ya Malipo",
+        "reference": "Kumbukumbu / Risiti #",
+        "referencePlaceholder": "mf. M-Pesa au risiti ya taslimu",
+        "cancel": "Ghairi",
+        "submit": "Hifadhi Malipo",
+        "submitting": "Inahifadhi...",
+        "success": "Malipo ya deni yamehifadhiwa",
+        "exceedsDebtWarning": "Kiasi kinazidi deni la sasa.",
+        "methods": {
+          "CASH": "Taslimu",
+          "MPESA": "M-Pesa",
+          "AIRTEL_MONEY": "Airtel Money",
+          "ORANGE_MONEY": "Orange Money",
+          "MOBILE_MONEY": "Mobile Money"
+        }
+      },
+      "drawer": {
+        "title": "Historia ya Mikopo & Malipo",
+        "subtitle": "{name} • {phone}",
+        "currentDebt": "Deni la Sasa",
+        "creditLimit": "Kikomo cha Mkopo",
+        "empty": "Hakuna historia ya mkopo au malipo bado.",
+        "byUser": "Na {user}"
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "reportTitle": "RIPOTI YA WATEJA NA MADENI",
+        "summaryTitle": "MUHTASARI WA MADENI",
+        "success": "Wateja {count} wamehamishwa kwenda Excel.",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "reportId": "Kumbukumbu ya Ripoti",
+          "scope": "Upeo",
+          "scopeAll": "Wateja Wote ({count})",
+          "scopeSelected": "Safu Zilizochaguliwa ({count})",
+          "baseCurrency": "Sarafu ya Msingi",
+          "exportedBy": "Aliyehamisha",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "name": "Mteja",
+          "phone": "Simu",
+          "address": "Anwani",
+          "creditLimit": "Kikomo ({currency})",
+          "totalDebt": "Deni ({currency})",
+          "status": "Hali"
+        },
+        "summary": {
+          "totalCustomers": "Jumla ya Wateja",
+          "customersWithDebt": "Wateja Wenye Deni",
+          "totalReceivables": "Jumla ya Madai ({currency})"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
+    }
+  },
   "Pos": {
     "current_order": "Agizo la Sasa",
     "clear": "Futa",
