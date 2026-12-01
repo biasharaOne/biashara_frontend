@@ -4,9 +4,14 @@ export interface StockMovement {
   id: string;
   variant: string;
   variant_sku: string;
+  product_name?: string;
+  barcode?: string;
+  unit_of_measure?: string;
   from_warehouse: string | null;
   to_warehouse: string | null;
   quantity: string | number;
+  unit_cost?: string | number | null;
+  currency?: string;
   type: 'RECEIPT' | 'TRANSFER' | 'SALE' | 'ADJUSTMENT' | 'RETURN'; // Expected types based on typical inventory systems
   user_name: string;
   reference: string;
