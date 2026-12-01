@@ -575,6 +575,139 @@
     "cancel": "Ghairi"
   },
   "Sales": {
+    "Payments": {
+      "title": "Malipo & Daftari la Fedha",
+      "description": "Linganisha mapato ya Taslimu, Mobile Money na Benki kwa sarafu zote.",
+      "searchPlaceholder": "Tafuta kwa mteja, kumbukumbu au mauzo...",
+      "empty": "Hakuna malipo yaliyorekodiwa bado.",
+      "allStatuses": "Hali Zote",
+      "allMethods": "Njia Zote",
+      "walkIn": "Mteja wa Moja kwa Moja",
+      "cards": {
+        "totalCollected": "Jumla Yaliyokusanywa",
+        "totalCollectedDesc": "Malipo yaliyofanikiwa ({currency})",
+        "cashInflows": "Taslimu",
+        "cashInflowsDesc": "Fedha taslimu — bofya kuchuja",
+        "mobileMoney": "Mobile Money",
+        "mobileMoneyDesc": "M-Pesa, Airtel, Orange — bofya kuchuja",
+        "transactions": "Miamala",
+        "transactionsDesc": "Rekodi za malipo"
+      },
+      "statuses": {
+        "PENDING": "Inasubiri",
+        "SUCCESS": "Imefanikiwa",
+        "FAILED": "Imeshindwa",
+        "REFUNDED": "Imerudishwa"
+      },
+      "table": {
+        "reference": "Kumbukumbu & Tarehe",
+        "method": "Njia",
+        "customer": "Mteja / Mauzo",
+        "amount": "Kiasi ({currency})",
+        "original": "Kiasi Halisi",
+        "status": "Hali",
+        "recordedBy": "Aliyerekodi"
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "reportTitle": "RIPOTI YA MALIPO NA DAFTARI LA FEDHA",
+        "summaryTitle": "MUHTASARI WA MALIPO",
+        "success": "Malipo {count} yamehamishwa kwenda Excel.",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "reportId": "Kumbukumbu ya Ripoti",
+          "scope": "Upeo",
+          "scopeAll": "Malipo Yote ({count})",
+          "scopeSelected": "Safu Zilizochaguliwa ({count})",
+          "baseCurrency": "Sarafu ya Msingi",
+          "exportedBy": "Aliyehamisha",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "date": "Tarehe",
+          "reference": "Kumbukumbu",
+          "method": "Njia",
+          "customer": "Mteja",
+          "status": "Hali",
+          "amountBase": "Kiasi ({currency})",
+          "original": "Kiasi Halisi",
+          "recordedBy": "Aliyerekodi"
+        },
+        "summary": {
+          "totalEntries": "Jumla ya Malipo",
+          "totalCollected": "Jumla Yaliyokusanywa ({currency})",
+          "cashTotal": "Jumla Taslimu ({currency})",
+          "mobileTotal": "Jumla Mobile Money ({currency})"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
+    },
+    "Invoices": {
+      "title": "Ankara & Proforma",
+      "description": "Unda ankara rasmi kutoka kwa mauzo, hakikisha uhalali na tuma kwa wateja.",
+      "generate": "Unda Ankara",
+      "verify": "Hakiki Faili",
+      "searchPlaceholder": "Tafuta kwa nambari ya ankara...",
+      "empty": "Hakuna ankara zilizoundwa bado.",
+      "allTypes": "Aina Zote",
+      "cards": {
+        "total": "Jumla ya Ankara",
+        "totalDesc": "Nyaraka rasmi zilizoundwa",
+        "pdf": "Ankara za PDF",
+        "pdfDesc": "PDF zinazochapishwa",
+        "excel": "Nyaraka za Excel",
+        "excelDesc": "Ankara za majedwali",
+        "verified": "Imelindwa",
+        "verifiedDesc": "Imesainiwa SHA-256"
+      },
+      "table": {
+        "number": "Nambari & Tarehe",
+        "source": "Chanzo",
+        "format": "Aina",
+        "language": "Lugha",
+        "signature": "Alama ya Uhakiki",
+        "actions": "Vitendo",
+        "download": "Pakua",
+        "send": "Tuma"
+      },
+      "generateDialog": {
+        "title": "Unda Ankara Rasmi",
+        "description": "Unda ankara ya PDF au Excel iliyosainiwa kutoka kwa mauzo.",
+        "sale": "Chagua Mauzo",
+        "selectSale": "Chagua muamala wa mauzo",
+        "language": "Lugha ya Hati",
+        "format": "Aina ya Faili",
+        "cancel": "Ghairi",
+        "submit": "Unda",
+        "submitting": "Inaunda...",
+        "success": "Ankara imeundwa kikamilifu"
+      },
+      "verifyDialog": {
+        "title": "Hakiki Uhalali wa Ankara",
+        "description": "Pakia faili ya PDF au Excel ili kuhakiki saini yake ya kidijitali.",
+        "fileLabel": "Faili ya Ankara",
+        "cancel": "Funga",
+        "submit": "Hakiki",
+        "verifying": "Inahakiki...",
+        "authentic": "Ankara Halali: {number}",
+        "invalid": "Imeshindwa: faili imebadilishwa au haikutolewa na Biashara One."
+      },
+      "deliverDialog": {
+        "title": "Tuma Ankara {number}",
+        "description": "Tuma ankara hii kwa mteja kupitia Barua pepe au WhatsApp.",
+        "channel": "Njia ya Kutuma",
+        "email": "Barua pepe",
+        "whatsapp": "WhatsApp",
+        "recipient": "Barua pepe / Simu ya Mpokeaji",
+        "recipientPlaceholder": "mteja@mfano.com au +243...",
+        "cancel": "Ghairi",
+        "submit": "Tuma",
+        "sending": "Inatuma...",
+        "success": "Ankara imetumwa kwa ajili ya uwasilishaji"
+      }
+    },
     "Overview": {
       "title": "Muhtasari wa Mauzo",
       "description": "Fuatilia mapato ya kila siku, malipo na mikopo ya wateja.",
