@@ -853,10 +853,11 @@
   "Inventory": {
     "Categories": {
       "title": "Catégories",
-      "description": "Gérez les catégories hiérarchiques pour organiser efficacement vos produits.",
+      "description": "Regroupez vos produits en rayons simples pour accélérer la vente et l'inventaire.",
       "addCategory": "Ajouter une Catégorie",
       "editCategory": "Modifier la Catégorie",
-      "searchPlaceholder": "Rechercher des catégories...",
+      "searchPlaceholder": "Filtrer les catégories...",
+      "empty": "Aucune catégorie pour le moment. Créez votre premier rayon.",
       "table": {
         "name": "Nom",
         "slug": "Slug",
@@ -864,17 +865,36 @@
         "status": "Statut",
         "actions": "Actions"
       },
+      "filters": {
+        "all": "Toutes",
+        "active": "Actives",
+        "inactive": "Inactives"
+      },
       "form": {
         "name": "Nom de la Catégorie",
-        "namePlaceholder": "ex: Ordinateurs",
-        "parent": "Catégorie Parente",
-        "parentPlaceholder": "Sélectionnez un parent (optionnel)",
-        "description": "Description",
-        "descriptionPlaceholder": "Courte description de cette catégorie",
+        "namePlaceholder": "ex : Boissons, Alimentation, Cosmétiques",
+        "quickPickLabel": "Suggestions rapides",
+        "presets": {
+          "beverages": "Boissons",
+          "groceries": "Alimentation",
+          "cosmetics": "Cosmétiques",
+          "electronics": "Électronique",
+          "household": "Ménage",
+          "clothing": "Vêtements"
+        },
+        "moreOptions": "Catégorie Parente & Note (Optionnel)",
+        "hideMoreOptions": "Masquer les options",
+        "parent": "Catégorie Parente (Optionnel)",
+        "parentPlaceholder": "Aucune (Catégorie principale)",
+        "description": "Note / Description",
+        "descriptionPlaceholder": "Courte note optionnelle sur cette catégorie...",
         "ordering": "Ordre d'Affichage",
-        "isActive": "Est Active",
-        "isActiveDesc": "Rendre cette catégorie visible dans le POS et la vitrine.",
-        "save": "Enregistrer la Catégorie",
+        "isActive": "Visible dans le POS et le Catalogue",
+        "isActiveDesc": "Les caissiers peuvent parcourir les produits de ce rayon",
+        "duplicateError": "Une catégorie avec ce nom existe déjà.",
+        "save": "Enregistrer",
+        "create": "Créer la Catégorie",
+        "saveAndAddAnother": "Créer & Ajouter une autre",
         "saving": "Enregistrement..."
       },
       "status": {
