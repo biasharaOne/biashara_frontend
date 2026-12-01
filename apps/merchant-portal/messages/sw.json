@@ -1127,7 +1127,81 @@
     },
     "Movements": {
       "title": "Mienendo ya Hisa",
-      "description": "Kitabu cha mabadiliko yote ya hisa, risiti, na uhamisho."
+      "description": "Kitabu cha ukaguzi cha risiti zote, mauzo, uhamisho, marejesho na marekebisho.",
+      "searchPlaceholder": "Tafuta kwa bidhaa, msimbopau au kumbukumbu...",
+      "empty": "Hakuna mienendo ya hisa iliyorekodiwa bado.",
+      "allTypes": "Aina Zote",
+      "allLocations": "Maeneo Yote",
+      "cards": {
+        "total": "Jumla ya Mienendo",
+        "totalDesc": "Rekodi zilizohifadhiwa",
+        "stockIn": "Hisa Iliyoingia",
+        "stockInDesc": "Risiti, marejesho & nyongeza — bofya kuchuja",
+        "stockOut": "Hisa Iliyotoka",
+        "stockOutDesc": "Mauzo & upunguzaji — bofya kuchuja",
+        "transfers": "Uhamisho",
+        "transfersDesc": "Uhamisho kati ya maduka — bofya kuchuja"
+      },
+      "types": {
+        "RECEIPT": "Risiti",
+        "SALE": "Mauzo",
+        "TRANSFER": "Uhamisho",
+        "ADJUSTMENT": "Marekebisho",
+        "RETURN": "Marejesho",
+        "SHIPMENT": "Usafirishaji"
+      },
+      "table": {
+        "type": "Aina",
+        "product": "Bidhaa",
+        "quantity": "Idadi",
+        "costValue": "Gharama / Thamani",
+        "locations": "Maeneo",
+        "user": "Aliyerekodi",
+        "reference": "Kumbukumbu",
+        "date": "Tarehe"
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "reportTitle": "KITABU CHA UKAGUZI WA MIENENDO YA HISA",
+        "summaryTitle": "MUHTASARI WA MIENENDO",
+        "success": "Mienendo {count} imehamishwa kwenda Excel.",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "taxId": "Nambari ya Kodi",
+          "commerceReg": "Usajili wa Biashara",
+          "address": "Anwani",
+          "phone": "Simu",
+          "email": "Barua pepe",
+          "reportId": "Kumbukumbu ya Ripoti",
+          "scope": "Upeo",
+          "scopeAll": "Mienendo Yote ({count})",
+          "scopeSelected": "Safu Zilizochaguliwa ({count})",
+          "baseCurrency": "Sarafu ya Msingi",
+          "exportedBy": "Aliyehamisha",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "date": "Tarehe",
+          "type": "Aina",
+          "sku": "Msimbopau / SKU",
+          "product": "Bidhaa",
+          "quantity": "Idadi",
+          "unit": "Kipimo",
+          "costValue": "Thamani ({currency})",
+          "locations": "Maeneo",
+          "user": "Aliyerekodi",
+          "reference": "Kumbukumbu"
+        },
+        "summary": {
+          "totalEntries": "Jumla ya Mienendo",
+          "totalIn": "Jumla Iliyoingia",
+          "totalOut": "Jumla Iliyotoka",
+          "totalTransfers": "Uhamisho wa Ndani"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
     }
   }
 }
