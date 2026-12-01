@@ -1200,6 +1200,95 @@
         "footer": "Généré par Biashara One • {business} • Fin du rapport"
       }
     },
+    "Transfers": {
+      "title": "Transferts de stock",
+      "description": "Déplacez vos stocks entre vos magasins ou entrepôts avec traçabilité complète.",
+      "transferStock": "Transférer du stock",
+      "searchPlaceholder": "Rechercher par produit, code-barres ou référence...",
+      "empty": "Aucun transfert de stock enregistré.",
+      "allLocations": "Tous les emplacements",
+      "singleLocationNotice": "Vous n'avez qu'un seul emplacement actif. Ajoutez un autre magasin ou entrepôt dans Emplacements pour effectuer des transferts.",
+      "cards": {
+        "total": "Total transferts",
+        "totalDesc": "Mouvements inter-emplacements",
+        "units": "Unités déplacées",
+        "unitsDesc": "Quantité totale transférée",
+        "locations": "Emplacements actifs",
+        "locationsDesc": "Magasins & entrepôts disponibles",
+        "products": "Produits transférés",
+        "productsDesc": "Articles distincts déplacés"
+      },
+      "table": {
+        "product": "Produit",
+        "route": "Itinéraire",
+        "quantity": "Quantité",
+        "operator": "Enregistré par",
+        "dateReference": "Date & Réf.",
+        "defaultRef": "Transfert",
+        "external": "Externe"
+      },
+      "dialog": {
+        "title": "Transférer du stock entre emplacements",
+        "description": "Déplacez immédiatement des unités d'un magasin ou entrepôt à un autre.",
+        "product": "Produit",
+        "selectProduct": "Sélectionner un produit à transférer",
+        "availableStock": "Disponible : {qty} {unit}",
+        "sourceLocation": "Emplacement source",
+        "selectSource": "Sélectionner l'origine",
+        "destinationLocation": "Emplacement de destination",
+        "selectDestination": "Sélectionner la destination",
+        "quantity": "Quantité à transférer",
+        "reference": "Référence ou note",
+        "referencePlaceholder": "ex. TR-2026-001, Réapprovisionnement boutique",
+        "cancel": "Annuler",
+        "submit": "Exécuter le transfert",
+        "submitting": "Transfert...",
+        "success": "Stock transféré avec succès",
+        "errorFallback": "Échec du transfert de stock",
+        "sameLocationError": "La destination doit être différente de l'emplacement source",
+        "insufficientStockError": "Seulement {qty} {unit} disponibles à l'emplacement source."
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "reportTitle": "RAPPORT DES TRANSFERTS DE STOCK",
+        "summaryTitle": "RÉSUMÉ DES TRANSFERTS",
+        "success": "{count} transfert(s) exporté(s) vers Excel.",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "taxId": "Numéro fiscal",
+          "commerceReg": "RCCM",
+          "address": "Adresse",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeAll": "Tous les transferts ({count})",
+          "scopeSelected": "Lignes sélectionnées ({count})",
+          "baseCurrency": "Devise de base",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "date": "Date",
+          "sku": "Code-barres / SKU",
+          "product": "Produit",
+          "fromLocation": "Origine",
+          "toLocation": "Destination",
+          "quantity": "Qté déplacée",
+          "unit": "Unité",
+          "operator": "Enregistré par",
+          "reference": "Référence"
+        },
+        "summary": {
+          "totalEntries": "Total transferts",
+          "totalUnits": "Total unités déplacées",
+          "distinctProducts": "Produits distincts déplacés"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
+    },
     "Stock": {
       "title": "Niveaux de stock",
       "description": "Suivez vos quantités en rayon, alertes de rupture et valeur totale du stock.",
