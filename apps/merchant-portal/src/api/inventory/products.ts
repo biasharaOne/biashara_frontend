@@ -1,8 +1,10 @@
 import api from '@/api/axios';
 import { Category } from './categories';
 
+export type EntityId = string | number;
+
 export interface ProductImage {
-  id: number;
+  id: EntityId;
   image: string;
   url: string;
   alt_text: string;
@@ -11,8 +13,8 @@ export interface ProductImage {
 }
 
 export interface ProductVariant {
-  id: number;
-  product?: number; // Added to interface since we'll use it to link
+  id: EntityId;
+  product?: EntityId; // Added to interface since we'll use it to link
   sku: string;
   barcode: string;
   price: string | number;
@@ -30,8 +32,8 @@ export interface ProductVariant {
 }
 
 export interface Product {
-  id: number;
-  category: number | null;
+  id: EntityId;
+  category: EntityId | null;
   category_name: string;
   name: string;
   slug: string;
@@ -45,7 +47,7 @@ export interface Product {
 
 export interface ProductFormData {
   name: string;
-  category?: number | null;
+  category?: EntityId | null;
   description?: string;
   brand?: string;
   is_active?: boolean;
@@ -53,8 +55,8 @@ export interface ProductFormData {
 }
 
 export interface VariantFormData {
-  id?: number;
-  product: number;
+  id?: EntityId;
+  product: EntityId;
   sku: string;
   barcode?: string;
   price: number | string;
@@ -94,7 +96,7 @@ export const productService = {
   /**
    * Updates an existing product
    */
-  updateProduct: async (id: number, data: Partial<ProductFormData>): Promise<Product> => {
+  updateProduct: async (id: EntityId, data: Partial<ProductFormData>): Promise<Product> => {
     const response = await api.patch(`products/${id}/`, data);
     return response.data;
   },
@@ -102,7 +104,7 @@ export const productService = {
   /**
    * Deletes a product
    */
-  deleteProduct: async (id: number): Promise<void> => {
+  deleteProduct: async (id: EntityId): Promise<void> => {
     await api.delete(`products/${id}/`);
   },
 
@@ -117,7 +119,7 @@ export const productService = {
   /**
    * Updates an existing variant
    */
-  updateVariant: async (id: number, data: Partial<VariantFormData>): Promise<ProductVariant> => {
+  updateVariant: async (id: EntityId, data: Partial<VariantFormData>): Promise<ProductVariant> => {
     const response = await api.patch(`products/variants/${id}/`, data);
     return response.data;
   },
@@ -125,14 +127,14 @@ export const productService = {
   /**
    * Deletes a variant
    */
-  deleteVariant: async (id: number): Promise<void> => {
+  deleteVariant: async (id: EntityId): Promise<void> => {
     await api.delete(`products/variants/${id}/`);
   },
 
   /**
    * Uploads an image for a product
    */
-  uploadProductImage: async (productId: number, file: File): Promise<ProductImage> => {
+  uploadProductImage: async (productId: EntityId, file: File): Promise<ProductImage> => {
     const formData = new FormData();
     formData.append('image', file);
     const response = await api.post(`products/${productId}/upload_image/`, formData, {
