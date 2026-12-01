@@ -189,7 +189,6 @@ export function StockAdjustmentDialog({
         metadata: {
           reason: values.reason,
           direction,
-          entry_mode: values.entry_mode,
           notes: values.reference,
         },
       });
