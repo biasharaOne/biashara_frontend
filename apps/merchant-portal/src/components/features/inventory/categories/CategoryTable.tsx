@@ -22,7 +22,12 @@ import { useDeleteCategory } from '@/hooks/useCategories';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useMemo, useCallback } from 'react';
-import { exportReportCsv, CsvReportMetadataRow } from '@/lib/csv';
+import {
+  exportBrandedExcelReport,
+  ExcelColumnSpec,
+  ExcelMetadataRow,
+  ExcelRowCell,
+} from '@/lib/excel';
 
 interface CategoryTableProps {
   categories: Category[];
@@ -74,48 +79,48 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
         ? `${user.name || user.email}${user.role ? ` (${user.role})` : ''}`
         : 'Merchant Portal';
 
-      const headerRows: CsvReportMetadataRow[] = [
-        [t('export.meta.businessName'), businessName],
+      const metadataRows: ExcelMetadataRow[] = [
+        { label: t('export.meta.businessName'), value: businessName },
       ];
       if (profile?.tax_id) {
-        headerRows.push([t('export.meta.taxId'), profile.tax_id]);
+        metadataRows.push({ label: t('export.meta.taxId'), value: profile.tax_id });
       }
       if (profile?.commerce_reg) {
-        headerRows.push([t('export.meta.commerceReg'), profile.commerce_reg]);
+        metadataRows.push({ label: t('export.meta.commerceReg'), value: profile.commerce_reg });
       }
       if (profile?.address) {
-        headerRows.push([t('export.meta.address'), profile.address]);
+        metadataRows.push({ label: t('export.meta.address'), value: profile.address });
       }
       if (profile?.phone) {
-        headerRows.push([t('export.meta.phone'), profile.phone]);
+        metadataRows.push({ label: t('export.meta.phone'), value: profile.phone });
       }
       if (profile?.email) {
-        headerRows.push([t('export.meta.email'), profile.email]);
+        metadataRows.push({ label: t('export.meta.email'), value: profile.email });
       }
 
-      headerRows.push(
-        [t('export.meta.reportId'), reportId],
-        [
-          t('export.meta.scope'),
-          isSelection
+      metadataRows.push(
+        { label: t('export.meta.reportId'), value: reportId },
+        {
+          label: t('export.meta.scope'),
+          value: isSelection
             ? t('export.meta.scopeSelected', { count: targetCategories.length })
             : t('export.meta.scopeAll', { count: targetCategories.length }),
-        ],
-        [t('export.meta.exportedBy'), exportedBy],
-        [t('export.meta.generatedOn'), formattedDateTime]
+        },
+        { label: t('export.meta.exportedBy'), value: exportedBy },
+        { label: t('export.meta.generatedOn'), value: formattedDateTime }
       );
 
-      const columns = [
-        t('export.columns.rowNumber'),
-        t('export.columns.id'),
-        t('export.columns.name'),
-        t('export.columns.parent'),
-        t('export.columns.description'),
-        t('export.columns.status'),
-        t('export.columns.createdAt'),
+      const columns: ExcelColumnSpec[] = [
+        { header: t('export.columns.rowNumber'), minWidth: 6, maxWidth: 8, align: 'center' },
+        { header: t('export.columns.id'), minWidth: 20, maxWidth: 42 },
+        { header: t('export.columns.name'), minWidth: 22, maxWidth: 36 },
+        { header: t('export.columns.parent'), minWidth: 18, maxWidth: 32 },
+        { header: t('export.columns.description'), minWidth: 24, maxWidth: 44 },
+        { header: t('export.columns.status'), minWidth: 14, maxWidth: 18, align: 'center' },
+        { header: t('export.columns.createdAt'), minWidth: 16, maxWidth: 20, align: 'center' },
       ];
 
-      const rows = targetCategories.map((cat, index) => {
+      const rows: ExcelRowCell[][] = targetCategories.map((cat, index) => {
         const parentName = cat.parent
           ? categories.find((c) => c.id === cat.parent)?.name || ''
           : '';
@@ -124,13 +129,17 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
           ? new Date(cat.created_at).toISOString().split('T')[0]
           : '';
         return [
-          index + 1,
+          { value: index + 1, align: 'center' },
           cat.id,
           cat.name,
           parentName,
           cat.description || '',
-          statusLabel,
-          createdAt,
+          {
+            value: statusLabel,
+            tone: cat.is_active ? 'positive' : 'muted',
+            align: 'center',
+          },
+          { value: createdAt, align: 'center' },
         ];
       });
 
@@ -139,12 +148,12 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       const topLevelCount = targetCategories.filter((c) => !c.parent).length;
       const subCategoryCount = targetCategories.length - topLevelCount;
 
-      const summaryRows: CsvReportMetadataRow[] = [
-        [t('export.summary.totalExported'), targetCategories.length],
-        [t('export.summary.activeCount'), activeCount],
-        [t('export.summary.inactiveCount'), inactiveCount],
-        [t('export.summary.topLevelCount'), topLevelCount],
-        [t('export.summary.subCategoryCount'), subCategoryCount],
+      const summaryRows: ExcelMetadataRow[] = [
+        { label: t('export.summary.totalExported'), value: targetCategories.length },
+        { label: t('export.summary.activeCount'), value: activeCount },
+        { label: t('export.summary.inactiveCount'), value: inactiveCount },
+        { label: t('export.summary.topLevelCount'), value: topLevelCount },
+        { label: t('export.summary.subCategoryCount'), value: subCategoryCount },
       ];
 
       const footerLines: string[] = [];
@@ -154,10 +163,11 @@ export function CategoryTable({ categories, onEdit }: CategoryTableProps) {
       }
       footerLines.push(t('export.footer', { business: businessName }));
 
-      exportReportCsv({
-        filename: `categories-report-${dateStamp}.csv`,
+      exportBrandedExcelReport({
+        filename: `categories-report-${dateStamp}.xlsx`,
+        sheetName: t('title'),
         title: t('export.reportTitle'),
-        headerRows,
+        metadataRows,
         columns,
         rows,
         summaryTitle: t('export.summaryTitle'),
