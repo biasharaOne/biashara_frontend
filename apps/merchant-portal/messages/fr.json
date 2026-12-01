@@ -1111,6 +1111,95 @@
         "footer": "Généré par Biashara One • {business} • Fin du rapport"
       }
     },
+    "Receipts": {
+      "title": "Réceptions de stock",
+      "description": "Enregistrez vos arrivages, livraisons fournisseurs et coûts d'achat.",
+      "receiveStock": "Réceptionner",
+      "searchPlaceholder": "Rechercher par produit, code-barres ou référence...",
+      "empty": "Aucune réception de stock enregistrée.",
+      "allLocations": "Tous les emplacements",
+      "cards": {
+        "total": "Total réceptions",
+        "totalDesc": "Livraisons fournisseurs enregistrées",
+        "units": "Unités reçues",
+        "unitsDesc": "Total ajouté au stock",
+        "purchaseValue": "Valeur d'achat",
+        "purchaseValueDesc": "Coût d'approvisionnement ({currency})",
+        "products": "Produits réapprovisionnés",
+        "productsDesc": "Articles distincts reçus"
+      },
+      "table": {
+        "product": "Produit",
+        "location": "Emplacement",
+        "quantity": "Qté reçue",
+        "unitCost": "Coût unitaire",
+        "totalValue": "Valeur totale",
+        "operator": "Enregistré par",
+        "dateReference": "Date & Réf.",
+        "defaultRef": "Réception de stock"
+      },
+      "dialog": {
+        "title": "Réceptionner des marchandises",
+        "description": "Enregistrez les livraisons entrantes et arrivages fournisseurs.",
+        "product": "Produit",
+        "selectProduct": "Sélectionner un produit",
+        "location": "Emplacement de réception",
+        "selectLocation": "Sélectionner un emplacement",
+        "quantity": "Quantité reçue",
+        "unitCost": "Coût d'achat unitaire",
+        "optional": "(Optionnel)",
+        "missingRate": "Aucun taux de change configuré pour {currency}.",
+        "missingRateToast": "Aucun taux configuré pour {currency}. Configurez-le dans Paramètres > Finances.",
+        "reference": "Bon de commande / Référence",
+        "referencePlaceholder": "ex. BC-1042, Livraison fournisseur",
+        "cancel": "Annuler",
+        "submit": "Enregistrer",
+        "submitting": "Enregistrement...",
+        "success": "Réception de stock enregistrée avec succès",
+        "errorFallback": "Échec de l'enregistrement de la réception"
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "reportTitle": "RAPPORT DES RÉCEPTIONS DE STOCK",
+        "summaryTitle": "RÉSUMÉ DES RÉCEPTIONS",
+        "success": "{count} réception(s) exportée(s) vers Excel.",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "taxId": "Numéro fiscal",
+          "commerceReg": "RCCM",
+          "address": "Adresse",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeAll": "Toutes les réceptions ({count})",
+          "scopeSelected": "Lignes sélectionnées ({count})",
+          "baseCurrency": "Devise de base",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "date": "Date",
+          "sku": "Code-barres / SKU",
+          "product": "Produit",
+          "location": "Emplacement",
+          "quantity": "Qté reçue",
+          "unit": "Unité",
+          "unitCost": "Coût unitaire",
+          "totalValue": "Valeur totale ({currency})",
+          "operator": "Enregistré par",
+          "reference": "Référence"
+        },
+        "summary": {
+          "totalEntries": "Total réceptions",
+          "totalUnits": "Total unités reçues",
+          "totalPurchaseValue": "Valeur totale d'achat ({currency})"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
+    },
     "Stock": {
       "title": "Niveaux de stock",
       "description": "Suivez vos quantités en rayon, alertes de rupture et valeur totale du stock.",
