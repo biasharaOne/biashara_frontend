@@ -794,6 +794,44 @@
         "active": "Inatumika",
         "inactive": "Haitumiki"
       },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "success": "Vitengo {count} vimehamishwa kwenye CSV.",
+        "reportTitle": "RIPOTI YA ORODHA YA VITENGO",
+        "summaryTitle": "MUHTASARI",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "taxId": "Namba ya Kodi (NIF)",
+          "commerceReg": "Usajili wa Biashara (RCCM)",
+          "address": "Anwani",
+          "phone": "Simu",
+          "email": "Barua Pepe",
+          "reportId": "Namba ya Ripoti",
+          "scope": "Wigo",
+          "scopeSelected": "Vitengo Vilivyochaguliwa ({count})",
+          "scopeAll": "Vitengo Vyote ({count})",
+          "exportedBy": "Imehamishwa na",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "id": "Kitambulisho",
+          "name": "Jina la Kitengo",
+          "parent": "Kitengo Kikuu",
+          "description": "Maelezo",
+          "status": "Hali",
+          "createdAt": "Tarehe ya Kuundwa"
+        },
+        "summary": {
+          "totalExported": "Jumla Iliyohamishwa",
+          "activeCount": "Vitengo Vinavyotumika",
+          "inactiveCount": "Vitengo Visivyotumika",
+          "topLevelCount": "Vitengo Vikuu",
+          "subCategoryCount": "Vitengo Vidogo"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      },
       "form": {
         "name": "Jina la Kitengo",
         "namePlaceholder": "mfano: Vinywaji, Chakula, Vipodozi",
