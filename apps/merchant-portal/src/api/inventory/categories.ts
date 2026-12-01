@@ -1,11 +1,13 @@
 import api from '@/api/axios';
 
+export type CategoryId = string | number;
+
 export interface Category {
-  id: number;
+  id: CategoryId;
   name: string;
   slug: string;
   description: string;
-  parent: number | null;
+  parent: CategoryId | null;
   children: Category[];
   ordering: number;
   is_active: boolean;
@@ -15,7 +17,7 @@ export interface Category {
 export interface CategoryFormData {
   name: string;
   description?: string;
-  parent?: number | null;
+  parent?: CategoryId | null;
   ordering?: number;
   is_active?: boolean;
 }
@@ -41,7 +43,7 @@ export const categoryService = {
   /**
    * Updates an existing category
    */
-  updateCategory: async (id: number, data: Partial<CategoryFormData>): Promise<Category> => {
+  updateCategory: async (id: CategoryId, data: Partial<CategoryFormData>): Promise<Category> => {
     const response = await api.patch(`products/categories/${id}/`, data);
     return response.data;
   },
@@ -49,7 +51,7 @@ export const categoryService = {
   /**
    * Deletes a category
    */
-  deleteCategory: async (id: number): Promise<void> => {
+  deleteCategory: async (id: CategoryId): Promise<void> => {
     await api.delete(`products/categories/${id}/`);
   },
 };
