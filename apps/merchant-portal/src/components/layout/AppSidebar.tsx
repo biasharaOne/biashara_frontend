@@ -100,6 +100,11 @@ const tenantNav: NavItem[] = [
     title: 'Sales',
     icon: ShoppingCart,
     url: '/dashboard/sales',
+    items: [
+      { title: 'Overview', url: '/dashboard/sales' },
+      { title: 'Transactions', url: '/dashboard/sales/orders' },
+      { title: 'Customers', url: '/dashboard/sales/customers' },
+    ],
   },
   {
     title: 'POS',
