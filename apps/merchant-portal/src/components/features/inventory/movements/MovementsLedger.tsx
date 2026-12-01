@@ -278,7 +278,7 @@ export function MovementsLedger({
           m.product_name || m.variant_sku || m.variant,
           {
             value: signedDisplay,
-            tone: dir === 'IN' ? 'positive' : dir === 'OUT' ? 'muted' : 'normal',
+            tone: dir === 'IN' ? 'positive' : dir === 'OUT' ? 'muted' : undefined,
             align: 'center',
           },
           { value: m.unit_of_measure || 'Pcs', align: 'center' },
