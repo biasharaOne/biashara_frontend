@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { ColumnDef } from '@tanstack/react-table';
-import { Product } from '@/api/inventory/products';
+import { Product, EntityId } from '@/api/inventory/products';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DataTable } from '@/components/ui/data-table';
 import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
@@ -48,7 +48,7 @@ export function ProductList({ products, onEdit }: ProductListProps) {
   const [productsToPrint, setProductsToPrint] = React.useState<Product[]>([]);
 
   const handleDelete = useCallback(
-    (id: number) => {
+    (id: EntityId) => {
       if (window.confirm(t('deleteConfirm.description'))) {
         deleteProduct.mutate(id);
       }
