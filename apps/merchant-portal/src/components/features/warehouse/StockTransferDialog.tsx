@@ -53,6 +53,7 @@ interface StockTransferDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultFromWarehouseId?: string;
+  defaultVariantId?: string;
   onSuccess?: () => void;
 }
 
@@ -60,6 +61,7 @@ export function StockTransferDialog({
   open,
   onOpenChange,
   defaultFromWarehouseId,
+  defaultVariantId,
   onSuccess,
 }: StockTransferDialogProps) {
   const queryClient = useQueryClient();
@@ -91,7 +93,7 @@ export function StockTransferDialog({
   const form = useForm<TransferFormValues>({
     resolver: zodResolver(transferSchema),
     defaultValues: {
-      variant_id: '',
+      variant_id: defaultVariantId || '',
       from_warehouse_id: defaultFromWarehouseId || '',
       to_warehouse_id: '',
       quantity: 1,
@@ -100,10 +102,14 @@ export function StockTransferDialog({
   });
 
   React.useEffect(() => {
+    if (!open) return;
     if (defaultFromWarehouseId) {
       form.setValue('from_warehouse_id', defaultFromWarehouseId);
     }
-  }, [defaultFromWarehouseId, form]);
+    if (defaultVariantId) {
+      form.setValue('variant_id', defaultVariantId);
+    }
+  }, [open, defaultFromWarehouseId, defaultVariantId, form]);
 
   const transferMutation = useMutation({
     mutationFn: (values: TransferFormValues) =>
@@ -117,6 +123,7 @@ export function StockTransferDialog({
     onSuccess: () => {
       toast.success('Stock transferred successfully');
       queryClient.invalidateQueries({ queryKey: ['stocks'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
       queryClient.invalidateQueries({ queryKey: ['movements'] });
       onOpenChange(false);
       form.reset();
