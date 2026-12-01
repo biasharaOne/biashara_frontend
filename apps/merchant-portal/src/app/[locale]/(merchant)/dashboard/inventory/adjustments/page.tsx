@@ -564,7 +564,9 @@ export default function InventoryAdjustmentsPage() {
         searchPlaceholder={t('searchPlaceholder')}
         isLoading={isLoadingMovements}
         emptyMessage={t('empty')}
-        toolbarActions={({ selectedRows }) => (
+        toolbarActions={(table) => {
+          const selectedRows = table.getFilteredSelectedRowModel().rows.map((r) => r.original);
+          return (
           <>
             <Select
               value={reasonFilter}
@@ -634,7 +636,8 @@ export default function InventoryAdjustmentsPage() {
               </span>
             </Button>
           </>
-        )}
+          );
+        }}
       />
 
       {/* Adjustment Dialog */}
