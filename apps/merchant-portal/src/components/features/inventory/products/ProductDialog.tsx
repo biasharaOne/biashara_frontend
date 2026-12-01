@@ -62,7 +62,7 @@ const productFormSchema = z.object({
   price_currency: z.string().min(2).default('CDF'),
   stock_quantity: z.coerce.number().min(0, 'Stock must be 0 or greater').default(0),
   unit_of_measure: z.string().default('Pcs'),
-  category: z.number().nullable().optional(),
+  category: z.union([z.string(), z.number()]).nullable().optional(),
   is_active: z.boolean().default(true),
 
   // Advanced / Optional
@@ -171,7 +171,7 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
         price_currency: firstVariant?.price_currency || baseCurrency,
         stock_quantity: Number(firstVariant?.stock_quantity ?? firstVariant?.total_stock ?? 0),
         unit_of_measure: firstVariant?.unit_of_measure || 'Pcs',
-        category: product.category ?? null,
+        category: product.category ? String(product.category) : null,
         is_active: product.is_active ?? true,
         cost_price: firstVariant?.cost_price ? Number(firstVariant.cost_price) : 0,
         cost_price_currency: firstVariant?.cost_price_currency || baseCurrency,
@@ -496,10 +496,14 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                         Category <span className="text-muted-foreground font-normal">(Optional)</span>
                       </FormLabel>
                       <Select
-                        onValueChange={(val) =>
-                          field.onChange(val === 'none' || !val ? null : parseInt(val, 10))
-                        }
-                        value={field.value != null ? field.value.toString() : 'none'}
+                        onValueChange={(val) => {
+                          if (val === 'none') {
+                            field.onChange(null);
+                          } else if (val) {
+                            field.onChange(val);
+                          }
+                        }}
+                        value={field.value ? String(field.value) : 'none'}
                       >
                         <FormControl>
                           <SelectTrigger className="h-8 text-xs rounded-md">
@@ -512,8 +516,8 @@ export function ProductDialog({ open, onOpenChange, product }: ProductDialogProp
                           </SelectItem>
                           {categories.map((cat) => (
                             <SelectItem
-                              key={cat.id}
-                              value={cat.id.toString()}
+                              key={String(cat.id)}
+                              value={String(cat.id)}
                               className="text-xs"
                             >
                               {cat.name}
