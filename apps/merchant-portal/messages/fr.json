@@ -1458,6 +1458,239 @@
       }
     }
   },
+  "Sales": {
+    "Overview": {
+      "title": "Aperçu des ventes",
+      "description": "Suivez vos revenus quotidiens, encaissements et crédits clients.",
+      "openPos": "Ouvrir la caisse",
+      "viewTransactions": "Toutes les ventes",
+      "viewCustomers": "Clients & Crédits",
+      "recentTitle": "Transactions récentes",
+      "cards": {
+        "totalRevenue": "Chiffre d'affaires",
+        "totalRevenueDesc": "Normalisé en {currency}",
+        "collected": "Paiements encaissés",
+        "collectedDesc": "Espèces & Mobile Money reçus",
+        "credit": "Crédits en cours",
+        "creditDesc": "Soldes clients impayés",
+        "transactions": "Transactions",
+        "transactionsDesc": "Ventes enregistrées"
+      }
+    },
+    "Orders": {
+      "title": "Transactions de vente",
+      "description": "Consultez les ventes, modes de paiement et soldes à crédit.",
+      "searchPlaceholder": "Rechercher par client, téléphone ou référence...",
+      "empty": "Aucune vente enregistrée pour le moment.",
+      "allStatuses": "Tous les statuts",
+      "allMethods": "Tous les modes",
+      "walkInCustomer": "Client de passage",
+      "cards": {
+        "total": "Total ventes",
+        "totalDesc": "Transactions enregistrées",
+        "revenue": "Chiffre d'affaires",
+        "revenueDesc": "Normalisé en {currency}",
+        "creditSales": "Crédit / Partiel",
+        "creditSalesDesc": "Impayées ou partielles — cliquer pour filtrer",
+        "paidSales": "Payées / Livrées",
+        "paidSalesDesc": "Ventes réglées — cliquer pour filtrer"
+      },
+      "statuses": {
+        "DRAFT": "Brouillon",
+        "PENDING_PAYMENT": "En attente",
+        "PARTIALLY_PAID": "Partiel",
+        "PAID": "Payé",
+        "FULFILLED": "Livré",
+        "CANCELLED": "Annulé"
+      },
+      "methods": {
+        "CASH": "Espèces",
+        "M_PESA": "M-Pesa",
+        "AIRTEL": "Airtel Money",
+        "ORANGE": "Orange Money",
+        "AFRIMONEY": "AfriMoney",
+        "BANK": "Virement",
+        "DEBT": "Crédit",
+        "MIXED": "Mixte"
+      },
+      "table": {
+        "reference": "Référence & Date",
+        "customer": "Client",
+        "cashier": "Caissier",
+        "method": "Mode",
+        "status": "Statut",
+        "total": "Total",
+        "balance": "Payé / Dette",
+        "paidLabel": "Payé",
+        "debtLabel": "Dette",
+        "actions": "Actions",
+        "viewDetails": "Détails",
+        "markPaid": "Marquer payé",
+        "cancel": "Annuler"
+      },
+      "drawer": {
+        "title": "Détails de la vente",
+        "subtitle": "Détail de la transaction et articles",
+        "customer": "Client",
+        "cashier": "Caissier",
+        "method": "Mode de paiement",
+        "status": "Statut",
+        "itemsTitle": "Articles vendus ({count})",
+        "qtyPrice": "{qty} × {price}",
+        "total": "Total",
+        "paid": "Payé",
+        "debt": "Reste à payer"
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "reportTitle": "RAPPORT DES TRANSACTIONS DE VENTE",
+        "summaryTitle": "RÉSUMÉ DES VENTES",
+        "success": "{count} vente(s) exportée(s) vers Excel.",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeAll": "Toutes les ventes ({count})",
+          "scopeSelected": "Lignes sélectionnées ({count})",
+          "baseCurrency": "Devise de base",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "date": "Date",
+          "reference": "Référence",
+          "customer": "Client",
+          "cashier": "Caissier",
+          "method": "Mode",
+          "status": "Statut",
+          "totalBase": "Total ({currency})",
+          "paidBase": "Payé ({currency})",
+          "debtBase": "Dette ({currency})"
+        },
+        "summary": {
+          "totalEntries": "Total transactions",
+          "totalRevenue": "Chiffre d'affaires ({currency})",
+          "totalCollected": "Total encaissé ({currency})",
+          "totalDebt": "Dettes en cours ({currency})"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
+    },
+    "Customers": {
+      "title": "Clients & Carnet de crédit",
+      "description": "Gérez vos clients fidèles, plafonds de crédit et recouvrements.",
+      "addCustomer": "Ajouter un client",
+      "searchPlaceholder": "Rechercher par nom, téléphone ou adresse...",
+      "empty": "Aucun client enregistré.",
+      "allFilter": "Tous les clients",
+      "withDebtFilter": "Avec dette en cours",
+      "overLimitFilter": "Plafond dépassé",
+      "cards": {
+        "total": "Total clients",
+        "totalDesc": "Profils enregistrés",
+        "withDebt": "Clients débiteurs",
+        "withDebtDesc": "Avec solde dû — cliquer pour filtrer",
+        "receivables": "Total créances",
+        "receivablesDesc": "Total dû ({currency})",
+        "overLimit": "Plafond dépassé",
+        "overLimitDesc": "Limite dépassée — cliquer pour filtrer"
+      },
+      "table": {
+        "customer": "Client",
+        "contact": "Téléphone & Adresse",
+        "creditLimit": "Plafond crédit",
+        "totalDebt": "Dette actuelle",
+        "status": "Statut",
+        "active": "Actif",
+        "inactive": "Inactif",
+        "actions": "Actions",
+        "collect": "Encaisser",
+        "history": "Historique",
+        "edit": "Modifier"
+      },
+      "dialog": {
+        "addTitle": "Ajouter un client",
+        "editTitle": "Modifier le client",
+        "description": "Enregistrez les coordonnées et le plafond de crédit.",
+        "name": "Nom complet",
+        "namePlaceholder": "ex. Jean-Pierre Mukendi",
+        "phone": "Téléphone",
+        "phonePlaceholder": "ex. +243 990 000 000",
+        "email": "E-mail (Optionnel)",
+        "address": "Adresse / Quartier",
+        "addressPlaceholder": "ex. Quartier Himbi, Goma",
+        "creditLimit": "Plafond de crédit ({currency})",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "saving": "Enregistrement...",
+        "createdSuccess": "Client créé avec succès",
+        "updatedSuccess": "Client mis à jour avec succès"
+      },
+      "payment": {
+        "title": "Encaisser un paiement",
+        "description": "Enregistrez un acompte ou règlement complet pour {name}.",
+        "currentDebt": "Solde dû actuel : {amount}",
+        "amount": "Montant reçu ({currency})",
+        "method": "Mode de paiement",
+        "reference": "Référence / N° Reçu",
+        "referencePlaceholder": "ex. Réf M-Pesa ou reçu espèces",
+        "cancel": "Annuler",
+        "submit": "Enregistrer",
+        "submitting": "Enregistrement...",
+        "success": "Paiement enregistré avec succès",
+        "exceedsDebtWarning": "Le montant dépasse la dette actuelle.",
+        "methods": {
+          "CASH": "Espèces",
+          "MPESA": "M-Pesa",
+          "AIRTEL_MONEY": "Airtel Money",
+          "ORANGE_MONEY": "Orange Money",
+          "MOBILE_MONEY": "Mobile Money"
+        }
+      },
+      "drawer": {
+        "title": "Historique crédit & paiements",
+        "subtitle": "{name} • {phone}",
+        "currentDebt": "Dette actuelle",
+        "creditLimit": "Plafond crédit",
+        "empty": "Aucun historique de crédit ou paiement.",
+        "byUser": "Par {user}"
+      },
+      "export": {
+        "button": "Exporter",
+        "buttonSelected": "Exporter ({count})",
+        "reportTitle": "RAPPORT CLIENTS & CRÉANCES",
+        "summaryTitle": "RÉSUMÉ DES CRÉANCES",
+        "success": "{count} client(s) exporté(s) vers Excel.",
+        "meta": {
+          "businessName": "Nom de l'entreprise",
+          "reportId": "Réf. du rapport",
+          "scope": "Périmètre",
+          "scopeAll": "Tous les clients ({count})",
+          "scopeSelected": "Lignes sélectionnées ({count})",
+          "baseCurrency": "Devise de base",
+          "exportedBy": "Exporté par",
+          "generatedOn": "Généré le"
+        },
+        "columns": {
+          "rowNumber": "N°",
+          "name": "Client",
+          "phone": "Téléphone",
+          "address": "Adresse",
+          "creditLimit": "Plafond ({currency})",
+          "totalDebt": "Dette ({currency})",
+          "status": "Statut"
+        },
+        "summary": {
+          "totalCustomers": "Total clients",
+          "customersWithDebt": "Clients débiteurs",
+          "totalReceivables": "Total créances ({currency})"
+        },
+        "footer": "Généré par Biashara One • {business} • Fin du rapport"
+      }
+    }
+  },
   "Pos": {
     "current_order": "Commande Actuelle",
     "clear": "Effacer",
