@@ -15,6 +15,9 @@ export interface ProductImage {
 export interface ProductVariant {
   id: EntityId;
   product?: EntityId; // Added to interface since we'll use it to link
+  product_id?: EntityId;
+  product_name?: string;
+  category_name?: string | null;
   sku: string;
   barcode: string;
   price: string | number;
