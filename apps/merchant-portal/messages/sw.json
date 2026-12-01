@@ -928,8 +928,93 @@
     },
     "Stock": {
       "title": "Viwango vya Hisa",
-      "description": "Muhtasari wa hisa yako ya sasa katika maeneo yote.",
-      "adjustStock": "Rekebisha Hisa"
+      "description": "Fuatilia upatikanaji wa bidhaa, arifa za hisa ndogo na thamani ya duka.",
+      "receiveStock": "Pokea Hisa",
+      "adjustStock": "Rekebisha / Hesabu",
+      "searchPlaceholder": "Tafuta kwa jina la bidhaa au msimbopau...",
+      "empty": "Hakuna bidhaa za hisa zinazolingana na kichujio.",
+      "cards": {
+        "outOfStock": "Zimeisha",
+        "outOfStockDesc": "Bidhaa zenye 0 — bofya kuchuja",
+        "lowStock": "Hisa Ndogo",
+        "lowStockDesc": "Chini ya kiwango cha chini — bofya kuchuja",
+        "totalUnits": "Jumla ya Bidhaa",
+        "totalUnitsDesc": "Kwenye bidhaa {skus} katika ghala {locations}",
+        "stockValue": "Thamani ya Hisa ({currency})",
+        "stockValueDesc": "Mauzo tarajiwa: {retailValue}",
+        "missingRateWarning": "Baadhi ya bidhaa zina sarafu bila kiwango cha kubadilishia na zimeondolewa kwenye jumla."
+      },
+      "filters": {
+        "allStatuses": "Hali Zote",
+        "needsRestock": "Inahitaji Kuongezwa",
+        "outOfStock": "Imeisha",
+        "lowStock": "Hisa Ndogo",
+        "healthy": "Inapatikana",
+        "allLocations": "Maeneo Yote"
+      },
+      "table": {
+        "product": "Bidhaa",
+        "location": "Eneo",
+        "onHand": "Zilizopo",
+        "status": "Hali",
+        "value": "Thamani",
+        "lastCounted": "Hesabu ya Mwisho",
+        "actions": "Vitendo",
+        "minThreshold": "Chini: {threshold}"
+      },
+      "status": {
+        "inStock": "Inapatikana",
+        "lowStock": "Hisa Ndogo",
+        "outOfStock": "Imeisha"
+      },
+      "actions": {
+        "restock": "Ongeza",
+        "adjust": "Rekebisha / Hesabu",
+        "transfer": "Hamisha"
+      },
+      "export": {
+        "button": "Hamisha",
+        "buttonSelected": "Hamisha ({count})",
+        "success": "Bidhaa {count} zimehamishwa kwenye Excel (.xlsx).",
+        "reportTitle": "RIPOTI YA HISA NA THAMANI YA DUKA",
+        "summaryTitle": "MUHTASARI WA HISA",
+        "meta": {
+          "businessName": "Jina la Biashara",
+          "taxId": "Namba ya Kodi (NIF)",
+          "commerceReg": "Usajili wa Biashara (RCCM)",
+          "address": "Anwani",
+          "phone": "Simu",
+          "email": "Barua Pepe",
+          "reportId": "Namba ya Ripoti",
+          "scope": "Wigo",
+          "scopeSelected": "Bidhaa Zilizochaguliwa ({count})",
+          "scopeAll": "Bidhaa Zote ({count})",
+          "baseCurrency": "Sarafu ya Ripoti",
+          "exportedBy": "Imehamishwa na",
+          "generatedOn": "Imetolewa Tarehe"
+        },
+        "columns": {
+          "rowNumber": "#",
+          "sku": "Msimbopau / SKU",
+          "product": "Jina la Bidhaa",
+          "location": "Eneo",
+          "quantity": "Idadi",
+          "unit": "Kipimo",
+          "status": "Hali",
+          "unitCost": "Bei ya Ununuzi",
+          "valueBase": "Thamani ({currency})",
+          "lastCounted": "Hesabu ya Mwisho"
+        },
+        "summary": {
+          "totalItems": "Mistari Iliyohamishwa",
+          "totalUnits": "Jumla ya Bidhaa",
+          "outOfStockCount": "Zimeisha",
+          "lowStockCount": "Hisa Ndogo",
+          "totalCostValue": "Thamani ya Ununuzi ({currency})",
+          "totalRetailValue": "Mauzo Tarajiwa ({currency})"
+        },
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
     },
     "Movements": {
       "title": "Mienendo ya Hisa",
