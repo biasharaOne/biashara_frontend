@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Product } from '@/api/inventory/products';
+import { Product, EntityId } from '@/api/inventory/products';
 import { renderBarcodeSvg } from '@/lib/barcode';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
 
@@ -33,7 +33,7 @@ interface PrintBarcodesDialogProps {
 type PrintFormat = 'thermal_50x30' | 'thermal_40x28' | 'a4_sheet_24';
 
 interface ProductPrintItem {
-  id: number;
+  id: EntityId;
   name: string;
   barcode: string;
   price: string | number;
@@ -81,7 +81,7 @@ export function PrintBarcodesDialog({ open, onOpenChange, products }: PrintBarco
     }
   }, [products, open]);
 
-  const updateItemCount = (id: number, count: number) => {
+  const updateItemCount = (id: EntityId, count: number) => {
     setItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, printCount: Math.max(1, count) } : item))
     );
