@@ -4,8 +4,7 @@ import * as React from 'react';
 import { useCashierAuthStore } from '@/store/useCashierAuthStore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Delete, KeyRound, Lock, LogOut, ShieldCheck, User } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Delete, Lock, LogOut } from 'lucide-react';
 
 export function CashierPinModal() {
   const {
@@ -14,272 +13,192 @@ export function CashierPinModal() {
     isLocked,
     isLoading,
     error,
+    tenantContext,
     loginWithPin,
     loginWithPassword,
     unlockWithPin,
     logout,
   } = useCashierAuthStore();
 
-  const [authMode, setAuthMode] = React.useState<'PIN' | 'PASSWORD'>('PIN');
-  const [username, setUsername] = React.useState('');
+  const [mode, setMode] = React.useState<'pin' | 'password'>('pin');
+  const [identifier, setIdentifier] = React.useState('');
   const [pin, setPin] = React.useState('');
   const [password, setPassword] = React.useState('');
-  const [localError, setLocalError] = React.useState<string | null>(null);
 
-  const isOpen = !isAuthenticated || isLocked;
+  const showScreen = !isAuthenticated || isLocked;
 
   React.useEffect(() => {
-    if (user?.username) {
-      setUsername(user.username);
+    if (showScreen) {
+      setPin('');
+      setPassword('');
     }
-  }, [user]);
+  }, [showScreen]);
+
+  if (!showScreen) return null;
 
   const handleDigit = (digit: string) => {
-    setLocalError(null);
-    if (pin.length < 4) {
-      const nextPin = pin + digit;
-      setPin(nextPin);
+    if (pin.length < 6) {
+      setPin((prev) => prev + digit);
     }
   };
 
   const handleBackspace = () => {
-    setLocalError(null);
     setPin((prev) => prev.slice(0, -1));
   };
 
-  const handleClear = () => {
-    setLocalError(null);
-    setPin('');
-  };
-
-  const handleSubmitPin = async () => {
-    if (pin.length !== 4) {
-      setLocalError('PIN must be exactly 4 digits.');
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isLocked && user) {
+      await unlockWithPin(pin);
       return;
     }
-
-    setLocalError(null);
-    let success = false;
-    if (isLocked) {
-      success = await unlockWithPin(pin);
+    if (mode === 'pin') {
+      await loginWithPin(identifier.trim(), pin);
     } else {
-      if (!username.trim()) {
-        setLocalError('Please enter your cashier username or phone.');
-        return;
-      }
-      success = await loginWithPin(username.trim(), pin);
-    }
-
-    if (success) {
-      setPin('');
+      await loginWithPassword(identifier.trim(), password);
     }
   };
-
-  const handleSubmitPassword = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!username.trim()) {
-      setLocalError('Please enter your cashier username or phone.');
-      return;
-    }
-    if (!password) {
-      setLocalError('Please enter your account password.');
-      return;
-    }
-
-    setLocalError(null);
-    const success = await loginWithPassword(username.trim(), password);
-    if (success) {
-      setPassword('');
-      setPin('');
-    }
-  };
-
-  const handleSwitchCashier = () => {
-    logout();
-    setPin('');
-    setPassword('');
-    setLocalError(null);
-    setAuthMode('PIN');
-  };
-
-  if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md flex items-center justify-center p-4 select-none">
-      <div className="w-full max-w-md p-8 rounded-3xl bg-card border border-border shadow-2xl flex flex-col items-center text-center">
-        {/* Terminal Icon */}
-        <div className="h-16 w-16 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center mb-4 shadow-md">
-          <Lock className="h-8 w-8" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background p-4">
+      <div className="w-full max-w-sm rounded-lg border bg-card p-6">
+        {/* Header */}
+        <div className="mb-5 text-center">
+          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-md border bg-muted/40">
+            <Lock className="h-4 w-4 text-foreground" />
+          </div>
+          <h1 className="text-lg font-semibold tracking-tight">
+            {isLocked ? 'Terminal Locked' : tenantContext.business_name || 'Biashara POS'}
+          </h1>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {isLocked && user
+              ? `Enter PIN for ${user.full_name || user.username}`
+              : 'Sign in with your cashier PIN or manager password'}
+          </p>
         </div>
 
-        <h2 className="text-2xl font-black text-foreground tracking-tight">
-          {isLocked ? 'Terminal Locked' : 'Cashier Authentication'}
-        </h2>
-        <p className="text-xs text-muted-foreground mt-1 max-w-xs">
-          {isLocked
-            ? 'Enter your 4-digit security PIN to resume operations.'
-            : authMode === 'PIN'
-            ? 'Enter your 4-digit security PIN to access the terminal.'
-            : 'Sign in with your cashier username and account password.'}
-        </p>
-
-        {/* Mode Selector (PIN vs Password) when not locked */}
-        {!isLocked && (
-          <div className="flex items-center gap-1.5 p-1 bg-secondary rounded-xl mt-4 mb-2 text-xs font-semibold">
+        {/* Mode Switcher (only on fresh login) */}
+        {!isLocked ? (
+          <div className="mb-4 grid grid-cols-2 rounded-md border bg-muted/30 p-0.5">
             <button
               type="button"
-              onClick={() => {
-                setAuthMode('PIN');
-                setLocalError(null);
-              }}
-              className={cn(
-                'px-4 py-1.5 rounded-lg transition-all',
-                authMode === 'PIN'
-                  ? 'bg-card text-foreground shadow-xs font-bold'
+              onClick={() => setMode('pin')}
+              className={`rounded py-1.5 text-xs font-medium transition-colors ${
+                mode === 'pin'
+                  ? 'bg-background text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
-              )}
+              }`}
             >
-              4-Digit PIN
+              Cashier PIN
             </button>
             <button
               type="button"
-              onClick={() => {
-                setAuthMode('PASSWORD');
-                setLocalError(null);
-              }}
-              className={cn(
-                'px-4 py-1.5 rounded-lg transition-all',
-                authMode === 'PASSWORD'
-                  ? 'bg-card text-foreground shadow-xs font-bold'
+              onClick={() => setMode('password')}
+              className={`rounded py-1.5 text-xs font-medium transition-colors ${
+                mode === 'password'
+                  ? 'bg-background text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
-              )}
+              }`}
             >
-              Password
+              Manager Password
             </button>
           </div>
-        )}
+        ) : null}
 
-        {/* Username identifier (editable if not locked) */}
-        {!isLocked && (
-          <div className="w-full mt-3 mb-2">
-            <div className="relative">
-              <User className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
+        {error ? (
+          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            {error}
+          </div>
+        ) : null}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {!isLocked ? (
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">
+                {mode === 'pin' ? 'Username or Email' : 'Email or Username'}
+              </label>
               <Input
-                type="text"
-                placeholder="Cashier username or phone"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="pl-10 h-11 bg-background rounded-xl font-medium text-sm"
-              />
-            </div>
-          </div>
-        )}
-
-        {isLocked && user && (
-          <div className="mt-4 px-4 py-2 rounded-xl bg-secondary/80 border border-border text-xs font-semibold text-foreground">
-            Current Operator: <span className="text-primary font-bold">{user.full_name || user.username}</span>
-          </div>
-        )}
-
-        {(error || localError) && (
-          <div className="my-3 text-xs font-semibold text-destructive px-3 py-1.5 rounded-lg bg-destructive/10 max-w-xs">
-            {localError || error}
-          </div>
-        )}
-
-        {/* --- PASSWORD AUTH MODE --- */}
-        {!isLocked && authMode === 'PASSWORD' ? (
-          <form onSubmit={handleSubmitPassword} className="w-full space-y-4 mt-2">
-            <div className="relative">
-              <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="password"
-                placeholder="Account password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="pl-10 h-11 bg-background rounded-xl font-medium text-sm"
-                autoFocus
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder={mode === 'pin' ? 'cashier1' : 'owner@shop.com'}
+                autoComplete="username"
                 required
               />
             </div>
+          ) : null}
 
-            <Button
-              type="submit"
-              disabled={isLoading || !username.trim() || !password}
-              className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-bold shadow-md hover:bg-primary/90 text-sm"
-            >
-              {isLoading ? 'Authenticating...' : 'Sign In to Terminal'}
-            </Button>
-          </form>
-        ) : (
-          /* --- PIN AUTH MODE (OR LOCKED) --- */
-          <>
-            {/* PIN Bubble Indicators */}
-            <div className="my-5 flex items-center justify-center gap-3">
-              {[0, 1, 2, 3].map((idx) => {
-                const isFilled = pin.length > idx;
-                return (
-                  <div
-                    key={idx}
-                    className={cn(
-                      'h-4 w-4 rounded-full border-2 transition-all duration-150',
-                      isFilled
-                        ? 'bg-primary border-primary scale-110'
-                        : 'bg-transparent border-muted-foreground/40'
-                    )}
-                  />
-                );
-              })}
-            </div>
+          {isLocked || mode === 'pin' ? (
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">PIN Code</label>
+                <Input
+                  type="password"
+                  inputMode="numeric"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="••••"
+                  className="text-center text-lg tracking-[0.4em] font-mono"
+                  required
+                />
+              </div>
 
-            {/* Tactile Keypad */}
-            <div className="grid grid-cols-3 gap-3 w-full max-w-xs">
-              {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLEAR', '0', 'BACKSPACE'].map((key) => (
+              {/* Minimalist Numeric Keypad */}
+              <div className="grid grid-cols-3 gap-2">
+                {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0'].map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => (key === 'C' ? setPin('') : handleDigit(key))}
+                    className="h-11 rounded-md border bg-background text-sm font-medium hover:bg-muted/50 active:bg-muted transition-colors"
+                  >
+                    {key}
+                  </button>
+                ))}
                 <button
-                  key={key}
                   type="button"
-                  onClick={() => {
-                    if (key === 'CLEAR') handleClear();
-                    else if (key === 'BACKSPACE') handleBackspace();
-                    else handleDigit(key);
-                  }}
-                  className={cn(
-                    'h-14 rounded-2xl text-lg font-bold font-mono transition-all active:scale-95 border border-border/80 shadow-2xs',
-                    key === 'CLEAR'
-                      ? 'bg-secondary text-muted-foreground text-xs hover:text-foreground'
-                      : key === 'BACKSPACE'
-                      ? 'bg-secondary text-muted-foreground text-xs hover:text-foreground flex items-center justify-center'
-                      : 'bg-background text-foreground hover:bg-secondary'
-                  )}
+                  onClick={handleBackspace}
+                  className="flex h-11 items-center justify-center rounded-md border bg-background hover:bg-muted/50 active:bg-muted transition-colors"
+                  aria-label="Backspace"
                 >
-                  {key === 'BACKSPACE' ? <Delete className="h-5 w-5" /> : key}
+                  <Delete className="h-4 w-4" />
                 </button>
-              ))}
+              </div>
             </div>
+          ) : (
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Password</label>
+              <Input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                autoComplete="current-password"
+                required
+              />
+            </div>
+          )}
 
-            {/* Submit Unlock CTA */}
-            <Button
-              disabled={pin.length !== 4 || isLoading}
-              onClick={handleSubmitPin}
-              className="w-full max-w-xs h-12 rounded-xl mt-5 bg-primary text-primary-foreground font-bold shadow-md hover:bg-primary/90 text-sm"
-            >
-              {isLoading ? 'Verifying PIN...' : isLocked ? 'Unlock Terminal' : 'Login with PIN'}
-            </Button>
-          </>
-        )}
-
-        {/* Switch Cashier / Sign Out action when locked */}
-        {isLocked && (
           <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleSwitchCashier}
-            className="mt-4 text-xs font-semibold text-muted-foreground hover:text-destructive gap-1.5"
+            type="submit"
+            className="w-full"
+            disabled={isLoading || ((isLocked || mode === 'pin') && pin.length < 4)}
           >
-            <LogOut className="h-3.5 w-3.5" />
-            <span>Switch Cashier / Sign Out</span>
+            {isLoading ? 'Verifying...' : isLocked ? 'Unlock Terminal' : 'Sign In to POS'}
           </Button>
-        )}
+        </form>
+
+        {isLocked ? (
+          <div className="mt-4 border-t pt-3 text-center">
+            <button
+              type="button"
+              onClick={logout}
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Switch Cashier / Sign Out
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );
