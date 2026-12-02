@@ -301,6 +301,32 @@ export interface DashboardHomeResponse {
   };
 }
 
+export interface PosZReportResponse {
+  date: string;
+  currency: string;
+  summary: {
+    total_sales: number;
+    orders_count: number;
+    cash_collected: number;
+    mobile_money_collected: number;
+    card_collected: number;
+    credit_given: number;
+    expected_drawer_cash: number;
+  };
+  cashier_shifts: Array<{
+    staff_id: string;
+    name: string;
+    first_sale_at: string;
+    last_sale_at: string;
+    orders_count: number;
+    cash_collected: number;
+    mobile_money_collected: number;
+    card_collected: number;
+    credit_given: number;
+    total_sales: number;
+  }>;
+}
+
 export const analyticsService = {
   getOverview: async (days = 30): Promise<AnalyticsOverviewResponse> => {
     const response = await api.get(`reports/dashboard/?days=${days}`);
@@ -339,6 +365,12 @@ export const analyticsService = {
 
   getHomeSummary: async (): Promise<DashboardHomeResponse> => {
     const response = await api.get('reports/dashboard/home/');
+    return response.data;
+  },
+
+  getPosZReport: async (date?: string): Promise<PosZReportResponse> => {
+    const qs = date ? `?date=${encodeURIComponent(date)}` : '';
+    const response = await api.get(`reports/dashboard/pos-z-report/${qs}`);
     return response.data;
   },
 };
