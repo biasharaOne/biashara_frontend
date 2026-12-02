@@ -4,7 +4,8 @@ import { analyticsService } from '@/api/reports/analytics';
 export const ANALYTICS_KEYS = {
   overview: (days: number) => ['analytics', 'overview', days] as const,
   inventory: ['analytics', 'inventory'] as const,
-  financials: ['analytics', 'financials'] as const,
+  inventoryIntelligence: (days: number) => ['analytics', 'inventory-intelligence', days] as const,
+  financials: (days: number) => ['analytics', 'financials', days] as const,
   salesIntelligence: (days: number) => ['analytics', 'sales-intelligence', days] as const,
 };
 
@@ -24,10 +25,18 @@ export function useInventoryAnalytics() {
   });
 }
 
-export function useFinancialIntelligence() {
+export function useInventoryIntelligence(days = 30) {
   return useQuery({
-    queryKey: ANALYTICS_KEYS.financials,
-    queryFn: () => analyticsService.getFinancialIntelligence(),
+    queryKey: ANALYTICS_KEYS.inventoryIntelligence(days),
+    queryFn: () => analyticsService.getInventoryIntelligence(days),
+    staleTime: 30000,
+  });
+}
+
+export function useFinancialIntelligence(days = 30) {
+  return useQuery({
+    queryKey: ANALYTICS_KEYS.financials(days),
+    queryFn: () => analyticsService.getFinancialIntelligence(days),
     staleTime: 30000,
   });
 }
