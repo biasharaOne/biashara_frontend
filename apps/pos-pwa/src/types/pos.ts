@@ -7,8 +7,10 @@ export interface ProductVariant {
   sku: string;
   name?: string;
   price: number;
+  price_currency?: string;
   cost_price?: number;
   barcode?: string;
+  unit_of_measure?: string;
   current_stock: number;
   min_stock_alert?: number;
 }
@@ -20,6 +22,32 @@ export interface Product {
   category_name?: string;
   description?: string;
   variants: ProductVariant[];
+}
+
+export interface CategoryItem {
+  id: string;
+  name: string;
+  count: number;
+}
+
+export interface PosSettings {
+  paper_size: '58mm' | '80mm';
+  receipt_header: string;
+  receipt_footer: string;
+  show_dual_currency: boolean;
+  allow_credit_sales: boolean;
+  allow_discounts: boolean;
+  allow_out_of_stock: boolean;
+}
+
+export interface TenantContext {
+  business_name: string;
+  base_currency: string;
+  exchange_rate: number;
+  address: string;
+  phone: string;
+  tax_id: string;
+  commerce_reg: string;
 }
 
 export interface CartItem {
