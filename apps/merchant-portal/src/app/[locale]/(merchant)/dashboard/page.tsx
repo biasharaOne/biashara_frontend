@@ -67,7 +67,7 @@ export default function DashboardPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild size="sm">
-            <Link href="/pos">
+            <Link href="/dashboard/pos">
               <Calculator className="mr-1.5 h-3.5 w-3.5" />
               {t('openPos')}
             </Link>
