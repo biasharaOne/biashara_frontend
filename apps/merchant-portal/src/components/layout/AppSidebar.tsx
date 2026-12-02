@@ -117,6 +117,10 @@ const tenantNav: NavItem[] = [
     title: 'Analytics',
     icon: BarChart3,
     url: '/dashboard/analytics',
+    items: [
+      { title: 'Overview', url: '/dashboard/analytics' },
+      { title: 'Sales & Forecasts', url: '/dashboard/analytics/sales' },
+    ],
   },
   {
     title: 'Team',
