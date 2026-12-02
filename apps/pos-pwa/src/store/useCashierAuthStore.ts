@@ -10,6 +10,7 @@ const DEFAULT_POS_SETTINGS: PosSettings = {
   allow_credit_sales: true,
   allow_discounts: true,
   allow_out_of_stock: false,
+  allow_product_click: true,
 };
 
 const DEFAULT_TENANT_CONTEXT: TenantContext = {
