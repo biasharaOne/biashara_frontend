@@ -1824,6 +1824,38 @@
       }
     }
   },
+  "DashboardHome": {
+    "subtitle": "Aperçu en temps réel de votre caisse, ventes, stocks et créances.",
+    "openPos": "Ouvrir la Caisse",
+    "viewSales": "Ventes",
+    "viewAnalytics": "Analyses",
+    "todayRevenue": "Chiffre du Jour",
+    "vsYesterday": "vs hier",
+    "collectedToday": "Encaissé Aujourd'hui",
+    "creditToday": "Crédit",
+    "ordersToday": "Ventes du Jour",
+    "ordersTodayHint": "Transactions enregistrées aujourd'hui",
+    "stockAlerts": "Alertes Stock",
+    "alertsSplit": "{out} en rupture · {low} stock bas",
+    "trendTitle": "Tendance sur 7 Jours",
+    "trendSub": "Performance quotidienne normalisée dans votre devise de base.",
+    "fullForecast": "Voir Prévisions",
+    "revenueLabel": "Revenu",
+    "recentSalesTitle": "Ventes Récentes",
+    "recentSalesSub": "Dernières transactions POS et back-office.",
+    "seeAll": "Tout Voir",
+    "noRecentSales": "Aucune vente enregistrée.",
+    "topProductsTitle": "Meilleurs Produits (7 Jours)",
+    "topProductsSub": "Articles les plus vendus cette semaine.",
+    "productCol": "Produit",
+    "unitsCol": "Unités",
+    "watchlistTitle": "Points de Vigilance",
+    "watchlistSub": "Actions prioritaires pour votre boutique.",
+    "customerDebtLabel": "Créances Clients Totales",
+    "collectDebt": "Gérer les Créances",
+    "restockNeeded": "État du Réapprovisionnement",
+    "inspectStock": "Analyser le Stock"
+  },
   "Analytics": {
     "periods": {
       "7d": "7 Jours",
