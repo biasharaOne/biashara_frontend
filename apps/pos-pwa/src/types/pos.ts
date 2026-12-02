@@ -11,6 +11,7 @@ export interface ProductVariant {
   cost_price?: number;
   barcode?: string;
   unit_of_measure?: string;
+  warehouseId?: string;
   current_stock: number;
   min_stock_alert?: number;
 }
@@ -60,6 +61,7 @@ export interface CartItem {
   price: number;
   quantity: number;
   maxStock: number;
+  warehouseId?: string;
 }
 
 export interface Customer {
@@ -82,9 +84,12 @@ export interface SalePayload {
   id: string; // UUIDv7
   store_id: string;
   customer_id?: string | null;
+  customer_name?: string;
+  currency: string;
   items: {
     id: string; // UUIDv7
     variant_id: string;
+    product_name: string;
     quantity: number;
     unit_price: number;
     subtotal: number;
@@ -95,9 +100,13 @@ export interface SalePayload {
     payment_method: PaymentMethod;
     reference?: string;
   }[];
+  payment_method: PaymentMethod;
   total_amount: number;
+  paid_amount: number;
+  debt_amount: number;
   cash_tendered?: number;
   change_due?: number;
+  offline_queued?: boolean;
   notes?: string;
   created_at: string;
 }
