@@ -2,172 +2,178 @@
 
 import * as React from 'react';
 import { usePosStore } from '@/store/usePosStore';
+import { useCashierAuthStore } from '@/store/useCashierAuthStore';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, User } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Input } from '@/components/ui/input';
+import { Minus, Plus, Trash2 } from 'lucide-react';
 
 export function CartPanel() {
   const {
     cart,
-    selectedCustomer,
+    discountPercent,
+    setDiscount,
     updateQuantity,
     removeItem,
     clearCart,
     subtotal,
     discountAmount,
-    taxAmount,
     grandTotal,
     totalItems,
     setCheckoutOpen,
   } = usePosStore();
 
-  const isEmpty = cart.length === 0;
+  const { posSettings, tenantContext } = useCashierAuthStore();
+
+  const currency = tenantContext.base_currency || 'USD';
+  const rate = tenantContext.exchange_rate || 2500;
+  const allowOutOfStock = posSettings.allow_out_of_stock;
+  const total = grandTotal();
+  const itemCount = totalItems();
+
+  const secondaryTotal =
+    currency === 'USD' ? total * rate : rate > 0 ? total / rate : 0;
+  const secondaryCurrency = currency === 'USD' ? 'CDF' : 'USD';
 
   return (
-    <aside className="w-full lg:w-96 xl:w-[420px] bg-card border-l border-border flex flex-col h-full shadow-xs select-none">
+    <aside className="flex w-full max-w-[380px] shrink-0 flex-col border-l bg-card">
       {/* Cart Header */}
-      <div className="h-16 px-6 border-b border-border flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <ShoppingBag className="h-5 w-5 text-primary" />
-          <h3 className="font-bold text-base text-foreground">Current Order</h3>
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground ml-1">
-            {totalItems()} {totalItems() === 1 ? 'item' : 'items'}
-          </span>
+      <div className="flex items-center justify-between border-b px-4 py-3">
+        <div>
+          <h2 className="text-sm font-semibold">Current Sale</h2>
+          <p className="text-xs text-muted-foreground">{itemCount} items</p>
         </div>
-
-        {!isEmpty && (
-          <Button
-            variant="ghost"
-            size="sm"
+        {cart.length > 0 ? (
+          <button
+            type="button"
             onClick={clearCart}
-            className="text-muted-foreground hover:text-destructive h-8 px-2 text-xs"
+            className="text-xs font-medium text-muted-foreground hover:text-red-600"
           >
-            <Trash2 className="h-3.5 w-3.5 mr-1" />
             Clear
-          </Button>
-        )}
+          </button>
+        ) : null}
       </div>
 
-      {/* Customer Quick Selector */}
-      <div className="px-6 py-2.5 bg-background/50 border-b border-border flex items-center justify-between text-xs">
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <User className="h-3.5 w-3.5" />
-          <span>Customer:</span>
-          <span className="font-semibold text-foreground">
-            {selectedCustomer ? selectedCustomer.name : 'Walk-in Retail Customer'}
-          </span>
-        </div>
-      </div>
-
-      {/* Cart Line Items */}
-      <div className="flex-1 overflow-y-auto px-6 py-4">
-        {isEmpty ? (
-          <div className="h-full flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
-            <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-muted-foreground/60 mb-3">
-              <ShoppingBag className="h-7 w-7" />
-            </div>
-            <p className="text-sm font-bold text-foreground">Cart is Empty</p>
-            <p className="text-xs text-muted-foreground mt-1 max-w-[200px]">
-              Tap products on the left or scan a barcode to begin ringing up sales.
-            </p>
+      {/* Cart Items */}
+      <div className="flex-1 divide-y overflow-y-auto px-4">
+        {cart.length === 0 ? (
+          <div className="flex h-full items-center justify-center text-center text-xs text-muted-foreground">
+            Scan a barcode or tap a product to begin.
           </div>
         ) : (
-          <div className="space-y-3">
-            {cart.map((item) => {
-              const lineTotal = item.price * item.quantity;
-              return (
-                <div
-                  key={item.variantId}
-                  className="p-3 rounded-2xl bg-background border border-border/70 flex items-center justify-between gap-3 shadow-2xs hover:border-border transition-colors"
-                >
-                  <div className="flex-1 min-w-0">
-                    <h5 className="text-xs font-bold text-foreground truncate leading-tight">
-                      {item.productName}
-                    </h5>
-                    <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
-                      <span className="font-mono">{item.sku}</span>
-                      <span>•</span>
-                      <span>RWF {item.price.toLocaleString()}</span>
-                    </div>
-                  </div>
-
-                  {/* Quantity Stepper */}
-                  <div className="flex items-center gap-1.5 bg-secondary/80 rounded-xl p-1">
-                    <button
-                      onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                      className="h-6 w-6 rounded-lg bg-card text-foreground flex items-center justify-center shadow-2xs hover:bg-muted active:scale-90 transition-transform"
-                    >
-                      <Minus className="h-3 w-3" />
-                    </button>
-                    <span className="w-6 text-center text-xs font-bold font-mono">
-                      {item.quantity}
-                    </span>
-                    <button
-                      onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
-                      className="h-6 w-6 rounded-lg bg-card text-foreground flex items-center justify-center shadow-2xs hover:bg-muted active:scale-90 transition-transform"
-                    >
-                      <Plus className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  {/* Line Total */}
-                  <div className="text-right min-w-[70px]">
-                    <span className="text-xs font-bold text-primary font-mono">
-                      {lineTotal.toLocaleString()}
-                    </span>
-                  </div>
+          cart.map((item) => (
+            <div key={item.variantId} className="py-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{item.productName}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {currency} {item.price.toLocaleString()} × {item.quantity}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
+                <p className="text-sm font-semibold tabular-nums">
+                  {currency} {(item.price * item.quantity).toLocaleString()}
+                </p>
+              </div>
+
+              <div className="mt-2 flex items-center justify-between">
+                <div className="inline-flex items-center rounded-md border bg-background">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateQuantity(item.variantId, item.quantity - 1, allowOutOfStock)
+                    }
+                    className="flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground"
+                    aria-label="Decrease quantity"
+                  >
+                    <Minus className="h-3 w-3" />
+                  </button>
+                  <span className="w-8 text-center text-xs font-medium tabular-nums">
+                    {item.quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateQuantity(item.variantId, item.quantity + 1, allowOutOfStock)
+                    }
+                    className="flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground"
+                    aria-label="Increase quantity"
+                  >
+                    <Plus className="h-3 w-3" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => removeItem(item.variantId)}
+                  className="text-muted-foreground hover:text-red-600"
+                  aria-label="Remove item"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          ))
         )}
       </div>
 
-      {/* Financial Summary & Checkout Action */}
-      <div className="p-6 bg-card border-t border-border space-y-3">
-        <div className="space-y-1.5 text-xs">
+      {/* Totals & Charge Footer */}
+      <div className="space-y-3 border-t bg-muted/20 p-4">
+        {posSettings.allow_discounts && cart.length > 0 ? (
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground">Discount %</span>
+            <Input
+              type="number"
+              min={0}
+              max={100}
+              value={discountPercent || ''}
+              onChange={(e) => {
+                const val = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+                setDiscount(val);
+              }}
+              placeholder="0"
+              className="h-7 w-20 text-right text-xs tabular-nums"
+            />
+          </div>
+        ) : null}
+
+        <div className="space-y-1 text-xs">
           <div className="flex justify-between text-muted-foreground">
             <span>Subtotal</span>
-            <span className="font-mono font-medium">RWF {subtotal().toLocaleString()}</span>
+            <span className="tabular-nums">
+              {currency} {subtotal().toLocaleString()}
+            </span>
           </div>
-
-          {discountAmount() > 0 && (
-            <div className="flex justify-between text-emerald-700">
-              <span>Discount</span>
-              <span className="font-mono font-medium">- RWF {discountAmount().toLocaleString()}</span>
-            </div>
-          )}
-
-          {taxAmount() > 0 && (
-            <div className="flex justify-between text-muted-foreground">
-              <span>VAT / Tax</span>
-              <span className="font-mono font-medium">RWF {taxAmount().toLocaleString()}</span>
-            </div>
-          )}
-
-          <Separator className="my-2 bg-border/80" />
-
-          <div className="flex justify-between items-baseline pt-1">
-            <span className="text-sm font-bold text-foreground uppercase tracking-wider">Total Due</span>
-            <div className="text-right">
-              <span className="text-xs font-mono text-muted-foreground mr-1">RWF</span>
-              <span className="text-3xl font-black text-primary tracking-tight font-mono">
-                {grandTotal().toLocaleString()}
+          {discountAmount() > 0 ? (
+            <div className="flex justify-between text-emerald-600">
+              <span>Discount ({discountPercent}%)</span>
+              <span className="tabular-nums">
+                -{currency} {discountAmount().toLocaleString()}
               </span>
             </div>
+          ) : null}
+          <div className="flex items-baseline justify-between border-t pt-2 text-base font-semibold">
+            <span>Total</span>
+            <span className="tabular-nums">
+              {currency} {total.toLocaleString()}
+            </span>
           </div>
+          {posSettings.show_dual_currency && total > 0 ? (
+            <div className="flex justify-between text-[11px] text-muted-foreground">
+              <span>≈ {secondaryCurrency}</span>
+              <span className="tabular-nums">
+                {secondaryCurrency}{' '}
+                {secondaryTotal.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              </span>
+            </div>
+          ) : null}
         </div>
 
-        {/* Primary Navy Checkout Button */}
         <Button
-          disabled={isEmpty}
+          type="button"
+          className="h-11 w-full text-sm font-semibold"
+          disabled={cart.length === 0}
           onClick={() => setCheckoutOpen(true)}
-          className="w-full h-14 rounded-2xl bg-primary text-primary-foreground hover:bg-primary/90 text-base font-bold shadow-md hover:shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2"
         >
-          <span>Complete Sale</span>
-          <ArrowRight className="h-5 w-5" />
+          Charge {currency} {total.toLocaleString()} (F4)
         </Button>
       </div>
     </aside>
