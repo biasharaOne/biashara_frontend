@@ -940,6 +940,38 @@
       }
     }
   },
+  "DashboardHome": {
+    "subtitle": "Muhtasari wa moja kwa moja wa POS, mauzo, stoo, na madeni ya leo.",
+    "openPos": "Fungua POS",
+    "viewSales": "Mauzo",
+    "viewAnalytics": "Uchambuzi",
+    "todayRevenue": "Mapato ya Leo",
+    "vsYesterday": "dhidi ya jana",
+    "collectedToday": "Zilizokusanywa Leo",
+    "creditToday": "Mkopo",
+    "ordersToday": "Oda za Leo",
+    "ordersTodayHint": "Mauzo yaliyorekodiwa leo",
+    "stockAlerts": "Tahadhari za Stoo",
+    "alertsSplit": "{out} zimeisha · {low} ziko chini",
+    "trendTitle": "Mwenendo wa Siku 7",
+    "trendSub": "Utendaji wa mauzo ya kila siku kwa sarafu yako kuu.",
+    "fullForecast": "Tazama Utabiri",
+    "revenueLabel": "Mapato",
+    "recentSalesTitle": "Mauzo ya Hivi Karibuni",
+    "recentSalesSub": "Miamala ya hivi punde ya POS na ofisini.",
+    "seeAll": "Ona Zote",
+    "noRecentSales": "Hakuna mauzo yaliyorekodiwa bado.",
+    "topProductsTitle": "Bidhaa Zinazoongoza (Siku 7)",
+    "topProductsSub": "Bidhaa zilizouzwa zaidi wiki iliyopita.",
+    "productCol": "Bidhaa",
+    "unitsCol": "Idadi",
+    "watchlistTitle": "Mambo ya Kufuatilia",
+    "watchlistSub": "Hatua za haraka kwa biashara yako.",
+    "customerDebtLabel": "Jumla ya Madeni ya Wateja",
+    "collectDebt": "Simamia Madeni",
+    "restockNeeded": "Hali ya Stoo",
+    "inspectStock": "Kagua Stoo"
+  },
   "Analytics": {
     "periods": {
       "7d": "Siku 7",
