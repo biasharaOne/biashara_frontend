@@ -266,6 +266,41 @@ export interface StaffIntelligenceResponse {
   }>;
 }
 
+export interface DashboardHomeResponse {
+  currency: string;
+  today: {
+    revenue: number;
+    yesterday_revenue: number;
+    revenue_change_pct: number;
+    collected: number;
+    credit: number;
+    orders: number;
+  };
+  chart_7d: Array<{
+    date: string;
+    revenue: number;
+    orders: number;
+  }>;
+  recent_sales: Array<{
+    id: string;
+    customer_name: string;
+    cashier: string;
+    amount: number;
+    status: string;
+    created_at: string;
+  }>;
+  top_products_7d: Array<{
+    name: string;
+    units_sold: number;
+    revenue: number;
+  }>;
+  alerts: {
+    low_stock_count: number;
+    out_of_stock_count: number;
+    total_customer_debt: number;
+  };
+}
+
 export const analyticsService = {
   getOverview: async (days = 30): Promise<AnalyticsOverviewResponse> => {
     const response = await api.get(`reports/dashboard/?days=${days}`);
@@ -299,6 +334,11 @@ export const analyticsService = {
 
   getStaffIntelligence: async (days = 30): Promise<StaffIntelligenceResponse> => {
     const response = await api.get(`reports/dashboard/staff-intelligence/?days=${days}`);
+    return response.data;
+  },
+
+  getHomeSummary: async (): Promise<DashboardHomeResponse> => {
+    const response = await api.get('reports/dashboard/home/');
     return response.data;
   },
 };
