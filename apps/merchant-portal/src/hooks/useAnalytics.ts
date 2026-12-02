@@ -9,6 +9,7 @@ export const ANALYTICS_KEYS = {
   salesIntelligence: (days: number) => ['analytics', 'sales-intelligence', days] as const,
   customerIntelligence: (days: number) => ['analytics', 'customer-intelligence', days] as const,
   staffIntelligence: (days: number) => ['analytics', 'staff-intelligence', days] as const,
+  home: ['analytics', 'home'] as const,
 };
 
 export function useAnalyticsOverview(days = 30) {
@@ -64,5 +65,13 @@ export function useStaffIntelligence(days = 30) {
     queryKey: ANALYTICS_KEYS.staffIntelligence(days),
     queryFn: () => analyticsService.getStaffIntelligence(days),
     staleTime: 30000,
+  });
+}
+
+export function useDashboardHome() {
+  return useQuery({
+    queryKey: ANALYTICS_KEYS.home,
+    queryFn: () => analyticsService.getHomeSummary(),
+    staleTime: 15000,
   });
 }
