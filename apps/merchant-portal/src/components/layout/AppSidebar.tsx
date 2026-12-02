@@ -120,6 +120,8 @@ const tenantNav: NavItem[] = [
     items: [
       { title: 'Overview', url: '/dashboard/analytics' },
       { title: 'Sales & Forecasts', url: '/dashboard/analytics/sales' },
+      { title: 'Inventory & Stock', url: '/dashboard/analytics/inventory' },
+      { title: 'Profit & Finance', url: '/dashboard/analytics/finance' },
     ],
   },
   {
