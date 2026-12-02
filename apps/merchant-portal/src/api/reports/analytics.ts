@@ -42,7 +42,64 @@ export interface InventoryAnalyticsResponse {
   }>;
 }
 
+export interface InventoryIntelligenceResponse {
+  days: number;
+  currency: string;
+  valuation: {
+    cost_value: number;
+    retail_value: number;
+    potential_profit: number;
+    frozen_capital: number;
+  };
+  health: {
+    total_variants: number;
+    healthy: number;
+    low_stock: number;
+    out_of_stock: number;
+    slow_movers_count: number;
+  };
+  by_warehouse: Array<{
+    warehouse: string;
+    total_units: number;
+    cost_value: number;
+    retail_value: number;
+    low_stock: number;
+    out_of_stock: number;
+  }>;
+  by_category: Array<{
+    name: string;
+    cost_value: number;
+    retail_value: number;
+    units: number;
+    item_count: number;
+  }>;
+  restock_alerts: Array<{
+    variant_id: string;
+    name: string;
+    sku: string;
+    category: string;
+    unit: string;
+    stock_qty: number;
+    threshold: number;
+    avg_daily_units: number;
+    days_of_cover: number | null;
+    status: 'out_of_stock' | 'low_stock' | 'healthy';
+  }>;
+  slow_movers: Array<{
+    variant_id: string;
+    name: string;
+    sku: string;
+    category: string;
+    unit: string;
+    stock_qty: number;
+    cost_value: number;
+    retail_value: number;
+  }>;
+}
+
 export interface FinancialIntelligenceResponse {
+  days: number;
+  currency: string;
   debt_aging: {
     '0_15_days': number;
     '16_30_days': number;
@@ -51,14 +108,37 @@ export interface FinancialIntelligenceResponse {
   };
   profitability: {
     revenue: number;
+    cogs: number;
     gross_profit: number;
     margin_percentage: number;
+    operating_expenses: number;
+    net_profit: number;
+    net_margin_percentage: number;
   };
   reconciliation: {
     total_sales: number;
     total_collected: number;
     variance: number;
   };
+  expenses_by_category: Array<{
+    category: string;
+    amount: number;
+    count: number;
+    pct: number;
+  }>;
+  cashflow_series: Array<{
+    date: string;
+    revenue: number;
+    expenses: number;
+    net_profit: number;
+  }>;
+  top_debtors: Array<{
+    id: string;
+    name: string;
+    phone: string;
+    total_debt: number;
+    credit_limit: number;
+  }>;
 }
 
 export interface SalesIntelligenceResponse {
@@ -128,8 +208,13 @@ export const analyticsService = {
     return response.data;
   },
 
-  getFinancialIntelligence: async (): Promise<FinancialIntelligenceResponse> => {
-    const response = await api.get('reports/dashboard/financials/');
+  getInventoryIntelligence: async (days = 30): Promise<InventoryIntelligenceResponse> => {
+    const response = await api.get(`reports/dashboard/inventory-intelligence/?days=${days}`);
+    return response.data;
+  },
+
+  getFinancialIntelligence: async (days = 30): Promise<FinancialIntelligenceResponse> => {
+    const response = await api.get(`reports/dashboard/financials/?days=${days}`);
     return response.data;
   },
 
