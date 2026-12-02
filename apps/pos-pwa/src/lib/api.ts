@@ -19,14 +19,17 @@ export async function edgeFetch<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-  const url = `${BASE_URL.replace(/\/$/, '')}/${endpoint.replace(/^\//, '')}`;
+  const cleanEndpoint = endpoint.replace(/^\//, '');
+  const url = `${BASE_URL.replace(/\/$/, '')}/${cleanEndpoint}`;
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string>),
   };
 
-  if (typeof window !== 'undefined') {
+  // Never attach stale JWT tokens on login endpoints
+  const isAuthLogin = cleanEndpoint.startsWith('users/auth/cashier-login');
+  if (typeof window !== 'undefined' && !isAuthLogin) {
     const token = localStorage.getItem('biashara_pos_token');
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
@@ -41,24 +44,31 @@ export async function edgeFetch<T>(
 
     const contentType = res.headers.get('content-type');
     const isJson = contentType && contentType.includes('application/json');
-    const data = isJson ? await res.json() : null;
+    const raw = isJson ? await res.json() : null;
 
     if (!res.ok) {
       const errorMessage =
-        data?.details?.detail?.[0] ||
-        data?.details?.pin?.[0] ||
-        data?.details?.password?.[0] ||
-        (Array.isArray(data?.detail) ? data?.detail[0] : data?.detail) ||
-        data?.message ||
+        raw?.details?.detail?.[0] ||
+        raw?.details?.pin?.[0] ||
+        raw?.details?.password?.[0] ||
+        raw?.details?.non_field_errors?.[0] ||
+        (Array.isArray(raw?.detail) ? raw.detail[0] : raw?.detail) ||
+        raw?.message ||
         `HTTP error ${res.status}`;
       return { status: res.status, error: errorMessage };
     }
 
-    return { status: res.status, data };
-  } catch (err: any) {
+    // Unwrap CentralResponseRenderer: { success: true, code: "success", data: ... }
+    const unwrapped =
+      raw && typeof raw === 'object' && 'success' in raw && 'data' in raw
+        ? (raw.data as T)
+        : (raw as T);
+
+    return { status: res.status, data: unwrapped };
+  } catch (err: unknown) {
     return {
       status: 0,
-      error: err?.message || 'Network disconnected from edge appliance.',
+      error: err instanceof Error ? err.message : 'Network disconnected from edge appliance.',
     };
   }
 }
