@@ -111,7 +111,11 @@ const tenantNav: NavItem[] = [
   {
     title: 'POS',
     icon: Calculator,
-    url: '/pos',
+    url: '/dashboard/pos',
+    items: [
+      { title: 'Overview & Launch', url: '/dashboard/pos' },
+      { title: 'Terminals & Sync', url: '/dashboard/pos/terminals' },
+    ],
   },
   {
     title: 'Analytics',
