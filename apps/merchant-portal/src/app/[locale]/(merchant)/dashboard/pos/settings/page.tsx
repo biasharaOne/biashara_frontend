@@ -1,0 +1,256 @@
+'use client';
+
+import * as React from 'react';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { PosSettings } from '@/api/devices/devices';
+import { usePosSettings, useUpdatePosSettings } from '@/hooks/useDevices';
+import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { formatCurrencyAmount, getTenantBaseCurrency } from '@/lib/currency';
+
+export default function PosSettingsPage() {
+  const t = useTranslations('PosControl.Settings');
+  const { tenantDetails, businessProfile } = useTenantSettings();
+  const baseCurrency = getTenantBaseCurrency(tenantDetails);
+
+  const { data: settings, isLoading } = usePosSettings();
+  const updateSettings = useUpdatePosSettings();
+
+  const [form, setForm] = React.useState<PosSettings>({
+    paper_size: '80mm',
+    receipt_header: '',
+    receipt_footer: 'Merci pour votre visite !',
+    show_dual_currency: true,
+    allow_credit_sales: true,
+    allow_discounts: true,
+    allow_out_of_stock: false,
+  });
+
+  React.useEffect(() => {
+    if (settings) {
+      setForm(settings);
+    }
+  }, [settings]);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await updateSettings.mutateAsync(form);
+      toast.success(t('saveSuccess'));
+    } catch {
+      toast.error(t('saveError'));
+    }
+  };
+
+  const businessName = tenantDetails?.name || 'Biashara One';
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
+        <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-5">
+        {/* Settings Form */}
+        <form onSubmit={handleSave} className="space-y-6 rounded-lg border bg-card p-5 lg:col-span-3">
+          <div>
+            <h2 className="text-sm font-medium">{t('receiptSectionTitle')}</h2>
+            <p className="text-xs text-muted-foreground">{t('receiptSectionSub')}</p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label>{t('paperSizeLabel')}</Label>
+              <Select
+                value={form.paper_size}
+                onValueChange={(v) => setForm((prev) => ({ ...prev, paper_size: v as '58mm' | '80mm' }))}
+                disabled={isLoading}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="80mm">80mm (Standard)</SelectItem>
+                  <SelectItem value="58mm">58mm (Compact)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="receipt-header">{t('headerNoteLabel')}</Label>
+              <Input
+                id="receipt-header"
+                placeholder={t('headerNotePlaceholder')}
+                value={form.receipt_header}
+                onChange={(e) => setForm((prev) => ({ ...prev, receipt_header: e.target.value }))}
+                disabled={isLoading}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="receipt-footer">{t('footerNoteLabel')}</Label>
+            <Input
+              id="receipt-footer"
+              placeholder={t('footerNotePlaceholder')}
+              value={form.receipt_footer}
+              onChange={(e) => setForm((prev) => ({ ...prev, receipt_footer: e.target.value }))}
+              disabled={isLoading}
+            />
+          </div>
+
+          <div className="border-t pt-4">
+            <h2 className="text-sm font-medium">{t('rulesSectionTitle')}</h2>
+            <p className="mb-4 text-xs text-muted-foreground">{t('rulesSectionSub')}</p>
+
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium">{t('dualCurrencyLabel')}</p>
+                  <p className="text-xs text-muted-foreground">{t('dualCurrencySub')}</p>
+                </div>
+                <Switch
+                  checked={form.show_dual_currency}
+                  onCheckedChange={(checked) =>
+                    setForm((prev) => ({ ...prev, show_dual_currency: checked }))
+                  }
+                  disabled={isLoading}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium">{t('allowCreditLabel')}</p>
+                  <p className="text-xs text-muted-foreground">{t('allowCreditSub')}</p>
+                </div>
+                <Switch
+                  checked={form.allow_credit_sales}
+                  onCheckedChange={(checked) =>
+                    setForm((prev) => ({ ...prev, allow_credit_sales: checked }))
+                  }
+                  disabled={isLoading}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium">{t('allowDiscountsLabel')}</p>
+                  <p className="text-xs text-muted-foreground">{t('allowDiscountsSub')}</p>
+                </div>
+                <Switch
+                  checked={form.allow_discounts}
+                  onCheckedChange={(checked) =>
+                    setForm((prev) => ({ ...prev, allow_discounts: checked }))
+                  }
+                  disabled={isLoading}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium">{t('allowOutOfStockLabel')}</p>
+                  <p className="text-xs text-muted-foreground">{t('allowOutOfStockSub')}</p>
+                </div>
+                <Switch
+                  checked={form.allow_out_of_stock}
+                  onCheckedChange={(checked) =>
+                    setForm((prev) => ({ ...prev, allow_out_of_stock: checked }))
+                  }
+                  disabled={isLoading}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end border-t pt-4">
+            <Button type="submit" disabled={isLoading || updateSettings.isPending}>
+              {updateSettings.isPending ? t('saving') : t('saveBtn')}
+            </Button>
+          </div>
+        </form>
+
+        {/* Minimalist Thermal Receipt Preview */}
+        <div className="rounded-lg border bg-card p-5 lg:col-span-2">
+          <div className="mb-4">
+            <h2 className="text-sm font-medium">{t('previewTitle')}</h2>
+            <p className="text-xs text-muted-foreground">
+              {t('previewSub', { size: form.paper_size })}
+            </p>
+          </div>
+
+          <div
+            className={`mx-auto rounded border bg-background p-4 font-mono text-xs text-foreground ${
+              form.paper_size === '58mm' ? 'max-w-[230px]' : 'max-w-[290px]'
+            }`}
+          >
+            <div className="text-center space-y-0.5">
+              <p className="text-sm font-bold uppercase">{businessName}</p>
+              {form.receipt_header ? (
+                <p className="text-[11px] text-muted-foreground">{form.receipt_header}</p>
+              ) : null}
+              {businessProfile?.address ? (
+                <p className="text-[11px] text-muted-foreground">{businessProfile.address}</p>
+              ) : null}
+              {businessProfile?.phone ? (
+                <p className="text-[11px] text-muted-foreground">{businessProfile.phone}</p>
+              ) : null}
+              {businessProfile?.commerce_reg ? (
+                <p className="text-[10px] text-muted-foreground">
+                  RCCM: {businessProfile.commerce_reg}
+                </p>
+              ) : null}
+              {businessProfile?.tax_id ? (
+                <p className="text-[10px] text-muted-foreground">NIF: {businessProfile.tax_id}</p>
+              ) : null}
+            </div>
+
+            <div className="my-3 border-t border-dashed" />
+
+            <div className="space-y-1 text-[11px]">
+              <div className="flex justify-between">
+                <span>Sucre 5Kg x1</span>
+                <span>{formatCurrencyAmount(12, baseCurrency)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Huile 5L x2</span>
+                <span>{formatCurrencyAmount(28, baseCurrency)}</span>
+              </div>
+            </div>
+
+            <div className="my-3 border-t border-dashed" />
+
+            <div className="flex justify-between font-bold">
+              <span>TOTAL</span>
+              <span>{formatCurrencyAmount(40, baseCurrency)}</span>
+            </div>
+            {form.show_dual_currency ? (
+              <div className="mt-0.5 flex justify-between text-[10px] text-muted-foreground">
+                <span>CDF Equiv.</span>
+                <span>100,000 CDF</span>
+              </div>
+            ) : null}
+
+            <div className="my-3 border-t border-dashed" />
+
+            <p className="text-center text-[11px] text-muted-foreground">
+              {form.receipt_footer || 'Merci pour votre visite !'}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
