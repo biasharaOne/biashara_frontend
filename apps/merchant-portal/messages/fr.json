@@ -2235,6 +2235,8 @@
       "allowDiscountsSub": "Permettre aux caissiers d'appliquer des réductions en caisse.",
       "allowOutOfStockLabel": "Vendre Hors Stock",
       "allowOutOfStockSub": "Autoriser la vente même lorsque le stock est à zéro.",
+      "allowProductClickLabel": "Autoriser le Clic sur les Produits",
+      "allowProductClickSub": "Permettre aux caissiers d'ajouter des articles au clic (désactiver pour scanner uniquement).",
       "saveBtn": "Enregistrer les Paramètres",
       "saving": "Enregistrement...",
       "saveSuccess": "Paramètres POS enregistrés.",
