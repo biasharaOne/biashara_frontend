@@ -32,6 +32,24 @@ export default function PosPage() {
     if (isAuthenticated && !isLocked) {
       bootstrapTenantData();
       loadCatalog();
+
+      const refreshSettings = () => {
+        if (document.visibilityState === 'visible') {
+          bootstrapTenantData();
+        }
+      };
+
+      window.addEventListener('focus', refreshSettings);
+      document.addEventListener('visibilitychange', refreshSettings);
+      const timer = window.setInterval(() => {
+        bootstrapTenantData();
+      }, 15000);
+
+      return () => {
+        window.removeEventListener('focus', refreshSettings);
+        document.removeEventListener('visibilitychange', refreshSettings);
+        window.clearInterval(timer);
+      };
     }
   }, [isAuthenticated, isLocked, bootstrapTenantData, loadCatalog]);
 
