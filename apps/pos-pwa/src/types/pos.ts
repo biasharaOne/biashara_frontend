@@ -39,6 +39,7 @@ export interface PosSettings {
   allow_credit_sales: boolean;
   allow_discounts: boolean;
   allow_out_of_stock: boolean;
+  allow_product_click: boolean;
 }
 
 export interface TenantContext {
