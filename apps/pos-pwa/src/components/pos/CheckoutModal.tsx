@@ -9,9 +9,10 @@ import { edgeFetch } from '@/lib/api';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Banknote, CheckCircle2, CreditCard, Delete, DollarSign, Smartphone, UserCheck, X } from 'lucide-react';
+import { Banknote, CreditCard, Delete, Smartphone, UserCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+const OFFLINE_QUEUE_KEY = 'biashara_pos_offline_sales_v1';
 
 export function CheckoutModal() {
   const {
@@ -22,56 +23,98 @@ export function CheckoutModal() {
     isCheckoutOpen,
     setCheckoutOpen,
     setLastCompletedSale,
+    loadCatalog,
   } = usePosStore();
-  const { user } = useCashierAuthStore();
+  const { user, posSettings, tenantContext } = useCashierAuthStore();
 
+  const currency = tenantContext.base_currency || 'USD';
+  const rate = tenantContext.exchange_rate || 2500;
   const totalAmount = grandTotal();
+  const secondaryCurrency = currency === 'USD' ? 'CDF' : 'USD';
+  const secondaryAmount = currency === 'USD' ? totalAmount * rate : rate > 0 ? totalAmount / rate : 0;
+
   const [paymentMethod, setPaymentMethod] = React.useState<PaymentMethod>('CASH');
-  const [cashTendered, setCashTendered] = React.useState<string>(totalAmount.toString());
+  const [cashTendered, setCashTendered] = React.useState<string>('0');
   const [reference, setReference] = React.useState<string>('');
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (isCheckoutOpen) {
       setCashTendered(totalAmount.toString());
       setPaymentMethod('CASH');
       setReference('');
+      setSubmitError(null);
     }
   }, [isCheckoutOpen, totalAmount]);
 
-  const tenderedNum = Number(cashTendered) || 0;
-  const changeDue = Math.max(0, tenderedNum - totalAmount);
-  const isSufficient = paymentMethod !== 'CASH' || tenderedNum >= totalAmount;
+  const tenderedNum = Math.max(0, Number(cashTendered) || 0);
+  const isCreditMode = paymentMethod === 'CREDIT';
+
+  // For CREDIT mode, tenderedNum is the partial upfront payment (can be 0..totalAmount)
+  const paidAmount = isCreditMode
+    ? Math.min(tenderedNum, totalAmount)
+    : paymentMethod === 'CASH'
+      ? Math.min(tenderedNum, totalAmount)
+      : totalAmount;
+  const debtAmount = Math.max(0, totalAmount - paidAmount);
+  const changeDue = paymentMethod === 'CASH' ? Math.max(0, tenderedNum - totalAmount) : 0;
+
+  const canConfirm =
+    cart.length > 0 &&
+    !isSubmitting &&
+    (isCreditMode
+      ? Boolean(selectedCustomer) && posSettings.allow_credit_sales
+      : paymentMethod !== 'CASH' || tenderedNum >= totalAmount);
+
+  const quickDenominations =
+    currency === 'CDF' ? [5000, 10000, 20000, 50000] : [5, 10, 20, 50, 100];
 
   const handleKeypadPress = (val: string) => {
     if (val === 'CLEAR') {
       setCashTendered('0');
     } else if (val === 'BACKSPACE') {
       setCashTendered((prev) => (prev.length > 1 ? prev.slice(0, -1) : '0'));
+    } else if (val === '.') {
+      setCashTendered((prev) => (prev.includes('.') ? prev : `${prev}.`));
     } else {
       setCashTendered((prev) => (prev === '0' ? val : prev + val));
     }
   };
 
-  const handleQuickCash = (amount: number) => {
-    setCashTendered(amount.toString());
-  };
-
   const handleConfirmSale = async () => {
-    if (!isSufficient) return;
+    if (!canConfirm) return;
     setIsSubmitting(true);
+    setSubmitError(null);
 
     const saleId = generateUuid7();
     const paymentId = generateUuid7();
-    const storeId = user?.store_id || 'store-alpha-001';
+    const storeId = user?.store_id || '';
 
-    const payload: SalePayload = {
+    const apiPayload = {
+      customer_id: selectedCustomer?.id || null,
+      currency,
+      paid_amount: paidAmount.toFixed(2),
+      payment_method: isCreditMode ? (paidAmount > 0 ? 'CASH' : 'CREDIT') : paymentMethod,
+      reference: reference.trim(),
+      items: cart.map((item) => ({
+        variant_id: item.variantId,
+        warehouse_id: item.warehouseId,
+        quantity: item.quantity,
+        unit_price: item.price.toFixed(2),
+      })),
+    };
+
+    const receiptPayload: SalePayload = {
       id: saleId,
       store_id: storeId,
       customer_id: selectedCustomer?.id || null,
+      customer_name: selectedCustomer?.name || 'Walk-in',
+      currency,
       items: cart.map((item) => ({
         id: generateUuid7(),
         variant_id: item.variantId,
+        product_name: item.productName,
         quantity: item.quantity,
         unit_price: item.price,
         subtotal: item.price * item.quantity,
@@ -79,202 +122,219 @@ export function CheckoutModal() {
       payments: [
         {
           id: paymentId,
-          amount: totalAmount,
+          amount: paidAmount,
           payment_method: paymentMethod,
-          reference: reference || undefined,
+          reference: reference.trim() || undefined,
         },
       ],
+      payment_method: paymentMethod,
       total_amount: totalAmount,
-      cash_tendered: paymentMethod === 'CASH' ? tenderedNum : totalAmount,
-      change_due: paymentMethod === 'CASH' ? changeDue : 0,
+      paid_amount: paidAmount,
+      debt_amount: debtAmount,
+      cash_tendered: paymentMethod === 'CASH' || isCreditMode ? tenderedNum : totalAmount,
+      change_due: changeDue,
       created_at: new Date().toISOString(),
     };
 
     try {
-      // Post to edge API
-      await edgeFetch('sales/', {
+      const missingWarehouse = cart.some((item) => !item.warehouseId);
+      if (missingWarehouse) {
+        setSubmitError('One or more items have no warehouse stock record. Sync catalog or check inventory.');
+        setIsSubmitting(false);
+        return;
+      }
+
+      const res = await edgeFetch<any>('sales/', {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify(apiPayload),
       });
-    } catch {
-      // In offline edge mode, the sale is recorded locally and queued for delta sync
-    } finally {
-      setIsSubmitting(false);
-      setLastCompletedSale(payload);
+
+      if (res.error) {
+        // Queue offline only if network is disconnected (status 0)
+        if (res.status === 0 && typeof window !== 'undefined') {
+          const existing = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]');
+          existing.push({ id: saleId, apiPayload, created_at: receiptPayload.created_at });
+          localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(existing));
+          receiptPayload.offline_queued = true;
+        } else {
+          setSubmitError(res.error);
+          setIsSubmitting(false);
+          return;
+        }
+      } else if (res.data?.id) {
+        receiptPayload.id = res.data.id;
+      }
+
       clearCart();
       setCheckoutOpen(false);
+      setLastCompletedSale(receiptPayload);
+      if (!receiptPayload.offline_queued) {
+        loadCatalog();
+      }
+    } catch (err: unknown) {
+      setSubmitError(err instanceof Error ? err.message : 'Checkout failed.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <Dialog open={isCheckoutOpen} onOpenChange={setCheckoutOpen}>
-      <DialogContent className="max-w-2xl p-0 overflow-hidden rounded-3xl bg-card border-border shadow-2xl">
-        <div className="p-6 pb-4 border-b border-border flex items-center justify-between">
-          <div>
-            <DialogTitle className="text-xl font-black text-foreground">Checkout & Tender</DialogTitle>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Select payment tender and confirm transaction
-            </p>
+    <Dialog open={isCheckoutOpen} onOpenChange={(open) => !open && setCheckoutOpen(false)}>
+      <DialogContent className="max-w-lg rounded-lg border bg-card p-6">
+        <DialogHeader className="border-b pb-3">
+          <DialogTitle className="text-base font-semibold">Complete Payment</DialogTitle>
+          <div className="mt-1 flex items-baseline justify-between">
+            <span className="text-2xl font-bold tabular-nums">
+              {currency} {totalAmount.toLocaleString()}
+            </span>
+            {posSettings.show_dual_currency ? (
+              <span className="text-xs text-muted-foreground tabular-nums">
+                ≈ {secondaryCurrency}{' '}
+                {secondaryAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              </span>
+            ) : null}
           </div>
+        </DialogHeader>
 
-          <div className="text-right">
-            <span className="text-xs font-mono text-muted-foreground uppercase">Total Due</span>
-            <div className="text-2xl font-black text-primary font-mono leading-none mt-0.5">
-              RWF {totalAmount.toLocaleString()}
-            </div>
+        {submitError ? (
+          <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            {submitError}
           </div>
+        ) : null}
+
+        {/* Payment Method Selector */}
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            { id: 'CASH' as const, label: 'Cash', icon: Banknote, disabled: false },
+            { id: 'MOBILE_MONEY' as const, label: 'Mobile Money', icon: Smartphone, disabled: false },
+            { id: 'CARD' as const, label: 'Card', icon: CreditCard, disabled: false },
+            {
+              id: 'CREDIT' as const,
+              label: 'Credit',
+              icon: UserCheck,
+              disabled: !posSettings.allow_credit_sales || !selectedCustomer,
+            },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              disabled={m.disabled}
+              onClick={() => {
+                setPaymentMethod(m.id);
+                if (m.id === 'CREDIT') setCashTendered('0');
+                else if (m.id === 'CASH') setCashTendered(totalAmount.toString());
+              }}
+              className={cn(
+                'flex flex-col items-center justify-center gap-1 rounded-md border py-2.5 text-xs font-medium transition-colors',
+                paymentMethod === m.id
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'bg-background text-foreground hover:bg-muted/50',
+                m.disabled && 'cursor-not-allowed opacity-40',
+              )}
+            >
+              <m.icon className="h-4 w-4" />
+              {m.label}
+            </button>
+          ))}
         </div>
 
-        <div className="p-6 space-y-6">
-          {/* Payment Method Selector */}
-          <div>
-            <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block mb-2">
-              Payment Method
-            </label>
-            <div className="grid grid-cols-4 gap-2.5">
-              {[
-                { id: 'CASH', label: 'Cash', icon: Banknote },
-                { id: 'MOBILE_MONEY', label: 'MoMo', icon: Smartphone },
-                { id: 'CARD', label: 'POS Card', icon: CreditCard },
-                { id: 'CREDIT', label: 'Store Debt', icon: UserCheck },
-              ].map((m) => {
-                const Icon = m.icon;
-                const isSelected = paymentMethod === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setPaymentMethod(m.id as PaymentMethod)}
-                    className={cn(
-                      'p-3 rounded-2xl border text-center flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95',
-                      isSelected
-                        ? 'bg-primary text-primary-foreground border-primary shadow-sm'
-                        : 'bg-background text-foreground border-border hover:bg-secondary'
-                    )}
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span className="text-xs font-bold">{m.label}</span>
-                  </button>
-                );
-              })}
+        {!selectedCustomer && posSettings.allow_credit_sales ? (
+          <p className="text-[11px] text-muted-foreground">
+            Select a registered customer in the cart to enable Credit sales.
+          </p>
+        ) : null}
+
+        {/* Cash / Credit Tendered Keypad */}
+        {paymentMethod === 'CASH' || paymentMethod === 'CREDIT' ? (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <label className="text-xs font-medium text-muted-foreground">
+                {isCreditMode ? 'Upfront Deposit (Optional)' : 'Cash Tendered'}
+              </label>
+              <Input
+                type="text"
+                inputMode="decimal"
+                value={cashTendered}
+                onChange={(e) => setCashTendered(e.target.value.replace(/[^0-9.]/g, ''))}
+                className="h-9 w-40 text-right font-mono text-sm font-semibold tabular-nums"
+              />
             </div>
-          </div>
 
-          {/* Cash Tender Details */}
-          {paymentMethod === 'CASH' && (
-            <div className="space-y-4">
-              {/* Quick Cash Buttons */}
-              <div className="flex flex-wrap gap-2">
-                {[totalAmount, 5000, 10000, 20000, 50000].map((amt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleQuickCash(amt)}
-                    className="px-3 py-1.5 rounded-xl bg-secondary text-secondary-foreground text-xs font-mono font-bold hover:bg-secondary/80 active:scale-95 border border-border/80"
-                  >
-                    {amt === totalAmount ? 'Exact' : `RWF ${amt.toLocaleString()}`}
-                  </button>
-                ))}
-              </div>
+            {/* Smart Quick Denomination Pills */}
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCashTendered(totalAmount.toString())}
+                className="rounded border bg-background px-2.5 py-1 text-xs font-medium hover:bg-muted/50"
+              >
+                Exact
+              </button>
+              {quickDenominations.map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => setCashTendered(amt.toString())}
+                  className="rounded border bg-background px-2.5 py-1 text-xs font-medium tabular-nums hover:bg-muted/50"
+                >
+                  {currency} {amt.toLocaleString()}
+                </button>
+              ))}
+            </div>
 
-              {/* Cash Input & Change Due Display */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-background border border-border">
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
-                    Cash Tendered
-                  </span>
-                  <div className="mt-1 flex items-baseline">
-                    <span className="text-xs font-mono text-muted-foreground mr-1.5">RWF</span>
-                    <span className="text-2xl font-black text-foreground font-mono">
-                      {tenderedNum.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-                  <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider block">
-                    Change to Return
-                  </span>
-                  <div className="mt-1 flex items-baseline">
-                    <span className="text-xs font-mono text-emerald-700 mr-1.5">RWF</span>
-                    <span className="text-2xl font-black text-emerald-800 font-mono">
-                      {changeDue.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Touch Numpad */}
-              <div className="grid grid-cols-3 gap-2 pt-1 max-w-sm mx-auto">
-                {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLEAR', '0', 'BACKSPACE'].map((key) => (
+            {/* Numeric Pad */}
+            <div className="grid grid-cols-4 gap-1.5">
+              {['7', '8', '9', 'CLEAR', '4', '5', '6', 'BACKSPACE', '1', '2', '3', '.', '0', '00'].map(
+                (key) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => handleKeypadPress(key)}
-                    className={cn(
-                      'h-12 rounded-xl text-base font-bold font-mono transition-all active:scale-95 border border-border shadow-2xs',
-                      key === 'CLEAR'
-                        ? 'bg-destructive/10 text-destructive text-xs hover:bg-destructive/20'
-                        : key === 'BACKSPACE'
-                        ? 'bg-secondary text-foreground text-xs hover:bg-secondary/80 flex items-center justify-center'
-                        : 'bg-card text-foreground hover:bg-secondary'
-                    )}
+                    className="flex h-10 items-center justify-center rounded border bg-background text-sm font-medium hover:bg-muted/50"
                   >
                     {key === 'BACKSPACE' ? <Delete className="h-4 w-4" /> : key}
                   </button>
-                ))}
-              </div>
+                ),
+              )}
             </div>
-          )}
 
-          {/* Mobile Money / Card Reference */}
-          {paymentMethod !== 'CASH' && (
-            <div className="p-4 rounded-2xl bg-background border border-border space-y-3">
-              <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
-                {paymentMethod === 'MOBILE_MONEY'
-                  ? 'Mobile Money Reference / Phone'
-                  : paymentMethod === 'CARD'
-                  ? 'POS Terminal Slip Number'
-                  : 'Customer Credit Account'}
-              </label>
-              <Input
-                type="text"
-                placeholder={
-                  paymentMethod === 'MOBILE_MONEY'
-                    ? 'e.g. 0788123456 or M-Pesa ID'
-                    : 'e.g. REF-TX-9801'
-                }
-                value={reference}
-                onChange={(e) => setReference(e.target.value)}
-                className="h-12 bg-card rounded-xl font-mono text-sm"
-              />
+            <div className="flex items-center justify-between rounded-md border bg-muted/30 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">
+                {isCreditMode ? 'Remaining Credit Balance' : 'Change Due'}
+              </span>
+              <span
+                className={cn(
+                  'text-sm font-semibold tabular-nums',
+                  isCreditMode ? 'text-amber-600' : 'text-emerald-600',
+                )}
+              >
+                {currency} {(isCreditMode ? debtAmount : changeDue).toLocaleString()}
+              </span>
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-muted-foreground">
+              Transaction Reference (Optional)
+            </label>
+            <Input
+              value={reference}
+              onChange={(e) => setReference(e.target.value)}
+              placeholder="e.g. MPESA-89342 or Card Auth"
+            />
+          </div>
+        )}
 
-        {/* Modal Actions */}
-        <div className="p-6 pt-3 bg-secondary/30 border-t border-border flex items-center justify-end gap-3">
+        <div className="flex justify-end gap-2 border-t pt-3">
           <Button
+            type="button"
             variant="outline"
             onClick={() => setCheckoutOpen(false)}
-            className="h-12 px-6 rounded-xl font-bold"
+            disabled={isSubmitting}
           >
             Cancel
           </Button>
-
-          <Button
-            disabled={!isSufficient || isSubmitting}
-            onClick={handleConfirmSale}
-            className="h-12 px-8 rounded-xl bg-primary text-primary-foreground font-bold shadow-md hover:bg-primary/90 min-w-[180px]"
-          >
-            {isSubmitting ? (
-              <span>Writing Ledger...</span>
-            ) : (
-              <span className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4" />
-                Confirm & Print
-              </span>
-            )}
+          <Button type="button" onClick={handleConfirmSale} disabled={!canConfirm}>
+            {isSubmitting ? 'Processing...' : 'Confirm & Print Receipt'}
           </Button>
         </div>
       </DialogContent>
