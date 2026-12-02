@@ -53,7 +53,7 @@ export function CartPanel() {
       setIsSearching(true);
       const q = customerQuery.trim();
       const res = await edgeFetch<any>(
-        `customers/${q ? `?search=${encodeURIComponent(q)}` : '?page_size=8'}`,
+        `customers/profiles/${q ? `?search=${encodeURIComponent(q)}` : '?page_size=8'}`,
       );
       setIsSearching(false);
       if (res.data && !res.error) {
@@ -76,7 +76,7 @@ export function CartPanel() {
     e.preventDefault();
     if (!newName.trim() || !newPhone.trim()) return;
     setCustomerErr(null);
-    const res = await edgeFetch<any>('customers/', {
+    const res = await edgeFetch<any>('customers/profiles/', {
       method: 'POST',
       body: JSON.stringify({
         name: newName.trim(),
