@@ -3,13 +3,17 @@
 import * as React from 'react';
 import { usePosStore } from '@/store/usePosStore';
 import { useCashierAuthStore } from '@/store/useCashierAuthStore';
+import { edgeFetch } from '@/lib/api';
+import { Customer } from '@/types/pos';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Minus, Plus, Trash2, User, UserPlus, X } from 'lucide-react';
 
 export function CartPanel() {
   const {
     cart,
+    selectedCustomer,
+    setCustomer,
     discountPercent,
     setDiscount,
     updateQuantity,
@@ -24,6 +28,15 @@ export function CartPanel() {
 
   const { posSettings, tenantContext } = useCashierAuthStore();
 
+  const [customerOpen, setCustomerOpen] = React.useState(false);
+  const [customerQuery, setCustomerQuery] = React.useState('');
+  const [customerResults, setCustomerResults] = React.useState<Customer[]>([]);
+  const [isSearching, setIsSearching] = React.useState(false);
+  const [creatingMode, setCreatingMode] = React.useState(false);
+  const [newName, setNewName] = React.useState('');
+  const [newPhone, setNewPhone] = React.useState('');
+  const [customerErr, setCustomerErr] = React.useState<string | null>(null);
+
   const currency = tenantContext.base_currency || 'USD';
   const rate = tenantContext.exchange_rate || 2500;
   const allowOutOfStock = posSettings.allow_out_of_stock;
@@ -33,6 +46,59 @@ export function CartPanel() {
   const secondaryTotal =
     currency === 'USD' ? total * rate : rate > 0 ? total / rate : 0;
   const secondaryCurrency = currency === 'USD' ? 'CDF' : 'USD';
+
+  React.useEffect(() => {
+    if (!customerOpen || creatingMode) return;
+    const timer = setTimeout(async () => {
+      setIsSearching(true);
+      const q = customerQuery.trim();
+      const res = await edgeFetch<any>(
+        `customers/${q ? `?search=${encodeURIComponent(q)}` : '?page_size=8'}`,
+      );
+      setIsSearching(false);
+      if (res.data && !res.error) {
+        const list = Array.isArray(res.data) ? res.data : res.data.results || [];
+        setCustomerResults(
+          list.map((c: any) => ({
+            id: c.id,
+            name: c.name,
+            phone_number: c.phone || c.phone_number || '',
+            current_debt: Number(c.total_debt || c.current_debt || 0),
+            credit_limit: Number(c.credit_limit || 0),
+          })),
+        );
+      }
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [customerOpen, customerQuery, creatingMode]);
+
+  const handleQuickCreateCustomer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newName.trim() || !newPhone.trim()) return;
+    setCustomerErr(null);
+    const res = await edgeFetch<any>('customers/', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: newName.trim(),
+        phone: newPhone.trim(),
+      }),
+    });
+    if (res.error || !res.data) {
+      setCustomerErr(res.error || 'Could not create customer.');
+      return;
+    }
+    setCustomer({
+      id: res.data.id,
+      name: res.data.name,
+      phone_number: res.data.phone || newPhone.trim(),
+      current_debt: Number(res.data.total_debt || 0),
+      credit_limit: Number(res.data.credit_limit || 0),
+    });
+    setNewName('');
+    setNewPhone('');
+    setCreatingMode(false);
+    setCustomerOpen(false);
+  };
 
   return (
     <aside className="flex w-full max-w-[380px] shrink-0 flex-col border-l bg-card">
@@ -50,6 +116,138 @@ export function CartPanel() {
           >
             Clear
           </button>
+        ) : null}
+      </div>
+
+      {/* Minimalist Customer Selector */}
+      <div className="border-b px-4 py-2">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setCustomerOpen((prev) => !prev);
+              setCreatingMode(false);
+              setCustomerErr(null);
+            }}
+            className="flex min-w-0 flex-1 items-center gap-2 text-left text-xs hover:text-primary"
+          >
+            <User className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <span className="truncate font-medium">
+              {selectedCustomer ? selectedCustomer.name : 'Walk-in Customer'}
+            </span>
+            {selectedCustomer && selectedCustomer.current_debt > 0 ? (
+              <span className="shrink-0 text-[11px] text-amber-600">
+                (Debt: {currency} {selectedCustomer.current_debt.toLocaleString()})
+              </span>
+            ) : null}
+          </button>
+
+          {selectedCustomer ? (
+            <button
+              type="button"
+              onClick={() => setCustomer(null)}
+              className="text-muted-foreground hover:text-foreground"
+              aria-label="Clear customer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setCustomerOpen(true);
+                setCreatingMode(true);
+              }}
+              className="text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
+              + Add
+            </button>
+          )}
+        </div>
+
+        {customerOpen ? (
+          <div className="mt-2 rounded-md border bg-background p-2.5 space-y-2">
+            {creatingMode ? (
+              <form onSubmit={handleQuickCreateCustomer} className="space-y-2">
+                {customerErr ? (
+                  <p className="text-[11px] text-red-600">{customerErr}</p>
+                ) : null}
+                <Input
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                  placeholder="Customer full name"
+                  className="h-8 text-xs"
+                  required
+                />
+                <Input
+                  value={newPhone}
+                  onChange={(e) => setNewPhone(e.target.value)}
+                  placeholder="Phone (+243...)"
+                  className="h-8 text-xs"
+                  required
+                />
+                <div className="flex justify-end gap-1.5">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 text-xs"
+                    onClick={() => setCreatingMode(false)}
+                  >
+                    Back
+                  </Button>
+                  <Button type="submit" size="sm" className="h-7 text-xs">
+                    Save
+                  </Button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="flex items-center gap-1.5">
+                  <Input
+                    value={customerQuery}
+                    onChange={(e) => setCustomerQuery(e.target.value)}
+                    placeholder="Search name or phone..."
+                    className="h-8 text-xs"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8 shrink-0"
+                    onClick={() => setCreatingMode(true)}
+                    title="New Customer"
+                  >
+                    <UserPlus className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+                <div className="max-h-36 divide-y overflow-y-auto text-xs">
+                  {isSearching ? (
+                    <p className="py-2 text-center text-muted-foreground">Searching...</p>
+                  ) : customerResults.length === 0 ? (
+                    <p className="py-2 text-center text-muted-foreground">No customers found.</p>
+                  ) : (
+                    customerResults.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => {
+                          setCustomer(c);
+                          setCustomerOpen(false);
+                        }}
+                        className="flex w-full items-center justify-between py-1.5 text-left hover:text-primary"
+                      >
+                        <span className="truncate font-medium">{c.name}</span>
+                        <span className="ml-2 shrink-0 text-muted-foreground">
+                          {c.phone_number}
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </>
+            )}
+          </div>
         ) : null}
       </div>
 
