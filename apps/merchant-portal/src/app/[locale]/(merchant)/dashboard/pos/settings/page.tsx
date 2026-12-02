@@ -36,6 +36,7 @@ export default function PosSettingsPage() {
     allow_credit_sales: true,
     allow_discounts: true,
     allow_out_of_stock: false,
+    allow_product_click: true,
   });
 
   React.useEffect(() => {
@@ -168,6 +169,20 @@ export default function PosSettingsPage() {
                   checked={form.allow_out_of_stock}
                   onCheckedChange={(checked) =>
                     setForm((prev) => ({ ...prev, allow_out_of_stock: checked }))
+                  }
+                  disabled={isLoading}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium">{t('allowProductClickLabel')}</p>
+                  <p className="text-xs text-muted-foreground">{t('allowProductClickSub')}</p>
+                </div>
+                <Switch
+                  checked={form.allow_product_click}
+                  onCheckedChange={(checked) =>
+                    setForm((prev) => ({ ...prev, allow_product_click: checked }))
                   }
                   disabled={isLoading}
                 />
