@@ -197,6 +197,75 @@ export interface SalesIntelligenceResponse {
   }>;
 }
 
+export interface CustomerIntelligenceResponse {
+  summary: {
+    days: number;
+    currency: string;
+    active_customers: number;
+    new_customers: number;
+    repeat_rate_pct: number;
+    avg_customer_spend: number;
+    registered_revenue: number;
+    walkin_revenue: number;
+    registered_orders: number;
+    walkin_orders: number;
+    registered_share_pct: number;
+  };
+  segments: Array<{
+    segment: string;
+    key: 'vip' | 'repeat' | 'one_time' | 'dormant';
+    count: number;
+  }>;
+  acquisition_series: Array<{
+    date: string;
+    new_customers: number;
+    registered_orders: number;
+  }>;
+  top_customers: Array<{
+    id: string;
+    name: string;
+    phone: string;
+    orders: number;
+    total_spend: number;
+    avg_basket: number;
+    total_debt: number;
+    last_visit: string;
+  }>;
+  at_risk_customers: Array<{
+    id: string;
+    name: string;
+    phone: string;
+    orders: number;
+    historical_spend: number;
+    last_visit: string;
+    days_since_last: number;
+  }>;
+}
+
+export interface StaffIntelligenceResponse {
+  summary: {
+    days: number;
+    currency: string;
+    active_staff_count: number;
+    top_performer: string;
+    total_revenue: number;
+    total_orders: number;
+    avg_orders_per_staff: number;
+  };
+  staff_series: Array<{
+    staff_id: string;
+    name: string;
+    email: string;
+    role: string;
+    orders_count: number;
+    revenue: number;
+    collected: number;
+    credit_given: number;
+    avg_basket: number;
+    share_pct: number;
+  }>;
+}
+
 export const analyticsService = {
   getOverview: async (days = 30): Promise<AnalyticsOverviewResponse> => {
     const response = await api.get(`reports/dashboard/?days=${days}`);
@@ -220,6 +289,16 @@ export const analyticsService = {
 
   getSalesIntelligence: async (days = 30): Promise<SalesIntelligenceResponse> => {
     const response = await api.get(`reports/dashboard/sales-intelligence/?days=${days}`);
+    return response.data;
+  },
+
+  getCustomerIntelligence: async (days = 30): Promise<CustomerIntelligenceResponse> => {
+    const response = await api.get(`reports/dashboard/customer-intelligence/?days=${days}`);
+    return response.data;
+  },
+
+  getStaffIntelligence: async (days = 30): Promise<StaffIntelligenceResponse> => {
+    const response = await api.get(`reports/dashboard/staff-intelligence/?days=${days}`);
     return response.data;
   },
 };
