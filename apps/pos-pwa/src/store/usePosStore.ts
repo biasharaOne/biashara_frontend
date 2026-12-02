@@ -136,11 +136,19 @@ export const usePosStore = create<PosState>((set, get) => ({
     // Aggregate stock across warehouses per variant
     const stockByVariant = new Map<string, number>();
     const thresholdByVariant = new Map<string, number>();
+    const warehouseByVariant = new Map<string, string>();
+    let fallbackWarehouseId = '';
+
     for (const row of rawStocks) {
       const vid = row.variant || row.variant_id;
+      const whId = row.warehouse || row.warehouse_id;
+      if (whId && !fallbackWarehouseId) fallbackWarehouseId = whId;
       if (!vid) continue;
       const qty = Number(row.quantity || 0);
       stockByVariant.set(vid, (stockByVariant.get(vid) || 0) + qty);
+      if (whId && (qty > 0 || !warehouseByVariant.has(vid))) {
+        warehouseByVariant.set(vid, whId);
+      }
       if (row.low_stock_threshold !== undefined) {
         thresholdByVariant.set(vid, Number(row.low_stock_threshold));
       }
@@ -160,6 +168,7 @@ export const usePosStore = create<PosState>((set, get) => ({
             cost_price: v.cost_price ? Number(v.cost_price) : undefined,
             barcode: v.barcode || '',
             unit_of_measure: v.unit_of_measure || 'Piece',
+            warehouseId: warehouseByVariant.get(v.id) || fallbackWarehouseId || undefined,
             current_stock: stockByVariant.get(v.id) ?? 0,
             min_stock_alert: thresholdByVariant.get(v.id) ?? 5,
           }));
@@ -243,6 +252,7 @@ export const usePosStore = create<PosState>((set, get) => ({
       price: Number(variant.price),
       quantity: 1,
       maxStock: allowOutOfStock ? 999999 : variant.current_stock,
+      warehouseId: variant.warehouseId,
     };
 
     set({ cart: [...cart, newItem] });
