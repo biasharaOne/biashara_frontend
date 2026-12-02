@@ -1851,6 +1851,38 @@
       }
     }
   },
+  "DashboardHome": {
+    "subtitle": "Real-time daily pulse across your POS, sales, stock, and receivables.",
+    "openPos": "Open POS",
+    "viewSales": "Sales",
+    "viewAnalytics": "Analytics",
+    "todayRevenue": "Today's Revenue",
+    "vsYesterday": "vs yesterday",
+    "collectedToday": "Collected Today",
+    "creditToday": "Credit",
+    "ordersToday": "Orders Today",
+    "ordersTodayHint": "Completed & active sales today",
+    "stockAlerts": "Stock Alerts",
+    "alertsSplit": "{out} out of stock · {low} low stock",
+    "trendTitle": "7-Day Revenue Trend",
+    "trendSub": "Daily sales performance normalized to your base currency.",
+    "fullForecast": "View Forecast",
+    "revenueLabel": "Revenue",
+    "recentSalesTitle": "Recent Sales",
+    "recentSalesSub": "Latest POS & back-office transactions.",
+    "seeAll": "See All",
+    "noRecentSales": "No sales recorded yet.",
+    "topProductsTitle": "Top Products (7 Days)",
+    "topProductsSub": "Best-selling items over the last week.",
+    "productCol": "Product",
+    "unitsCol": "Units",
+    "watchlistTitle": "Operational Watchlist",
+    "watchlistSub": "Items requiring immediate merchant follow-up.",
+    "customerDebtLabel": "Total Customer Receivables",
+    "collectDebt": "Manage Receivables",
+    "restockNeeded": "Inventory Restock Status",
+    "inspectStock": "Inspect Stock"
+  },
   "Analytics": {
     "periods": {
       "7d": "7 Days",
