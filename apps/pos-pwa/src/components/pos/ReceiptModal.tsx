@@ -5,13 +5,28 @@ import { usePosStore } from '@/store/usePosStore';
 import { useCashierAuthStore } from '@/store/useCashierAuthStore';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, Printer, X } from 'lucide-react';
+import { CheckCircle2, Printer } from 'lucide-react';
 
 export function ReceiptModal() {
   const { lastCompletedSale, setLastCompletedSale } = usePosStore();
-  const { user } = useCashierAuthStore();
+  const { user, tenantContext, posSettings } = useCashierAuthStore();
 
   const isOpen = lastCompletedSale !== null;
+
+  if (!lastCompletedSale) return null;
+
+  const currency = lastCompletedSale.currency || tenantContext.base_currency || 'USD';
+  const rate = tenantContext.exchange_rate || 2500;
+  const secondaryCurrency = currency === 'USD' ? 'CDF' : 'USD';
+  const secondaryTotal =
+    currency === 'USD'
+      ? lastCompletedSale.total_amount * rate
+      : rate > 0
+        ? lastCompletedSale.total_amount / rate
+        : 0;
+
+  const paperClass =
+    posSettings.paper_size === '58mm' ? 'max-w-[230px]' : 'max-w-[300px]';
 
   const handlePrint = () => {
     if (typeof window !== 'undefined') {
@@ -19,99 +34,144 @@ export function ReceiptModal() {
     }
   };
 
-  const handleClose = () => {
-    setLastCompletedSale(null);
-  };
-
-  if (!lastCompletedSale) return null;
-
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-w-md p-0 overflow-hidden rounded-3xl bg-card border-border shadow-2xl">
-        <div className="p-6 text-center border-b border-border bg-emerald-50/50">
-          <div className="h-12 w-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-2">
-            <CheckCircle2 className="h-6 w-6" />
+    <Dialog open={isOpen} onOpenChange={(open) => !open && setLastCompletedSale(null)}>
+      <DialogContent className="max-w-md rounded-lg border bg-card p-6">
+        <DialogHeader className="no-print text-center">
+          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <CheckCircle2 className="h-5 w-5" />
           </div>
-          <DialogTitle className="text-xl font-black text-foreground">Sale Completed!</DialogTitle>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Transaction recorded to OfflineBox edge ledger
+          <DialogTitle className="text-base font-semibold">Sale Completed</DialogTitle>
+          <p className="text-xs text-muted-foreground">
+            {lastCompletedSale.offline_queued
+              ? 'Saved locally — queued for sync when online.'
+              : 'Transaction recorded and inventory updated.'}
           </p>
-        </div>
+        </DialogHeader>
 
-        {/* Printable Thermal Receipt Mockup */}
-        <div className="p-6">
-          <div className="p-6 rounded-2xl bg-white text-black font-mono text-xs border border-dashed border-gray-300 shadow-inner">
-            <div className="text-center pb-3 border-b border-dashed border-gray-300 space-y-1">
-              <h4 className="font-bold text-sm tracking-tight">{user?.store_name || 'BIASHARA ONE RETAIL'}</h4>
-              <p className="text-[10px] text-gray-500">Kigali City Market, Ground Floor</p>
-              <p className="text-[10px] text-gray-500">Tel: +250 788 000 000</p>
+        {/* Isolated Thermal Receipt */}
+        <div
+          id="thermal-receipt"
+          className={`mx-auto w-full rounded border bg-white p-4 font-mono text-xs text-black ${paperClass}`}
+        >
+          <div className="space-y-0.5 border-b border-dashed border-gray-300 pb-2.5 text-center">
+            <p className="text-sm font-bold uppercase">
+              {tenantContext.business_name || user?.store_name || 'BIASHARA ONE'}
+            </p>
+            {posSettings.receipt_header ? (
+              <p className="text-[11px] text-gray-600">{posSettings.receipt_header}</p>
+            ) : null}
+            {tenantContext.address ? (
+              <p className="text-[11px] text-gray-600">{tenantContext.address}</p>
+            ) : null}
+            {tenantContext.phone ? (
+              <p className="text-[11px] text-gray-600">Tel: {tenantContext.phone}</p>
+            ) : null}
+            {tenantContext.commerce_reg ? (
+              <p className="text-[10px] text-gray-500">RCCM: {tenantContext.commerce_reg}</p>
+            ) : null}
+            {tenantContext.tax_id ? (
+              <p className="text-[10px] text-gray-500">NIF: {tenantContext.tax_id}</p>
+            ) : null}
+          </div>
+
+          <div className="space-y-0.5 border-b border-dashed border-gray-300 py-2 text-[11px]">
+            <div className="flex justify-between">
+              <span>Receipt:</span>
+              <span className="font-bold">
+                RCP-{lastCompletedSale.id.slice(0, 8).toUpperCase()}
+              </span>
             </div>
-
-            <div className="py-2.5 border-b border-dashed border-gray-300 space-y-1 text-[11px]">
+            <div className="flex justify-between">
+              <span>Date:</span>
+              <span>
+                {new Date(lastCompletedSale.created_at).toLocaleDateString()}{' '}
+                {new Date(lastCompletedSale.created_at).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>Cashier:</span>
+              <span>{user?.full_name || user?.username || 'Cashier'}</span>
+            </div>
+            {lastCompletedSale.customer_name ? (
               <div className="flex justify-between">
-                <span>Receipt:</span>
-                <span className="font-bold">RCP-{lastCompletedSale.id.slice(0, 8).toUpperCase()}</span>
+                <span>Customer:</span>
+                <span>{lastCompletedSale.customer_name}</span>
               </div>
-              <div className="flex justify-between">
-                <span>Date:</span>
-                <span>{new Date(lastCompletedSale.created_at).toLocaleDateString()} {new Date(lastCompletedSale.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+            ) : null}
+          </div>
+
+          <div className="space-y-1.5 border-b border-dashed border-gray-300 py-2.5">
+            {lastCompletedSale.items.map((item, idx) => (
+              <div key={idx} className="flex items-baseline justify-between gap-2 text-[11px]">
+                <span className="truncate">
+                  {item.quantity}x {item.product_name}
+                </span>
+                <span className="shrink-0 font-bold tabular-nums">
+                  {currency} {item.subtotal.toLocaleString()}
+                </span>
               </div>
-              <div className="flex justify-between">
-                <span>Cashier:</span>
-                <span>{user?.username || 'Terminal 01'}</span>
-              </div>
+            ))}
+          </div>
+
+          <div className="space-y-1 pt-2.5 text-xs">
+            <div className="flex justify-between text-sm font-bold">
+              <span>TOTAL</span>
+              <span className="tabular-nums">
+                {currency} {lastCompletedSale.total_amount.toLocaleString()}
+              </span>
             </div>
 
-            <div className="py-3 border-b border-dashed border-gray-300 space-y-1.5">
-              {lastCompletedSale.items.map((item, idx) => (
-                <div key={idx} className="flex justify-between items-baseline text-[11px]">
-                  <span className="truncate pr-2">{item.quantity}x Item #{item.variant_id.slice(0, 6)}</span>
-                  <span className="font-bold whitespace-nowrap">RWF {item.subtotal.toLocaleString()}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-3 space-y-1.5 text-xs font-bold">
-              <div className="flex justify-between text-sm pt-1 border-t border-gray-300">
-                <span>TOTAL:</span>
-                <span className="text-base font-black">RWF {lastCompletedSale.total_amount.toLocaleString()}</span>
+            {posSettings.show_dual_currency ? (
+              <div className="flex justify-between text-[10px] text-gray-600">
+                <span>Equiv. {secondaryCurrency}</span>
+                <span className="tabular-nums">
+                  {secondaryCurrency}{' '}
+                  {secondaryTotal.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                </span>
               </div>
-              {lastCompletedSale.cash_tendered && lastCompletedSale.cash_tendered > 0 && (
-                <>
-                  <div className="flex justify-between text-[11px] font-normal text-gray-600">
-                    <span>Cash Tendered:</span>
-                    <span>RWF {lastCompletedSale.cash_tendered.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between text-[11px] font-bold text-gray-800">
-                    <span>Change Due:</span>
-                    <span>RWF {(lastCompletedSale.change_due || 0).toLocaleString()}</span>
-                  </div>
-                </>
-              )}
+            ) : null}
+
+            <div className="flex justify-between pt-1 text-[11px]">
+              <span>Paid ({lastCompletedSale.payment_method})</span>
+              <span className="tabular-nums">
+                {currency} {lastCompletedSale.paid_amount.toLocaleString()}
+              </span>
             </div>
 
-            <div className="text-center pt-4 mt-4 border-t border-dashed border-gray-300 text-[10px] text-gray-400">
-              <p>*** THANK YOU FOR SHOPPING ***</p>
-              <p>Powered by Biashara One OfflineBox</p>
-            </div>
+            {lastCompletedSale.change_due && lastCompletedSale.change_due > 0 ? (
+              <div className="flex justify-between text-[11px]">
+                <span>Change</span>
+                <span className="tabular-nums">
+                  {currency} {lastCompletedSale.change_due.toLocaleString()}
+                </span>
+              </div>
+            ) : null}
+
+            {lastCompletedSale.debt_amount > 0 ? (
+              <div className="flex justify-between text-[11px] font-bold">
+                <span>Balance Due</span>
+                <span className="tabular-nums">
+                  {currency} {lastCompletedSale.debt_amount.toLocaleString()}
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="mt-3 border-t border-dashed border-gray-300 pt-2 text-center text-[10px] text-gray-600">
+            {posSettings.receipt_footer || 'Merci pour votre visite !'}
           </div>
         </div>
 
-        {/* Modal Buttons */}
-        <div className="p-6 pt-0 flex items-center justify-between gap-3">
-          <Button
-            variant="outline"
-            onClick={handleClose}
-            className="flex-1 h-12 rounded-xl font-bold"
-          >
+        <div className="no-print flex justify-end gap-2 pt-2">
+          <Button type="button" variant="outline" onClick={() => setLastCompletedSale(null)}>
             New Sale
           </Button>
-
-          <Button
-            onClick={handlePrint}
-            className="flex-1 h-12 rounded-xl bg-primary text-primary-foreground font-bold shadow-md hover:bg-primary/90 flex items-center justify-center gap-2"
-          >
-            <Printer className="h-4 w-4" />
+          <Button type="button" onClick={handlePrint}>
+            <Printer className="mr-1.5 h-3.5 w-3.5" />
             Print Receipt
           </Button>
         </div>
