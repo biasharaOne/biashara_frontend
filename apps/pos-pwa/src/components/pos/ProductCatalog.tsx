@@ -30,6 +30,7 @@ export function ProductCatalog() {
   } | null>(null);
 
   const allowOutOfStock = posSettings.allow_out_of_stock;
+  const allowProductClick = posSettings.allow_product_click !== false;
   const baseCurrency = tenantContext.base_currency || 'USD';
 
   const handleBarcodeResult = React.useCallback(
@@ -128,7 +129,7 @@ export function ProductCatalog() {
 
         <div className="hidden items-center gap-1.5 text-xs text-muted-foreground md:flex">
           <Barcode className="h-4 w-4" />
-          <span>Scanner Ready</span>
+          <span>{allowProductClick ? 'Scanner Ready' : 'Barcode Scan Only'}</span>
         </div>
       </div>
 
@@ -161,6 +162,7 @@ export function ProductCatalog() {
             {filteredProducts.flatMap((product) =>
               product.variants.map((variant) => {
                 const outOfStock = !allowOutOfStock && variant.current_stock <= 0;
+                const clickBlocked = !allowProductClick || outOfStock;
                 const lowStock =
                   variant.current_stock > 0 &&
                   variant.current_stock <= (variant.min_stock_alert ?? 5);
@@ -170,15 +172,16 @@ export function ProductCatalog() {
                   <button
                     key={variant.id}
                     type="button"
-                    disabled={outOfStock}
+                    disabled={clickBlocked}
                     onClick={() => {
+                      if (!allowProductClick) return;
                       const ok = addItem(product, variant, allowOutOfStock);
                       if (ok) playScanBeep(true);
                     }}
                     className={cn(
                       'flex flex-col justify-between rounded-lg border bg-card p-3 text-left transition-colors',
-                      outOfStock
-                        ? 'cursor-not-allowed opacity-50'
+                      clickBlocked
+                        ? 'cursor-not-allowed opacity-60'
                         : 'hover:border-primary/60 active:bg-muted/40',
                     )}
                   >
