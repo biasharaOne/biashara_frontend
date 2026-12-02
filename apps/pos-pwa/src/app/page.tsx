@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useCashierAuthStore } from '@/store/useCashierAuthStore';
+import { usePosStore } from '@/store/usePosStore';
 import { PosHeader } from '@/components/pos/PosHeader';
 import { CategoryBar } from '@/components/pos/CategoryBar';
 import { ProductCatalog } from '@/components/pos/ProductCatalog';
@@ -11,27 +12,63 @@ import { CashierPinModal } from '@/components/pos/CashierPinModal';
 import { ReceiptModal } from '@/components/pos/ReceiptModal';
 
 export default function PosPage() {
-  const { initFromStorage } = useCashierAuthStore();
+  const { initFromStorage, bootstrapTenantData, isAuthenticated, isLocked, lockTerminal } =
+    useCashierAuthStore();
+  const {
+    initCatalogFromCache,
+    loadCatalog,
+    cart,
+    isCheckoutOpen,
+    setCheckoutOpen,
+    lastCompletedSale,
+  } = usePosStore();
 
   React.useEffect(() => {
     initFromStorage();
-  }, [initFromStorage]);
+    initCatalogFromCache();
+  }, [initFromStorage, initCatalogFromCache]);
+
+  React.useEffect(() => {
+    if (isAuthenticated && !isLocked) {
+      bootstrapTenantData();
+      loadCatalog();
+    }
+  }, [isAuthenticated, isLocked, bootstrapTenantData, loadCatalog]);
+
+  // Global keyboard shortcuts: F4 (Checkout), Escape (Lock Terminal)
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!isAuthenticated || isLocked) return;
+
+      if (e.key === 'F4' && cart.length > 0 && !isCheckoutOpen && !lastCompletedSale) {
+        e.preventDefault();
+        setCheckoutOpen(true);
+      } else if (e.key === 'Escape' && !isCheckoutOpen && !lastCompletedSale) {
+        e.preventDefault();
+        lockTerminal();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    isAuthenticated,
+    isLocked,
+    cart.length,
+    isCheckoutOpen,
+    lastCompletedSale,
+    setCheckoutOpen,
+    lockTerminal,
+  ]);
 
   return (
-    <main className="h-screen w-screen flex flex-col bg-background overflow-hidden text-foreground">
-      {/* 1. Top Header with Edge Status Pill & Cashier Controls */}
+    <main className="flex h-screen w-screen flex-col overflow-hidden bg-background text-foreground">
       <PosHeader />
-
-      {/* 2. Horizontal Minimalist Category Filter Bar */}
       <CategoryBar />
-
-      {/* 3. Main Workspace: Product Catalog (Left) + Cart Summary (Right) */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex flex-1 overflow-hidden">
         <ProductCatalog />
         <CartPanel />
       </div>
 
-      {/* 4. Overlay Modals */}
       <CheckoutModal />
       <CashierPinModal />
       <ReceiptModal />
