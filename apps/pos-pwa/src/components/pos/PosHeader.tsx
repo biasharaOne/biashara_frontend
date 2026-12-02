@@ -7,10 +7,16 @@ import { Button } from '@/components/ui/button';
 import { Lock, LogOut, RefreshCw } from 'lucide-react';
 
 export function PosHeader() {
-  const { user, tenantContext, lockTerminal, logout } = useCashierAuthStore();
+  const { user, tenantContext, bootstrapTenantData, lockTerminal, logout } =
+    useCashierAuthStore();
   const { edgeState, isSyncingCatalog, loadCatalog, products } = usePosStore();
 
   const isOnline = edgeState === 'ONLINE_EDGE';
+
+  const handleSync = () => {
+    bootstrapTenantData();
+    loadCatalog();
+  };
 
   return (
     <header className="flex h-13 shrink-0 items-center justify-between border-b bg-card px-4">
@@ -38,9 +44,9 @@ export function PosHeader() {
           type="button"
           variant="outline"
           size="sm"
-          onClick={() => loadCatalog()}
+          onClick={handleSync}
           disabled={isSyncingCatalog}
-          title="Sync catalog & stock"
+          title="Sync catalog, stock & POS settings"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${isSyncingCatalog ? 'animate-spin' : ''}`} />
           <span className="ml-1.5 hidden sm:inline">Sync</span>
