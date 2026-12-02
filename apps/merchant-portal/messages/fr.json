@@ -1824,6 +1824,106 @@
       }
     }
   },
+  "Analytics": {
+    "periods": {
+      "7d": "7 Jours",
+      "30d": "30 Jours",
+      "90d": "90 Jours"
+    },
+    "Overview": {
+      "title": "Analytique & Croissance",
+      "description": "Vue dirigeant de vos revenus, marges, capital stock et santé des créances.",
+      "salesStudyBtn": "Ventes & Prévisions",
+      "cards": {
+        "revenue": "Revenu de la période",
+        "revenueDesc": "Aujourd'hui : {today} • vs période préc.",
+        "profit": "Marge brute estimée",
+        "profitDesc": "Marge : {margin}% sur les ventes",
+        "inventory": "Capital immobilisé en stock",
+        "inventoryDesc": "{out} en rupture • {low} stock faible",
+        "debt": "Créances clients ouvertes",
+        "debtDesc": "{overdue} en retard > 30 jours"
+      },
+      "charts": {
+        "revenueTrend": "Revenus & Encaissements",
+        "revenueTrendDesc": "Ventes quotidiennes vs cash encaissé ({currency})",
+        "paymentMix": "Canaux de paiement",
+        "paymentMixDesc": "Répartition du chiffre d'affaires",
+        "categoryVal": "Valeur du stock par catégorie",
+        "categoryValDesc": "Capital investi par catégorie ({currency})",
+        "revenueLegend": "Revenu",
+        "collectedLegend": "Encaissé"
+      },
+      "insights": {
+        "title": "Recommandations clés",
+        "outOfStockAlert": "{count} produit(s) en rupture — réapprovisionnez pour éviter les pertes de ventes.",
+        "lowStockAlert": "{count} produit(s) ont un niveau de stock faible.",
+        "overdueDebtAlert": "{amount} de créances clients dépassent 30 jours — relancez le recouvrement.",
+        "bestDayInsight": "Votre meilleur jour de vente est {day} ({amount}).",
+        "healthyBusiness": "Le stock et les encaissements sont sains sur cette période."
+      },
+      "tables": {
+        "topProductsTitle": "Produits les plus vendus",
+        "categoryTitle": "Valeur par catégorie",
+        "product": "Produit",
+        "units": "Unités",
+        "revenue": "Revenu",
+        "margin": "Marge",
+        "category": "Catégorie",
+        "items": "Articles",
+        "valuation": "Valeur",
+        "empty": "Aucune donnée enregistrée sur cette période."
+      }
+    },
+    "Sales": {
+      "title": "Étude des ventes & Prévisions",
+      "description": "Analysez les habitudes d'achat, heures de pointe, devises et prévisions à 7 jours.",
+      "exportBtn": "Exporter l'étude",
+      "cards": {
+        "revenue": "Chiffre d'affaires",
+        "revenueDesc": "{growth} vs {days} jours précédents",
+        "avgBasket": "Panier moyen",
+        "avgBasketDesc": "Dépense moyenne par vente",
+        "orders": "Nombre de ventes",
+        "ordersDesc": "Ventes payées & à crédit",
+        "collectionRate": "Taux d'encaissement",
+        "collectionRateDesc": "Encaissé : {amount}"
+      },
+      "charts": {
+        "forecastTitle": "Historique & Prévision à 7 jours",
+        "forecastDesc": "Revenu réel quotidien (plein) + projection pondérée à 7 jours (pointillés)",
+        "actualLegend": "Revenu réel",
+        "forecastLegend": "Prévision 7j",
+        "weekdayTitle": "Meilleurs jours de la semaine",
+        "weekdayDesc": "Revenus et commandes par jour",
+        "hourTitle": "Heures d'affluence",
+        "hourDesc": "Activité horaire de la boutique",
+        "currencyTitle": "Répartition par devise",
+        "currencyDesc": "Volume des ventes par devise de transaction"
+      },
+      "tables": {
+        "topProductsTitle": "Top 10 produits (Revenu & Bénéfice)",
+        "paymentMethodsTitle": "Performance par mode de paiement",
+        "product": "Produit",
+        "sku": "Code-barres / SKU",
+        "unitsSold": "Unités vendues",
+        "revenue": "Revenu",
+        "estProfit": "Bénéfice est.",
+        "margin": "Marge %",
+        "method": "Mode",
+        "transactions": "Ventes",
+        "total": "Total ({currency})",
+        "share": "Part %",
+        "empty": "Aucune vente enregistrée sur cette période."
+      },
+      "export": {
+        "reportTitle": "ÉTUDE DES VENTES & PRÉVISIONS",
+        "summaryTitle": "RÉSUMÉ DE LA PÉRIODE",
+        "success": "Étude des ventes exportée vers Excel.",
+        "footer": "Généré par Biashara One • {business} • Fin de l'étude"
+      }
+    }
+  },
   "Pos": {
     "current_order": "Commande Actuelle",
     "clear": "Effacer",
