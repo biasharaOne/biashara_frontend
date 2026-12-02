@@ -940,6 +940,106 @@
       }
     }
   },
+  "Analytics": {
+    "periods": {
+      "7d": "Siku 7",
+      "30d": "Siku 30",
+      "90d": "Siku 90"
+    },
+    "Overview": {
+      "title": "Takwimu za Biashara",
+      "description": "Muhtasari wa mapato, faida, mtaji wa hisa na hali ya mikopo.",
+      "salesStudyBtn": "Mauzo & Utabiri",
+      "cards": {
+        "revenue": "Mapato ya Kipindi",
+        "revenueDesc": "Leo: {today} • dhidi ya kipindi kilichopita",
+        "profit": "Faida ya Awali",
+        "profitDesc": "Kiwango cha faida: {margin}%",
+        "inventory": "Mtaji Kwenye Hisa",
+        "inventoryDesc": "{out} zimeisha • {low} chini",
+        "debt": "Madeni ya Wateja",
+        "debtDesc": "{overdue} yamezidi siku 30"
+      },
+      "charts": {
+        "revenueTrend": "Mapato & Fedha Zilizokusanywa",
+        "revenueTrendDesc": "Mauzo ya kila siku dhidi ya fedha zilizokusanywa ({currency})",
+        "paymentMix": "Njia za Malipo",
+        "paymentMixDesc": "Mgao wa mapato kwa njia ya malipo",
+        "categoryVal": "Thamani ya Hisa kwa Kundi",
+        "categoryValDesc": "Mtaji kwa kila kundi ({currency})",
+        "revenueLegend": "Mapato",
+        "collectedLegend": "Zilizokusanywa"
+      },
+      "insights": {
+        "title": "Mapendekezo Muhimu",
+        "outOfStockAlert": "Bidhaa {count} zimeisha — agiza mapema ili usikose mauzo.",
+        "lowStockAlert": "Bidhaa {count} zina hisa ndogo.",
+        "overdueDebtAlert": "{amount} ya madeni yamezidi siku 30 — fuatilia malipo.",
+        "bestDayInsight": "Siku yenye mauzo mengi zaidi ni {day} ({amount}).",
+        "healthyBusiness": "Hisa na makusanyo yako katika hali nzuri kwa kipindi hiki."
+      },
+      "tables": {
+        "topProductsTitle": "Bidhaa Zinazouzwa Zaidi",
+        "categoryTitle": "Thamani kwa Kundi la Bidhaa",
+        "product": "Bidhaa",
+        "units": "Idadi",
+        "revenue": "Mapato",
+        "margin": "Faida %",
+        "category": "Kundi",
+        "items": "Bidhaa",
+        "valuation": "Thamani",
+        "empty": "Hakuna data iliyorekodiwa kwa kipindi hiki."
+      }
+    },
+    "Sales": {
+      "title": "Uchambuzi wa Mauzo & Utabiri",
+      "description": "Chambua mienendo ya ununuzi, saa za kazi nyingi, sarafu na utabiri wa siku 7.",
+      "exportBtn": "Hamisha Ripoti",
+      "cards": {
+        "revenue": "Jumla ya Mapato",
+        "revenueDesc": "{growth} dhidi ya siku {days} zilizopita",
+        "avgBasket": "Wastani wa Mauzo",
+        "avgBasketDesc": "Wastani wa matumizi kwa muamala",
+        "orders": "Jumla ya Mauzo",
+        "ordersDesc": "Mauzo ya taslimu & mkopo",
+        "collectionRate": "Kiwango cha Ukusanyaji",
+        "collectionRateDesc": "Zilizokusanywa: {amount}"
+      },
+      "charts": {
+        "forecastTitle": "Historia ya Mapato & Utabiri wa Siku 7",
+        "forecastDesc": "Mapato halisi ya kila siku + makadirio ya siku 7 zijazo",
+        "actualLegend": "Mapato Halisi",
+        "forecastLegend": "Utabiri 7d",
+        "weekdayTitle": "Siku Bora za Wiki",
+        "weekdayDesc": "Mapato na mauzo kwa kila siku ya wiki",
+        "hourTitle": "Saa za Wateja Wengi",
+        "hourDesc": "Shughuli za duka kwa kila saa",
+        "currencyTitle": "Mgao wa Sarafu",
+        "currencyDesc": "Kiasi cha mauzo kwa sarafu"
+      },
+      "tables": {
+        "topProductsTitle": "Bidhaa 10 Bora kwa Mapato & Faida",
+        "paymentMethodsTitle": "Ufanisi wa Njia za Malipo",
+        "product": "Bidhaa",
+        "sku": "Msimbopau / SKU",
+        "unitsSold": "Idadi Iliyouzwa",
+        "revenue": "Mapato",
+        "estProfit": "Faida (Makadirio)",
+        "margin": "Faida %",
+        "method": "Njia",
+        "transactions": "Mauzo",
+        "total": "Jumla ({currency})",
+        "share": "Asilimia %",
+        "empty": "Hakuna mauzo yaliyorekodiwa kwa kipindi hiki."
+      },
+      "export": {
+        "reportTitle": "RIPOTI YA UCHAMBUZI WA MAUZO NA UTABIRI",
+        "summaryTitle": "MUHTASARI WA KIPINDI",
+        "success": "Ripoti ya uchambuzi wa mauzo imehamishwa kwenda Excel.",
+        "footer": "Imetolewa na Biashara One • {business} • Mwisho wa Ripoti"
+      }
+    }
+  },
   "Pos": {
     "current_order": "Agizo la Sasa",
     "clear": "Futa",
