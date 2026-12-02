@@ -58,6 +58,7 @@ export function GenerateInvoiceDialog({ open, onOpenChange }: GenerateInvoiceDia
   const generateInvoice = useGenerateInvoice();
 
   const [saleQuery, setSaleQuery] = React.useState('');
+  const [saleDate, setSaleDate] = React.useState('');
   const [remoteSales, setRemoteSales] = React.useState<Sale[] | null>(null);
 
   React.useEffect(() => {
@@ -83,16 +84,18 @@ export function GenerateInvoiceDialog({ open, onOpenChange }: GenerateInvoiceDia
   const validSales = React.useMemo(() => {
     const base = (remoteSales ?? sales).filter((s) => s.status !== 'CANCELLED');
     const q = saleQuery.trim().toLowerCase();
-    if (!q) return base.slice(0, 12);
     return base
-      .filter(
-        (s) =>
+      .filter((s) => {
+        if (saleDate && !s.created_at?.startsWith(saleDate)) return false;
+        if (!q) return true;
+        return (
           s.id.toLowerCase().includes(q) ||
           (s.reference && s.reference.toLowerCase().includes(q)) ||
-          (s.customer_name && s.customer_name.toLowerCase().includes(q)),
-      )
+          (s.customer_name && s.customer_name.toLowerCase().includes(q))
+        );
+      })
       .slice(0, 12);
-  }, [remoteSales, sales, saleQuery]);
+  }, [remoteSales, sales, saleQuery, saleDate]);
 
   const form = useForm<GenerateFormValues>({
     resolver: zodResolver(generateSchema),
@@ -142,23 +145,32 @@ export function GenerateInvoiceDialog({ open, onOpenChange }: GenerateInvoiceDia
                   <FormLabel className="text-xs font-medium text-foreground">
                     {t('generateDialog.sale')}
                   </FormLabel>
-                  <div className="relative">
-                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex-1">
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        value={saleQuery}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setSaleQuery(val);
+                          if (
+                            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+                              val.trim(),
+                            )
+                          ) {
+                            field.onChange(val.trim());
+                          }
+                        }}
+                        placeholder="Transaction ID, ref, or customer..."
+                        className="h-8 pl-8 text-xs font-mono"
+                      />
+                    </div>
                     <Input
-                      value={saleQuery}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setSaleQuery(val);
-                        if (
-                          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-                            val.trim(),
-                          )
-                        ) {
-                          field.onChange(val.trim());
-                        }
-                      }}
-                      placeholder="Type or paste Transaction ID, reference, or customer..."
-                      className="h-8 pl-8 text-xs font-mono"
+                      type="date"
+                      value={saleDate}
+                      onChange={(e) => setSaleDate(e.target.value)}
+                      className="h-8 w-[135px] text-xs"
+                      aria-label="Filter by date"
                     />
                   </div>
                   <div className="max-h-40 divide-y overflow-y-auto rounded-md border border-border/60 bg-background">
