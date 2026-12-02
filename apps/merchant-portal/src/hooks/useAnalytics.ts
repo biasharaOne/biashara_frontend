@@ -7,6 +7,8 @@ export const ANALYTICS_KEYS = {
   inventoryIntelligence: (days: number) => ['analytics', 'inventory-intelligence', days] as const,
   financials: (days: number) => ['analytics', 'financials', days] as const,
   salesIntelligence: (days: number) => ['analytics', 'sales-intelligence', days] as const,
+  customerIntelligence: (days: number) => ['analytics', 'customer-intelligence', days] as const,
+  staffIntelligence: (days: number) => ['analytics', 'staff-intelligence', days] as const,
 };
 
 export function useAnalyticsOverview(days = 30) {
@@ -45,6 +47,22 @@ export function useSalesIntelligence(days = 30) {
   return useQuery({
     queryKey: ANALYTICS_KEYS.salesIntelligence(days),
     queryFn: () => analyticsService.getSalesIntelligence(days),
+    staleTime: 30000,
+  });
+}
+
+export function useCustomerIntelligence(days = 30) {
+  return useQuery({
+    queryKey: ANALYTICS_KEYS.customerIntelligence(days),
+    queryFn: () => analyticsService.getCustomerIntelligence(days),
+    staleTime: 30000,
+  });
+}
+
+export function useStaffIntelligence(days = 30) {
+  return useQuery({
+    queryKey: ANALYTICS_KEYS.staffIntelligence(days),
+    queryFn: () => analyticsService.getStaffIntelligence(days),
     staleTime: 30000,
   });
 }
