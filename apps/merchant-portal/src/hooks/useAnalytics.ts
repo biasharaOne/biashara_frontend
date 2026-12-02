@@ -10,6 +10,7 @@ export const ANALYTICS_KEYS = {
   customerIntelligence: (days: number) => ['analytics', 'customer-intelligence', days] as const,
   staffIntelligence: (days: number) => ['analytics', 'staff-intelligence', days] as const,
   home: ['analytics', 'home'] as const,
+  posZReport: (date?: string) => ['analytics', 'pos-z-report', date || 'today'] as const,
 };
 
 export function useAnalyticsOverview(days = 30) {
@@ -72,6 +73,14 @@ export function useDashboardHome() {
   return useQuery({
     queryKey: ANALYTICS_KEYS.home,
     queryFn: () => analyticsService.getHomeSummary(),
+    staleTime: 15000,
+  });
+}
+
+export function usePosZReport(date?: string) {
+  return useQuery({
+    queryKey: ANALYTICS_KEYS.posZReport(date),
+    queryFn: () => analyticsService.getPosZReport(date),
     staleTime: 15000,
   });
 }
