@@ -111,7 +111,7 @@ export const usePosStore = create<PosState>((set, get) => ({
 
     const [productsRes, stockRes] = await Promise.all([
       edgeFetch<any>('products/?page_size=500'),
-      edgeFetch<any>('inventory/stock/?page_size=1000'),
+      edgeFetch<any>('inventory/stocks/?page_size=1000'),
     ]);
 
     if (productsRes.error || !productsRes.data) {
