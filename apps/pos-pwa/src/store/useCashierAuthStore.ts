@@ -130,95 +130,111 @@ export const useCashierAuthStore = create<CashierAuthState>((set, get) => ({
   loginWithPin: async (identifier: string, pin: string) => {
     set({ isLoading: true, error: null });
 
-    const response = await edgeFetch<{
-      access: string;
-      refresh?: string;
-      user: any;
-    }>('users/auth/cashier-login/', {
-      method: 'POST',
-      body: JSON.stringify({ identifier, pin }),
-    });
+    try {
+      const response = await edgeFetch<{
+        access: string;
+        refresh?: string;
+        user: any;
+      }>('users/auth/cashier-login/', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, pin }),
+      });
 
-    if (response.error || !response.data) {
+      if (response.error || !response.data?.user || !response.data?.access) {
+        set({
+          isLoading: false,
+          error: response.error || 'Invalid identifier or PIN.',
+        });
+        return false;
+      }
+
+      const { access, user: rawUser } = response.data;
+      const user = buildCashierUser(rawUser);
+
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('biashara_pos_token', access);
+        localStorage.setItem('biashara_pos_auth', JSON.stringify({ user, token: access }));
+      }
+
+      set({
+        user,
+        token: access,
+        isAuthenticated: true,
+        isLocked: false,
+        isLoading: false,
+        error: null,
+        tenantContext: {
+          ...get().tenantContext,
+          business_name: user.store_name || get().tenantContext.business_name,
+          base_currency: rawUser.tenant?.base_currency || get().tenantContext.base_currency,
+          exchange_rate: Number(rawUser.tenant?.current_exchange_rate || get().tenantContext.exchange_rate),
+        },
+      });
+
+      await get().bootstrapTenantData();
+      return true;
+    } catch (err: unknown) {
       set({
         isLoading: false,
-        error: response.error || 'Invalid identifier or PIN.',
+        error: err instanceof Error ? err.message : 'Authentication failed.',
       });
       return false;
     }
-
-    const { access, user: rawUser } = response.data;
-    const user = buildCashierUser(rawUser);
-
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('biashara_pos_token', access);
-      localStorage.setItem('biashara_pos_auth', JSON.stringify({ user, token: access }));
-    }
-
-    set({
-      user,
-      token: access,
-      isAuthenticated: true,
-      isLocked: false,
-      isLoading: false,
-      error: null,
-      tenantContext: {
-        ...get().tenantContext,
-        business_name: user.store_name || get().tenantContext.business_name,
-        base_currency: rawUser.tenant?.base_currency || get().tenantContext.base_currency,
-        exchange_rate: Number(rawUser.tenant?.current_exchange_rate || get().tenantContext.exchange_rate),
-      },
-    });
-
-    await get().bootstrapTenantData();
-    return true;
   },
 
   loginWithPassword: async (identifier: string, password: string) => {
     set({ isLoading: true, error: null });
 
-    const response = await edgeFetch<{
-      access: string;
-      refresh?: string;
-      user: any;
-    }>('users/auth/cashier-login/', {
-      method: 'POST',
-      body: JSON.stringify({ identifier, password }),
-    });
+    try {
+      const response = await edgeFetch<{
+        access: string;
+        refresh?: string;
+        user: any;
+      }>('users/auth/cashier-login/', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, password }),
+      });
 
-    if (response.error || !response.data) {
+      if (response.error || !response.data?.user || !response.data?.access) {
+        set({
+          isLoading: false,
+          error: response.error || 'Invalid identifier or password.',
+        });
+        return false;
+      }
+
+      const { access, user: rawUser } = response.data;
+      const user = buildCashierUser(rawUser);
+
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('biashara_pos_token', access);
+        localStorage.setItem('biashara_pos_auth', JSON.stringify({ user, token: access }));
+      }
+
+      set({
+        user,
+        token: access,
+        isAuthenticated: true,
+        isLocked: false,
+        isLoading: false,
+        error: null,
+        tenantContext: {
+          ...get().tenantContext,
+          business_name: user.store_name || get().tenantContext.business_name,
+          base_currency: rawUser.tenant?.base_currency || get().tenantContext.base_currency,
+          exchange_rate: Number(rawUser.tenant?.current_exchange_rate || get().tenantContext.exchange_rate),
+        },
+      });
+
+      await get().bootstrapTenantData();
+      return true;
+    } catch (err: unknown) {
       set({
         isLoading: false,
-        error: response.error || 'Invalid identifier or password.',
+        error: err instanceof Error ? err.message : 'Authentication failed.',
       });
       return false;
     }
-
-    const { access, user: rawUser } = response.data;
-    const user = buildCashierUser(rawUser);
-
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('biashara_pos_token', access);
-      localStorage.setItem('biashara_pos_auth', JSON.stringify({ user, token: access }));
-    }
-
-    set({
-      user,
-      token: access,
-      isAuthenticated: true,
-      isLocked: false,
-      isLoading: false,
-      error: null,
-      tenantContext: {
-        ...get().tenantContext,
-        business_name: user.store_name || get().tenantContext.business_name,
-        base_currency: rawUser.tenant?.base_currency || get().tenantContext.base_currency,
-        exchange_rate: Number(rawUser.tenant?.current_exchange_rate || get().tenantContext.exchange_rate),
-      },
-    });
-
-    await get().bootstrapTenantData();
-    return true;
   },
 
   lockTerminal: () => {
