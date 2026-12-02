@@ -1351,6 +1351,8 @@
       "allowDiscountsSub": "Ruhusu makeshia kutoa punguzo la bei wakati wa malipo.",
       "allowOutOfStockLabel": "Ruhusu Kuuza Bila Stoo",
       "allowOutOfStockSub": "Ruhusu kuuza bidhaa hata stoo ikiwa sifuri.",
+      "allowProductClickLabel": "Ruhusu Kubofya Bidhaa",
+      "allowProductClickSub": "Ruhusu makeshia kugusa bidhaa kuongeza kwenye kikapu (zima kwa skana ya msimbo pekee).",
       "saveBtn": "Hifadhi Mipangilio",
       "saving": "Inahifadhi...",
       "saveSuccess": "Mipangilio ya POS imehifadhiwa.",
