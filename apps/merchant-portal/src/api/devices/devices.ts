@@ -29,6 +29,16 @@ export interface UpdateDevicePayload {
   app_version?: string;
 }
 
+export interface PosSettings {
+  paper_size: '58mm' | '80mm';
+  receipt_header: string;
+  receipt_footer: string;
+  show_dual_currency: boolean;
+  allow_credit_sales: boolean;
+  allow_discounts: boolean;
+  allow_out_of_stock: boolean;
+}
+
 interface PaginatedDevicesResponse {
   results: RegisteredDevice[];
   count: number;
@@ -72,5 +82,15 @@ export const devicesService = {
 
   remove: async (id: string): Promise<void> => {
     await api.delete(`devices/${id}/`);
+  },
+
+  getPosSettings: async (): Promise<PosSettings> => {
+    const response = await api.get<PosSettings>('tenants/pos-settings/');
+    return response.data;
+  },
+
+  updatePosSettings: async (payload: Partial<PosSettings>): Promise<PosSettings> => {
+    const response = await api.patch<PosSettings>('tenants/pos-settings/', payload);
+    return response.data;
   },
 };
