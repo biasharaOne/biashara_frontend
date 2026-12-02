@@ -115,6 +115,8 @@ const tenantNav: NavItem[] = [
     items: [
       { title: 'Overview & Launch', url: '/dashboard/pos' },
       { title: 'Terminals & Sync', url: '/dashboard/pos/terminals' },
+      { title: 'Shifts & Z-Reports', url: '/dashboard/pos/shifts' },
+      { title: 'Receipt & Settings', url: '/dashboard/pos/settings' },
     ],
   },
   {
