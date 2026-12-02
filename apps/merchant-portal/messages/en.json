@@ -2262,6 +2262,8 @@
       "allowDiscountsSub": "Allow cashiers to apply price discounts during checkout.",
       "allowOutOfStockLabel": "Allow Out-of-Stock Sales",
       "allowOutOfStockSub": "Permit selling items even when stock reaches zero.",
+      "allowProductClickLabel": "Allow Clicking Products",
+      "allowProductClickSub": "Permit cashiers to tap product cards to add items (disable for barcode-scan-only mode).",
       "saveBtn": "Save POS Settings",
       "saving": "Saving...",
       "saveSuccess": "POS settings saved.",
