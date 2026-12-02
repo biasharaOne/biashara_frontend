@@ -220,7 +220,7 @@ export default function PosSettingsPage() {
                 <p className="text-[11px] text-muted-foreground">{businessProfile.address}</p>
               ) : null}
               {businessProfile?.phone ? (
-                <p className="text-[11px] text-muted-foreground">{businessProfile.phone}</p>
+                <p className="text-[11px] text-muted-foreground">Tel: {businessProfile.phone}</p>
               ) : null}
               {businessProfile?.commerce_reg ? (
                 <p className="text-[10px] text-muted-foreground">
@@ -232,35 +232,66 @@ export default function PosSettingsPage() {
               ) : null}
             </div>
 
-            <div className="my-3 border-t border-dashed" />
+            <div className="my-2.5 border-t border-dashed" />
+
+            <div className="space-y-0.5 text-[11px]">
+              <div className="flex justify-between">
+                <span>Receipt:</span>
+                <span className="font-bold">RCP-019B7A2C</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Date:</span>
+                <span>{new Date().toLocaleDateString()} 14:30</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Cashier:</span>
+                <span>Cashier 01</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Customer:</span>
+                <span>Walk-in</span>
+              </div>
+            </div>
+
+            <div className="my-2.5 border-t border-dashed" />
 
             <div className="space-y-1 text-[11px]">
               <div className="flex justify-between">
-                <span>Sucre 5Kg x1</span>
-                <span>{formatCurrencyAmount(12, baseCurrency)}</span>
+                <span>1x Sucre 5Kg</span>
+                <span className="font-bold">{formatCurrencyAmount(12, baseCurrency)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Huile 5L x2</span>
-                <span>{formatCurrencyAmount(28, baseCurrency)}</span>
+                <span>2x Huile 5L</span>
+                <span className="font-bold">{formatCurrencyAmount(28, baseCurrency)}</span>
               </div>
             </div>
 
-            <div className="my-3 border-t border-dashed" />
+            <div className="my-2.5 border-t border-dashed" />
 
-            <div className="flex justify-between font-bold">
-              <span>TOTAL</span>
-              <span>{formatCurrencyAmount(40, baseCurrency)}</span>
-            </div>
-            {form.show_dual_currency ? (
-              <div className="mt-0.5 flex justify-between text-[10px] text-muted-foreground">
-                <span>CDF Equiv.</span>
-                <span>100,000 CDF</span>
+            <div className="space-y-1">
+              <div className="flex justify-between text-sm font-bold">
+                <span>TOTAL</span>
+                <span>{formatCurrencyAmount(40, baseCurrency)}</span>
               </div>
-            ) : null}
+              {form.show_dual_currency ? (
+                <div className="flex justify-between text-[10px] text-muted-foreground">
+                  <span>Equiv. {baseCurrency === 'USD' ? 'CDF' : 'USD'}</span>
+                  <span>{baseCurrency === 'USD' ? '100,000 CDF' : 'USD 0.02'}</span>
+                </div>
+              ) : null}
+              <div className="flex justify-between pt-1 text-[11px]">
+                <span>Paid (CASH)</span>
+                <span>{formatCurrencyAmount(50, baseCurrency)}</span>
+              </div>
+              <div className="flex justify-between text-[11px]">
+                <span>Change</span>
+                <span>{formatCurrencyAmount(10, baseCurrency)}</span>
+              </div>
+            </div>
 
-            <div className="my-3 border-t border-dashed" />
+            <div className="my-2.5 border-t border-dashed" />
 
-            <p className="text-center text-[11px] text-muted-foreground">
+            <p className="text-center text-[10px] text-muted-foreground">
               {form.receipt_footer || 'Merci pour votre visite !'}
             </p>
           </div>
