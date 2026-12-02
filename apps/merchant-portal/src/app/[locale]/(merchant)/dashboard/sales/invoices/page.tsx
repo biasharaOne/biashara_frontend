@@ -23,6 +23,16 @@ import { GenerateInvoiceDialog } from '@/components/features/sales/GenerateInvoi
 import { VerifyInvoiceDialog } from '@/components/features/sales/VerifyInvoiceDialog';
 import { DeliverInvoiceDialog } from '@/components/features/sales/DeliverInvoiceDialog';
 
+const API_ORIGIN = (
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1'
+).replace(/\/api\/v1\/?$/, '');
+
+function resolveMediaUrl(url: string): string {
+  if (!url) return '';
+  if (/^https?:\/\//i.test(url)) return url;
+  return `${API_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`;
+}
+
 export default function InvoicesPage() {
   const t = useTranslations('Sales.Invoices');
   const { data: invoices = [], isLoading } = useInvoices();
@@ -126,7 +136,7 @@ export default function InvoicesPage() {
             <div className="flex items-center justify-end gap-1">
               {inv.file_url && (
                 <a
-                  href={inv.file_url}
+                  href={resolveMediaUrl(inv.file_url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 h-7 px-2 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50"
