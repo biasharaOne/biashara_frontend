@@ -7,10 +7,13 @@ set -o nounset
 
 echo "Starting Next.js development server..."
 
-# Check if turbo binary exists, if not, try to recover
-if [ ! -f "node_modules/.bin/turbo" ]; then
-    echo "[WARN] Turbo binary not found in node_modules. Attempting to recover..."
-    pnpm install
+# Check if root turbo binary or workspace node_modules exist; recover if missing
+if [ ! -f "node_modules/.bin/turbo" ] || [ ! -d "apps/merchant-portal/node_modules" ]; then
+    echo "[WARN] Workspace dependencies not found in container volumes. Installing..."
+    pnpm install --frozen-lockfile || pnpm install
 fi
+
+# Clear any stale Next.js dev caches/locks inside container volumes
+rm -rf apps/*/.next/dev 2>/dev/null || true
 
 exec pnpm run dev
