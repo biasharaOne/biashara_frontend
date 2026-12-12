@@ -45,8 +45,7 @@ setup-network:
 up *args: setup-network
     @echo -e "[UP] Starting {{env}} containers..."
     @{{compose_cmd}} up -d --remove-orphans {{args}}
-    @echo -e "[SUCCESS] Containers started"
-    @just logs
+    @echo -e "[SUCCESS] Containers started (run 'just logs' to follow output)"
 
 # Stop containers
 down:
@@ -75,13 +74,27 @@ shell service="nextjs" *args:
 
 # Local development server (shortcut)
 dev:
-    @echo -e "[DEV] Starting development environment..."
-    @just up
-    @just logs
+    @echo -e "[DEV] Starting local Turborepo development environment..."
+    pnpm run dev
+
+# Clear stale Next.js .next caches before running local dev
+clean-next:
+    @echo -e "[CLEAN] Removing apps/*/.next caches..."
+    rm -rf apps/*/.next
+
+# Run a specific app locally (e.g., just dev-app merchant-portal)
+dev-app app:
+    @echo -e "[DEV] Starting local development for @biashara/{{app}}..."
+    pnpm turbo run dev --filter=@biashara/{{app}}
+
+# Add a Shadcn UI component to the ui package
+add-ui component:
+    @echo -e "[UI] Adding component {{component}} to @biashara/ui..."
+    cd packages/ui && pnpm dlx shadcn-ui@latest add {{component}} -y
 
 # Run linting
 lint:
-    npm run lint
+    pnpm run lint
 
 # Run type checking
 typecheck:
