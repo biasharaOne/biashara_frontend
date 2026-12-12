@@ -163,6 +163,12 @@ export function CheckoutModal() {
         }
       } else if (res.data?.id) {
         receiptPayload.id = res.data.id;
+        if (res.data.verification_signature) {
+          receiptPayload.verification_signature = res.data.verification_signature;
+        }
+        if (res.data.verification_url) {
+          receiptPayload.verification_url = res.data.verification_url;
+        }
       }
 
       clearCart();
