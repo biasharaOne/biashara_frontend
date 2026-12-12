@@ -7,10 +7,15 @@ set -o nounset
 
 echo "Starting Next.js development server..."
 
-# Check if root turbo binary or workspace node_modules exist; recover if missing
-if [ ! -f "node_modules/.bin/turbo" ] || [ ! -d "apps/merchant-portal/node_modules" ]; then
-    echo "[WARN] Workspace dependencies not found in container volumes. Installing..."
-    pnpm install --frozen-lockfile || pnpm install
+LOCK_HASH_FILE="node_modules/.pnpm-lock.sha256"
+CURRENT_LOCK_HASH="$(sha256sum pnpm-lock.yaml | awk '{print $1}')"
+STORED_LOCK_HASH="$(cat "$LOCK_HASH_FILE" 2>/dev/null || true)"
+
+# Check if root turbo binary, workspace node_modules, or lockfile hash changed; sync before starting dev servers
+if [ ! -f "node_modules/.bin/turbo" ] || [ ! -d "apps/merchant-portal/node_modules" ] || [ "$CURRENT_LOCK_HASH" != "$STORED_LOCK_HASH" ]; then
+    echo "[INFO] Syncing workspace dependencies in container..."
+    CI=true pnpm install --frozen-lockfile || CI=true pnpm install
+    echo "$CURRENT_LOCK_HASH" > "$LOCK_HASH_FILE"
 fi
 
 # Clear any stale Next.js dev caches/locks inside container volumes
