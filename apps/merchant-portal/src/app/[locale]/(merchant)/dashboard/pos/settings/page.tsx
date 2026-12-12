@@ -18,6 +18,7 @@ import {
 import { PosSettings } from '@/api/devices/devices';
 import { usePosSettings, useUpdatePosSettings } from '@/hooks/useDevices';
 import { useTenantSettings } from '@/hooks/useTenantSettings';
+import { QRCodeSVG } from 'qrcode.react';
 import { formatCurrencyAmount, getTenantBaseCurrency } from '@/lib/currency';
 
 export default function PosSettingsPage() {
@@ -294,6 +295,21 @@ export default function PosSettingsPage() {
             <p className="text-center text-[10px] text-muted-foreground">
               {form.receipt_footer || 'Merci pour votre visite !'}
             </p>
+
+            <div className="mt-2.5 flex flex-col items-center gap-1 border-t border-dashed pt-2.5 text-center">
+              <div className="rounded bg-white p-1">
+                <QRCodeSVG
+                  value="https://biashara.one/verify?type=receipt&id=SAMPLE"
+                  size={form.paper_size === '58mm' ? 72 : 84}
+                  level="M"
+                  bgColor="#ffffff"
+                  fgColor="#000000"
+                />
+              </div>
+              <p className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                Scan to verify receipt
+              </p>
+            </div>
           </div>
         </div>
       </div>
