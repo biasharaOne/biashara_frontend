@@ -108,6 +108,8 @@ export interface SalePayload {
   cash_tendered?: number;
   change_due?: number;
   offline_queued?: boolean;
+  verification_signature?: string;
+  verification_url?: string;
   notes?: string;
   created_at: string;
 }
