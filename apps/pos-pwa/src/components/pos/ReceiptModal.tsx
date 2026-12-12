@@ -6,6 +6,7 @@ import { useCashierAuthStore } from '@/store/useCashierAuthStore';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, Printer } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 
 export function ReceiptModal() {
   const { lastCompletedSale, setLastCompletedSale } = usePosStore();
@@ -27,6 +28,22 @@ export function ReceiptModal() {
 
   const paperClass =
     posSettings.paper_size === '58mm' ? 'max-w-[230px]' : 'max-w-[300px]';
+
+  const portalBaseUrl =
+    process.env.NEXT_PUBLIC_PORTAL_URL ||
+    (typeof window !== 'undefined'
+      ? `${window.location.protocol}//${window.location.hostname}:3001`
+      : 'http://localhost:3001');
+
+  const qrValue =
+    lastCompletedSale.verification_url ||
+    `${portalBaseUrl}/en/verify?type=receipt&id=${encodeURIComponent(lastCompletedSale.id)}${
+      lastCompletedSale.verification_signature
+        ? `&sig=${encodeURIComponent(lastCompletedSale.verification_signature)}`
+        : '&offline=1'
+    }`;
+
+  const qrSize = posSettings.paper_size === '58mm' ? 76 : 88;
 
   const handlePrint = () => {
     if (typeof window !== 'undefined') {
@@ -163,6 +180,26 @@ export function ReceiptModal() {
 
           <div className="mt-3 border-t border-dashed border-gray-300 pt-2 text-center text-[10px] text-gray-600">
             {posSettings.receipt_footer || 'Merci pour votre visite !'}
+          </div>
+
+          <div className="mt-2.5 flex flex-col items-center gap-1 border-t border-dashed border-gray-300 pt-2.5 text-center">
+            <div className="rounded bg-white p-1">
+              <QRCodeSVG
+                value={qrValue}
+                size={qrSize}
+                level="M"
+                bgColor="#ffffff"
+                fgColor="#000000"
+              />
+            </div>
+            <p className="text-[9px] uppercase tracking-wider text-gray-500">
+              Scan to verify receipt
+            </p>
+            <p className="text-[9px] text-gray-500">
+              {lastCompletedSale.verification_signature
+                ? `SIG: ${lastCompletedSale.verification_signature.slice(0, 12).toUpperCase()}`
+                : 'OFFLINE QUEUED'}
+            </p>
           </div>
         </div>
 
