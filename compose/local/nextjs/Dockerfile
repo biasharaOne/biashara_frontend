@@ -26,12 +26,12 @@ COPY . .
 # node:20-slim already has user 'node' with uid 1000, so we just use it
 RUN chown -R node:node /app
 
-# Expose port
-EXPOSE 3000
+# Expose ports (website, merchant-portal, admin-dashboard, pos-pwa)
+EXPOSE 3000 3001 3002 3003
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:3000/_next/static/development || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD curl -sf http://localhost:3000 || exit 1
 
 # Set entrypoint for development
 COPY --chown=node:node ./compose/local/nextjs/entrypoint /entrypoint
