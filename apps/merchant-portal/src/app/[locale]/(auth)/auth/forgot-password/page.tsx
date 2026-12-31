@@ -67,7 +67,7 @@ export default function ForgotPasswordPage() {
         </p>
       </div>
 
-      <Card className="border-0 shadow-xl bg-card dark:bg-white rounded-2xl overflow-hidden ring-1 ring-border/50">
+      <Card className="border-0 shadow-xl bg-card rounded-2xl overflow-hidden ring-1 ring-border/50">
         <CardContent className="p-8 lg:p-10">
           {isSuccess ? (
             <div className="text-center space-y-6">
@@ -104,7 +104,7 @@ export default function ForgotPasswordPage() {
                     id="email"
                     type="email"
                     placeholder="name@company.com"
-                    className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl text-sm font-base dark:placeholder:text-muted-foreground/90 placeholder:text-muted-foreground/40 px-4 shadow-sm"
+                    className="h-12 border-border bg-background rounded-xl text-sm font-base placeholder:text-muted-foreground/40 px-4 shadow-sm"
                     {...register('email')}
                   />
                   {errors.email && (
