@@ -86,6 +86,7 @@ export interface SalePayload {
   store_id: string;
   customer_id?: string | null;
   customer_name?: string;
+  cashier_name?: string;
   currency: string;
   items: {
     id: string; // UUIDv7
