@@ -6,6 +6,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useRouter } from '@/i18n/routing';
+import { useGoogleLogin } from '@react-oauth/google';
+import { useAuthStore } from '@/store/useAuthStore';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,6 +44,42 @@ export default function RegisterPage() {
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     mode: 'onChange',
+  });
+
+  const setAuth = useAuthStore((state) => state.setAuth);
+
+  const loginGoogle = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        await authService.initializeCsrf();
+        await authService.googleLogin(tokenResponse.access_token);
+        // After successful google signup/login, fetch the user and redirect to dashboard
+        const user = await authService.getUser();
+        setAuth({
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          phone_number: user.phone_number,
+          role: user.role,
+          is_superuser: user.is_superuser,
+          tenant: user.tenant,
+          is_onboarded: user.is_onboarded,
+          must_change_password: user.must_change_password,
+        });
+        
+        // Push directly to home, handleAuthRedirect is not strictly imported here but / redirects to default
+        router.push('/');
+      } catch (err: any) {
+        setError(err.response?.data?.message || "Google authentication failed.");
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    onError: () => {
+      setError("Google authentication failed.");
+    }
   });
 
   const onSubmit = async (data: RegisterFormValues) => {
@@ -107,7 +145,7 @@ export default function RegisterPage() {
                   id="name"
                   type="text"
                   placeholder="Jean Dupont"
-                  className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl text-sm font-base dark:placeholder:text-muted-foreground/90 placeholder:text-muted-foreground/40 px-4 shadow-sm"
+                  className="h-12 border-border bg-background rounded-xl text-sm font-base placeholder:text-muted-foreground/40 px-4 shadow-sm"
                   {...register('name')}
                 />
                 {errors.name && (
@@ -123,7 +161,7 @@ export default function RegisterPage() {
                   id="email_or_username"
                   type="text"
                   placeholder="name@company.com or username"
-                  className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl text-sm font-base dark:placeholder:text-muted-foreground/90 placeholder:text-muted-foreground/40 px-4 shadow-sm"
+                  className="h-12 border-border bg-background rounded-xl text-sm font-base placeholder:text-muted-foreground/40 px-4 shadow-sm"
                   {...register('email_or_username')}
                 />
                 {errors.email_or_username && (
@@ -141,7 +179,7 @@ export default function RegisterPage() {
                       id="password"
                       type={showPassword ? 'text' : 'password'}
                       placeholder="••••••••••••"
-                      className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
+                      className="h-12 border-border bg-background rounded-xl font-base text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
                       {...register('password')}
                     />
                     <button
@@ -171,7 +209,7 @@ export default function RegisterPage() {
                       id="confirmPassword"
                       type={showConfirmPassword ? 'text' : 'password'}
                       placeholder="••••••••••••"
-                      className="h-12 border-border bg-background dark:bg-white/10 dark:text-gray-900 dark:border-gray-200 rounded-xl font-base dark:placeholder:text-muted-foreground/90 text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
+                      className="h-12 border-border bg-background rounded-xl font-base text-sm placeholder:text-muted-foreground/40 px-4 shadow-sm pr-12"
                       {...register('confirmPassword')}
                     />
                     <button
@@ -205,6 +243,30 @@ export default function RegisterPage() {
                 ) : (
                   t('submit')
                 )}
+              </Button>
+
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-border" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-card px-2 text-muted-foreground">
+                    Or sign up with
+                  </span>
+                </div>
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full h-12 rounded-xl border-border bg-transparent hover:bg-gray-50 transition-all font-medium text-xs shadow-sm"
+                disabled={isLoading}
+                onClick={() => loginGoogle()}
+              >
+                <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+                  <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
+                </svg>
+                Google
               </Button>
 
               <div className="text-center pt-2">
