@@ -100,6 +100,54 @@
   --footer-text: hsl(0, 13%, 9%);
 }
 
+.dark {
+  /* Biashara Minimalist Theme - Dark */
+  --background: hsl(0, 10%, 7%); /* #141010 */
+  --foreground: hsl(30, 15%, 94%); /* #f2efec */
+
+  --card: hsl(0, 9%, 11%); /* #1e1919 */
+  --card-foreground: hsl(30, 15%, 94%);
+
+  --popover: hsl(0, 9%, 11%);
+  --popover-foreground: hsl(30, 15%, 94%);
+
+  --primary: hsl(152, 56%, 44%); /* #31b075 */
+  --primary-foreground: hsl(0, 0%, 100%);
+
+  --secondary: hsl(0, 8%, 16%);
+  --secondary-foreground: hsl(30, 15%, 94%);
+
+  --muted: hsl(0, 8%, 16%);
+  --muted-foreground: hsl(20, 8%, 64%);
+
+  --accent: hsl(0, 8%, 18%);
+  --accent-foreground: hsl(30, 15%, 94%);
+
+  --destructive: hsl(0, 72%, 52%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+
+  --border: hsl(0, 8%, 20%);
+  --input: hsl(0, 8%, 20%);
+  --ring: hsl(152, 56%, 44%);
+
+  --chart-1: hsl(12, 76%, 61%);
+  --chart-2: hsl(173, 58%, 45%);
+  --chart-3: hsl(197, 50%, 48%);
+  --chart-4: hsl(43, 74%, 66%);
+  --chart-5: hsl(27, 87%, 67%);
+
+  --sidebar: hsl(0, 9%, 10%);
+  --sidebar-foreground: hsl(30, 15%, 94%);
+  --sidebar-primary: hsl(152, 56%, 44%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(0, 8%, 16%);
+  --sidebar-accent-foreground: hsl(30, 15%, 94%);
+  --sidebar-border: hsl(0, 8%, 18%);
+  --sidebar-ring: hsl(152, 56%, 44%);
+
+  --footer-text: hsl(30, 15%, 90%);
+}
+
 
 @layer base {
   * {
