@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 
 const OFFLINE_QUEUE_KEY = 'biashara_pos_offline_sales_v1';
 
-export function CheckoutModal() {
+export function CheckoutModal({ onSaleCompleted }: { onSaleCompleted?: () => void }) {
   const {
     cart,
     selectedCustomer,
@@ -110,6 +110,7 @@ export function CheckoutModal() {
       store_id: storeId,
       customer_id: selectedCustomer?.id || null,
       customer_name: selectedCustomer?.name || 'Walk-in',
+      cashier_name: user?.full_name || user?.name || user?.username || undefined,
       currency,
       items: cart.map((item) => ({
         id: generateUuid7(),
@@ -163,6 +164,9 @@ export function CheckoutModal() {
         }
       } else if (res.data?.id) {
         receiptPayload.id = res.data.id;
+        if (res.data.cashier_name) {
+          receiptPayload.cashier_name = res.data.cashier_name;
+        }
         if (res.data.verification_signature) {
           receiptPayload.verification_signature = res.data.verification_signature;
         }
@@ -174,6 +178,7 @@ export function CheckoutModal() {
       clearCart();
       setCheckoutOpen(false);
       setLastCompletedSale(receiptPayload);
+      onSaleCompleted?.();
       if (!receiptPayload.offline_queued) {
         loadCatalog();
       }
@@ -186,7 +191,7 @@ export function CheckoutModal() {
 
   return (
     <Dialog open={isCheckoutOpen} onOpenChange={(open) => !open && setCheckoutOpen(false)}>
-      <DialogContent className="max-w-lg rounded-lg border bg-card p-6">
+      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border bg-card p-4 sm:max-w-lg sm:p-6">
         <DialogHeader className="border-b pb-3">
           <DialogTitle className="text-base font-semibold">Complete Payment</DialogTitle>
           <div className="mt-1 flex items-baseline justify-between">
@@ -253,7 +258,7 @@ export function CheckoutModal() {
         {/* Cash / Credit Tendered Keypad */}
         {paymentMethod === 'CASH' || paymentMethod === 'CREDIT' ? (
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col items-stretch justify-between gap-2 sm:flex-row sm:items-center sm:gap-3">
               <label className="text-xs font-medium text-muted-foreground">
                 {isCreditMode ? 'Upfront Deposit (Optional)' : 'Cash Tendered'}
               </label>
@@ -262,7 +267,7 @@ export function CheckoutModal() {
                 inputMode="decimal"
                 value={cashTendered}
                 onChange={(e) => setCashTendered(e.target.value.replace(/[^0-9.]/g, ''))}
-                className="h-9 w-40 text-right font-mono text-sm font-semibold tabular-nums"
+                className="h-10 w-full text-right font-mono text-sm font-semibold tabular-nums sm:h-9 sm:w-40"
               />
             </div>
 
@@ -295,7 +300,7 @@ export function CheckoutModal() {
                     key={key}
                     type="button"
                     onClick={() => handleKeypadPress(key)}
-                    className="flex h-10 items-center justify-center rounded border bg-background text-sm font-medium hover:bg-muted/50"
+                    className="flex h-11 items-center justify-center rounded border bg-background text-sm font-medium hover:bg-muted/50 sm:h-10"
                   >
                     {key === 'BACKSPACE' ? <Delete className="h-4 w-4" /> : key}
                   </button>
@@ -330,16 +335,17 @@ export function CheckoutModal() {
           </div>
         )}
 
-        <div className="flex justify-end gap-2 border-t pt-3">
+        <div className="flex flex-col-reverse gap-2 border-t pt-3 sm:flex-row sm:justify-end">
           <Button
             type="button"
             variant="outline"
+            className="w-full sm:w-auto"
             onClick={() => setCheckoutOpen(false)}
             disabled={isSubmitting}
           >
             Cancel
           </Button>
-          <Button type="button" onClick={handleConfirmSale} disabled={!canConfirm}>
+          <Button type="button" className="w-full sm:w-auto" onClick={handleConfirmSale} disabled={!canConfirm}>
             {isSubmitting ? 'Processing...' : 'Confirm & Print Receipt'}
           </Button>
         </div>
