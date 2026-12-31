@@ -1,216 +1,204 @@
 'use client';
 
 import * as React from 'react';
-import { 
-  LayoutDashboard, 
-  Store, 
-  Users, 
-  CreditCard, 
-  Receipt, 
-  Activity, 
-  ShieldCheck,
-  Settings
+import {
+  Activity,
+  BarChart3,
+  ChevronRight,
+  CreditCard,
+  LayoutDashboard,
+  Store,
+  type LucideIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/i18n/routing';
-import { cn } from '@/lib/utils';
-import { useSystemHealth } from '@/hooks/useSystemHealth';
-import { useAuditLogs } from '@/hooks/useAuditLogs';
-import { useTenants } from '@/hooks/useTenants';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarGroupContent,
   SidebarMenu,
-  SidebarMenuItem,
   SidebarMenuButton,
-  SidebarMenuBadge
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
+import { Link, usePathname } from '@/i18n/routing';
+import { useAuditLogs } from '@/hooks/useAuditLogs';
+import { useSystemHealth } from '@/hooks/useSystemHealth';
+import { useTenants } from '@/hooks/useTenants';
+
+interface NavItem {
+  label: string;
+  href: string;
+  badge?: string;
+  badgeTone?: 'danger' | 'success';
+}
+
+interface NavSection {
+  label: string;
+  icon: LucideIcon;
+  items: NavItem[];
+}
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function NavGroups() {
   const t = useTranslations('SystemAdminSidebar');
   const pathname = usePathname();
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = React.useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
   const { data: healthData } = useSystemHealth({ enabled: isMounted });
-  
-  // Fetch latest critical logs to determine badge status
   const { data: logData } = useAuditLogs({ page: 1 }, { enabled: isMounted });
-
-  // Fetch tenant count for dynamic badge
   const { data: tenantData } = useTenants({ page: 1 }, { enabled: isMounted });
 
-  const isHealthy = healthData?.status === 'healthy';
-  const healthBadge = isMounted && healthData ? {
-    text: isHealthy ? 'OK' : 'DEG',
-    variant: (isHealthy ? 'default' : 'destructive') as 'default' | 'destructive' | 'secondary'
-  } : undefined;
+  const criticalCount =
+    isMounted && logData
+      ? logData.results.filter((log) => log.severity === 'CRITICAL').length
+      : 0;
+  const warningCount =
+    isMounted && logData
+      ? logData.results.filter((log) => log.severity === 'WARNING').length
+      : 0;
 
-  const tenantsBadge = isMounted && tenantData?.count ? {
-    text: tenantData.count.toString(),
-    variant: 'secondary' as const
-  } : undefined;
-
-  // Determine Log Badge based on severity of latest records
-  const criticalCount = isMounted ? logData?.results.filter(l => l.severity === 'CRITICAL').length || 0 : 0;
-  const warningCount = isMounted ? logData?.results.filter(l => l.severity === 'WARNING').length || 0 : 0;
-
-  const logsBadge = criticalCount > 0 
-    ? { text: 'CRIT', variant: 'destructive' as const }
-    : warningCount > 0
-    ? { text: 'WARN', variant: 'secondary' as const }
-    : undefined;
-
-  const isItemActive = (itemUrl: string) => {
-    if (itemUrl === '/system-admin' && pathname === '/system-admin') {
-      return true;
-    }
-    return pathname.startsWith(itemUrl) && itemUrl !== '/system-admin';
-  };
-
-  interface NavItem {
-    title: string;
-    icon: any;
-    url: string;
-    badge?: {
-      text: string;
-      variant: 'default' | 'destructive' | 'secondary';
-    };
-  }
-
-  interface NavGroup {
-    label: string;
-    items: NavItem[];
-  }
-
-  const groups: NavGroup[] = [
-    {
-      label: t('dashboard'),
-      items: [
-        {
-          title: t('overview'),
-          icon: LayoutDashboard,
-          url: '/system-admin',
-        },
-      ],
-    },
+  const sections: NavSection[] = [
     {
       label: t('operations'),
+      icon: Store,
       items: [
         {
-          title: t('tenants'),
-          icon: Store,
-          url: '/system-admin/tenants',
-          badge: tenantsBadge,
+          label: t('tenants'),
+          href: '/system-admin/tenants',
+          badge: isMounted && tenantData?.count ? String(tenantData.count) : undefined,
         },
-        {
-          title: t('users'),
-          icon: Users,
-          url: '/system-admin/users',
-        },
+        { label: t('users'), href: '/system-admin/users' },
       ],
     },
     {
       label: t('financials'),
+      icon: CreditCard,
       items: [
-        {
-          title: t('plans'),
-          icon: CreditCard,
-          url: '/system-admin/billing/plans',
-        },
-        {
-          title: t('subscriptions'),
-          icon: Receipt,
-          url: '/system-admin/billing/subscriptions',
-          badge: { text: 'New', variant: 'secondary' as const },
-        },
+        { label: t('plans'), href: '/system-admin/billing/plans' },
+        { label: t('subscriptions'), href: '/system-admin/billing/subscriptions' },
       ],
     },
     {
       label: t('system'),
+      icon: Activity,
       items: [
         {
-          title: t('health'),
-          icon: Activity,
-          url: '/system-admin/system/health',
-          badge: healthBadge,
+          label: t('health'),
+          href: '/system-admin/system/health',
+          badge: healthData ? (healthData.status === 'healthy' ? 'OK' : 'DEG') : undefined,
+          badgeTone: healthData?.status === 'healthy' ? 'success' : 'danger',
         },
         {
-          title: t('logs'),
-          icon: ShieldCheck,
-          url: '/system-admin/system/logs',
-          badge: logsBadge,
+          label: t('logs'),
+          href: '/system-admin/system/logs',
+          badge:
+            criticalCount > 0 ? 'CRIT' : warningCount > 0 ? 'WARN' : undefined,
+          badgeTone: criticalCount > 0 ? 'danger' : undefined,
         },
-      ],
-    },
-    {
-      label: 'Governance',
-      items: [
-        {
-          title: 'Platform Settings',
-          icon: Settings,
-          url: '/system-admin/settings',
-        },
+        { label: 'Platform settings', href: '/system-admin/settings' },
       ],
     },
   ];
 
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <>
-      {groups.map((group) => (
-        <SidebarGroup key={group.label} className="px-2 py-1">
-          <SidebarGroupLabel className="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-sidebar-foreground/40 mb-2">
-            {group.label}
-          </SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {group.items.map((item) => {
-                const active = isItemActive(item.url);
-                return (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      render={<Link href={item.url} />}
-                      tooltip={item.title}
-                      isActive={active}
-                      className={cn(
-                        "h-11 px-4 rounded-xl transition-all duration-300 text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/50",
-                        active && "bg-sidebar-accent text-sidebar-foreground font-semibold shadow-sm border border-sidebar-border/30"
-                      )}
-                    >
-                      <item.icon 
-                        className={cn(
-                          "size-5 transition-transform duration-300 text-sidebar-foreground/60", 
-                          active && "scale-110 text-sidebar-foreground"
-                        )} 
-                      />
-                      <span className="font-medium">{item.title}</span>
-                      {item.badge && (
-                        <SidebarMenuBadge 
-                          className={cn(
-                            "text-[10px] font-bold px-2 py-0.5 rounded-full select-none border",
-                            item.badge.variant === 'destructive' 
-                              ? "bg-red-500/10 text-red-500 border-red-500/20" 
-                              : "bg-sidebar-accent text-sidebar-accent-foreground border-sidebar-border/50"
-                          )}
+    <SidebarGroup className="p-0">
+      <SidebarGroupLabel className="mb-1 px-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70 group-data-[collapsible=icon]:hidden">
+        Platform
+      </SidebarGroupLabel>
+      <SidebarMenu className="gap-0.5">
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            render={<Link href="/system-admin" />}
+            isActive={pathname === '/system-admin'}
+            className="h-8 rounded-md px-2 text-xs font-medium"
+            tooltip={t('overview')}
+          >
+            <LayoutDashboard className="size-4" />
+            <span>{t('overview')}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            render={<Link href="/system-admin/analytics" />}
+            isActive={isActive('/system-admin/analytics')}
+            className="h-8 rounded-md px-2 text-xs font-medium"
+            tooltip="Analytics"
+          >
+            <BarChart3 className="size-4" />
+            <span>Analytics</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+
+        {sections.map((section) => {
+          const sectionActive = section.items.some((item) => isActive(item.href));
+          const Icon = section.icon;
+
+          return (
+            <Collapsible
+              key={section.label}
+              defaultOpen={sectionActive}
+              className="group/collapsible"
+            >
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton
+                    isActive={sectionActive}
+                    className="h-8 rounded-md px-2 text-xs font-medium"
+                    tooltip={section.label}
+                  >
+                    <Icon className="size-4" />
+                    <span className="truncate">{section.label}</span>
+                    <ChevronRight className="ml-auto size-3.5 text-muted-foreground transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
+                  <SidebarMenuSub className="my-0.5 ml-3.5 border-l border-sidebar-border/60 pl-2">
+                    {section.items.map((item) => (
+                      <SidebarMenuSubItem key={item.href}>
+                        <SidebarMenuSubButton
+                          asChild
+                          isActive={isActive(item.href)}
+                          className="h-7 rounded-md text-xs"
                         >
-                          {item.badge.text}
-                        </SidebarMenuBadge>
-                      )}
-
-
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      ))}
-    </>
+                          <Link href={item.href} className="flex items-center gap-2">
+                            <span className="truncate">{item.label}</span>
+                            {item.badge && (
+                              <span
+                                className={
+                                  item.badgeTone === 'danger'
+                                    ? 'ml-auto text-[9px] text-destructive'
+                                    : item.badgeTone === 'success'
+                                      ? 'ml-auto text-[9px] text-emerald-700 dark:text-emerald-400'
+                                      : 'ml-auto text-[9px] text-muted-foreground'
+                                }
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          );
+        })}
+      </SidebarMenu>
+    </SidebarGroup>
   );
 }
