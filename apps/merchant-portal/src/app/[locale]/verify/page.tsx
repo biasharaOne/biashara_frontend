@@ -63,9 +63,15 @@ export default function VerifyDocumentPage() {
         const res = await fetch(`${apiBase}/invoices/verifications/?${params.toString()}`, {
           cache: 'no-store',
         });
-        const data = (await res.json()) as VerificationResponse;
+        const json = (await res.json()) as
+          | VerificationResponse
+          | { data?: VerificationResponse };
+        const payload =
+          json && typeof json === 'object' && 'data' in json && json.data
+            ? json.data
+            : (json as VerificationResponse);
         if (active) {
-          setResult(data);
+          setResult(payload);
         }
       } catch {
         if (active) {
