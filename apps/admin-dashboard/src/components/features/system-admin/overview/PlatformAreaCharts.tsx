@@ -1,7 +1,15 @@
 'use client';
 
 import * as React from 'react';
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import {
   Card,
   CardContent,
@@ -24,6 +32,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/shared/chart';
+import { cn } from '@/lib/utils';
 import type { PlatformAnalyticsResponse } from '@/hooks/usePlatformAnalytics';
 
 interface PlatformAreaChartsProps {
@@ -33,7 +42,7 @@ interface PlatformAreaChartsProps {
   currency: string;
 }
 
-const revenueChartConfig: ChartConfig = {
+const barChartConfig: ChartConfig = {
   platform_gmv: {
     label: 'Platform GMV',
     color: 'hsl(221, 83%, 53%)',
@@ -44,7 +53,7 @@ const revenueChartConfig: ChartConfig = {
   },
 };
 
-const activityChartConfig: ChartConfig = {
+const stepAreaChartConfig: ChartConfig = {
   orders_count: {
     label: 'Paid Orders',
     color: 'hsl(262, 83%, 58%)',
@@ -61,6 +70,10 @@ export function PlatformAreaCharts({
   onDaysChange,
   currency,
 }: PlatformAreaChartsProps) {
+  const [activeMetric, setActiveMetric] = React.useState<
+    'platform_gmv' | 'subscription_revenue'
+  >('platform_gmv');
+
   const series = analytics?.series ?? [];
 
   const formatCurrency = React.useCallback(
@@ -73,51 +86,60 @@ export function PlatformAreaCharts({
     [currency],
   );
 
-  const windowGmv = series.reduce((sum, item) => sum + item.platform_gmv, 0);
-  const windowSubs = series.reduce((sum, item) => sum + item.subscription_revenue, 0);
-  const windowOrders = series.reduce((sum, item) => sum + item.orders_count, 0);
-  const windowTenants = series.reduce((sum, item) => sum + item.new_tenants, 0);
+  const totals = React.useMemo(
+    () => ({
+      platform_gmv: series.reduce((sum, item) => sum + item.platform_gmv, 0),
+      subscription_revenue: series.reduce(
+        (sum, item) => sum + item.subscription_revenue,
+        0,
+      ),
+      orders_count: series.reduce((sum, item) => sum + item.orders_count, 0),
+      new_tenants: series.reduce((sum, item) => sum + item.new_tenants, 0),
+    }),
+    [series],
+  );
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Primary Interactive Gradient Area Chart: Revenue & GMV */}
-      <Card className="rounded-xl lg:col-span-7">
-        <CardHeader className="flex flex-col gap-3 border-b border-border/60 pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
+      {/* Bar Chart - Interactive */}
+      <Card className="overflow-hidden rounded-xl py-0 lg:col-span-7">
+        <CardHeader className="flex flex-col items-stretch border-b border-border/60 p-0! sm:flex-row">
+          <div className="flex flex-1 flex-col justify-center gap-1 px-6 py-4">
             <CardTitle className="text-sm font-semibold">
-              Revenue &amp; Platform GMV
+              Revenue &amp; GMV — Interactive
             </CardTitle>
             <CardDescription className="text-xs">
-              GMV {formatCurrency(windowGmv)} · Subscriptions {formatCurrency(windowSubs)} ({days}d)
+              Daily totals across the last {days} days
             </CardDescription>
           </div>
-          <Select
-            value={String(days)}
-            onValueChange={(val) => onDaysChange(Number(val))}
-          >
-            <SelectTrigger className="h-8 w-[125px] text-xs" aria-label="Select time range">
-              <SelectValue placeholder="Last 30 days" />
-            </SelectTrigger>
-            <SelectContent align="end">
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="90">Last 90 days</SelectItem>
-            </SelectContent>
-          </Select>
+          <div className="flex">
+            {(['platform_gmv', 'subscription_revenue'] as const).map((key) => {
+              const isSelected = activeMetric === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  data-active={isSelected}
+                  onClick={() => setActiveMetric(key)}
+                  className={cn(
+                    'flex flex-1 flex-col justify-center gap-1 border-t border-border/60 px-5 py-3 text-left transition-colors sm:border-l sm:border-t-0 sm:px-6 sm:py-4',
+                    isSelected ? 'bg-muted/50' : 'hover:bg-muted/20',
+                  )}
+                >
+                  <span className="text-[11px] text-muted-foreground">
+                    {barChartConfig[key].label}
+                  </span>
+                  <span className="text-base font-bold leading-none tabular-nums text-foreground sm:text-lg">
+                    {formatCurrency(totals[key])}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </CardHeader>
-        <CardContent className="pt-5">
-          <ChartContainer config={revenueChartConfig} className="h-[260px] w-full">
-            <AreaChart data={series} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-              <defs>
-                <linearGradient id="fillPlatformGmv" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-platform_gmv)" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="var(--color-platform_gmv)" stopOpacity={0.02} />
-                </linearGradient>
-                <linearGradient id="fillSubscriptionRev" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-subscription_revenue)" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="var(--color-subscription_revenue)" stopOpacity={0.02} />
-                </linearGradient>
-              </defs>
+        <CardContent className="px-4 py-5 sm:px-6">
+          <ChartContainer config={barChartConfig} className="h-[250px] w-full">
+            <BarChart data={series} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" />
               <XAxis
                 dataKey="label"
@@ -129,13 +151,13 @@ export function PlatformAreaCharts({
               <YAxis
                 tickLine={false}
                 axisLine={false}
-                width={52}
+                width={48}
                 tickFormatter={(v) =>
                   Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : String(v)
                 }
               />
               <ChartTooltip
-                cursor={false}
+                cursor={{ fill: 'hsl(var(--muted) / 0.35)' }}
                 content={
                   <ChartTooltipContent
                     indicator="dot"
@@ -143,47 +165,50 @@ export function PlatformAreaCharts({
                   />
                 }
               />
-              <Area
-                dataKey="platform_gmv"
-                type="monotone"
-                fill="url(#fillPlatformGmv)"
-                stroke="var(--color-platform_gmv)"
-                strokeWidth={2}
+              <Bar
+                dataKey={activeMetric}
+                fill={`var(--color-${activeMetric})`}
+                radius={[4, 4, 0, 0]}
               />
-              <Area
-                dataKey="subscription_revenue"
-                type="monotone"
-                fill="url(#fillSubscriptionRev)"
-                stroke="var(--color-subscription_revenue)"
-                strokeWidth={2}
-              />
-              <ChartLegend content={<ChartLegendContent />} />
-            </AreaChart>
+            </BarChart>
           </ChartContainer>
         </CardContent>
       </Card>
 
-      {/* Secondary Gradient Area Chart: Orders & Merchant Onboarding */}
+      {/* Area Chart - Step */}
       <Card className="rounded-xl lg:col-span-5">
-        <CardHeader className="border-b border-border/60 pb-4">
+        <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/60 pb-4">
           <div className="space-y-1">
             <CardTitle className="text-sm font-semibold">
-              Orders &amp; Merchant Onboarding
+              Orders &amp; Onboarding — Step
             </CardTitle>
             <CardDescription className="text-xs">
-              {windowOrders.toLocaleString()} paid orders · {windowTenants} new merchants ({days}d)
+              {totals.orders_count.toLocaleString()} orders · {totals.new_tenants} merchants
             </CardDescription>
           </div>
+          <Select
+            value={String(days)}
+            onValueChange={(val) => onDaysChange(Number(val))}
+          >
+            <SelectTrigger className="h-8 w-[115px] text-xs" aria-label="Select time range">
+              <SelectValue placeholder="Last 30 days" />
+            </SelectTrigger>
+            <SelectContent align="end">
+              <SelectItem value="7">Last 7 days</SelectItem>
+              <SelectItem value="30">Last 30 days</SelectItem>
+              <SelectItem value="90">Last 90 days</SelectItem>
+            </SelectContent>
+          </Select>
         </CardHeader>
         <CardContent className="pt-5">
-          <ChartContainer config={activityChartConfig} className="h-[260px] w-full">
+          <ChartContainer config={stepAreaChartConfig} className="h-[250px] w-full">
             <AreaChart data={series} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
               <defs>
-                <linearGradient id="fillOrdersCount" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="fillStepOrders" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="var(--color-orders_count)" stopOpacity={0.35} />
                   <stop offset="95%" stopColor="var(--color-orders_count)" stopOpacity={0.02} />
                 </linearGradient>
-                <linearGradient id="fillNewTenants" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="fillStepTenants" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="var(--color-new_tenants)" stopOpacity={0.35} />
                   <stop offset="95%" stopColor="var(--color-new_tenants)" stopOpacity={0.02} />
                 </linearGradient>
@@ -196,22 +221,22 @@ export function PlatformAreaCharts({
                 tickMargin={8}
                 minTickGap={24}
               />
-              <YAxis tickLine={false} axisLine={false} width={36} allowDecimals={false} />
+              <YAxis tickLine={false} axisLine={false} width={34} allowDecimals={false} />
               <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent indicator="dot" />}
               />
               <Area
                 dataKey="orders_count"
-                type="monotone"
-                fill="url(#fillOrdersCount)"
+                type="step"
+                fill="url(#fillStepOrders)"
                 stroke="var(--color-orders_count)"
                 strokeWidth={2}
               />
               <Area
                 dataKey="new_tenants"
-                type="monotone"
-                fill="url(#fillNewTenants)"
+                type="step"
+                fill="url(#fillStepTenants)"
                 stroke="var(--color-new_tenants)"
                 strokeWidth={2}
               />
