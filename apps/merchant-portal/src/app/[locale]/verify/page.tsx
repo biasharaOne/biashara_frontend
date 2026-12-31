@@ -14,6 +14,7 @@ interface VerificationResponse {
     reference?: string;
     tenant_name?: string;
     customer_name?: string;
+    cashier_name?: string;
     total_amount?: string;
     paid_amount?: string;
     currency?: string;
@@ -149,6 +150,12 @@ export default function VerifyDocumentPage() {
                   <div className="flex justify-between gap-2">
                     <dt className="text-muted-foreground">Customer</dt>
                     <dd className="font-medium">{result.document.customer_name}</dd>
+                  </div>
+                ) : null}
+                {result.document.cashier_name ? (
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-muted-foreground">Sold By</dt>
+                    <dd className="font-medium">{result.document.cashier_name}</dd>
                   </div>
                 ) : null}
                 {result.document.total_amount ? (
