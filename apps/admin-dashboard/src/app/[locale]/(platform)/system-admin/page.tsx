@@ -1,27 +1,24 @@
 'use client';
 
 import * as React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import {
   Activity,
-  Zap,
-  Users,
-  ShieldAlert,
-  TrendingUp,
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  Database,
   LayoutDashboard,
   RefreshCcw,
-  ArrowUpCircle,
-  Clock,
-  ArrowRight,
-  Database,
   Settings,
-  ChevronRight,
-  Store,
+  ShieldAlert,
+  Sparkles,
+  Zap,
 } from 'lucide-react';
 import {
   useSubscriptionStats,
   usePlatformPulse,
+  useUpgradeRequests,
   type PulseEvent,
 } from '@/hooks/useSubscriptions';
 import { useTenants } from '@/hooks/useTenants';
@@ -29,13 +26,16 @@ import { usePlatformAnalytics } from '@/hooks/usePlatformAnalytics';
 import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
 import { Card, CardContent } from '@/components/ui/card';
 import { PageHeader } from '@/components/shared/PageHeader';
-import { MetricCard } from '@/components/shared/MetricCard';
+import {
+  OverviewKpiCards,
+  type OverviewKpiItem,
+} from '@/components/features/system-admin/overview/OverviewKpiCards';
 import { PlatformAreaCharts } from '@/components/features/system-admin/overview/PlatformAreaCharts';
+import { PlatformOverviewTable } from '@/components/features/system-admin/overview/PlatformOverviewTable';
 import { getNotificationHref } from '@/components/features/system-admin/navbar/NavNotifications';
 
 export default function SystemAdminDashboardPage() {
@@ -47,12 +47,14 @@ export default function SystemAdminDashboardPage() {
   const { data: pulseEvents, isLoading: pulseLoading, refetch: refetchPulse } = usePlatformPulse();
   const { data: tenantsData, isLoading: tenantsLoading, refetch: refetchTenants } = useTenants({ page: 1 });
   const { data: analytics, isLoading: analyticsLoading, refetch: refetchAnalytics } = usePlatformAnalytics(days);
+  const { data: upgradeData } = useUpgradeRequests({ page: 1 });
 
+  const currency = stats?.revenue_currency || 'USD';
   const currencyFormatter = new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: stats?.revenue_currency || 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
 
   const pulseArray = pulseEvents?.pulse_events ?? [];
@@ -71,9 +73,9 @@ export default function SystemAdminDashboardPage() {
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-9 w-28" />
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-24 rounded-xl" />
+            <Skeleton key={i} className="h-36 rounded-xl" />
           ))}
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -84,38 +86,44 @@ export default function SystemAdminDashboardPage() {
     );
   }
 
-  const kpis = [
+  const revDelta = stats?.revenue_delta_percent ?? 0;
+  const totalTenants = analytics?.summary?.total_tenants ?? tenantsData?.count ?? 0;
+  const activeTenants = analytics?.summary?.active_tenants ?? 0;
+  const healthScore = stats?.platform_health_score ?? 0;
+  const growthCount = stats?.tenant_growth_count ?? 0;
+
+  const kpiItems: OverviewKpiItem[] = [
     {
       label: 'Monthly Revenue',
       value: currencyFormatter.format(stats?.monthly_recurring_revenue || 0),
-      trend: stats?.revenue_delta_percent || 0,
-      icon: TrendingUp,
-      color: 'text-blue-600 dark:text-blue-400',
-      bg: 'bg-blue-50 dark:bg-blue-950/30',
+      deltaLabel: `${revDelta >= 0 ? '+' : ''}${revDelta.toFixed(1)}%`,
+      isPositive: revDelta >= 0,
+      headline: revDelta >= 0 ? 'Trending up this month' : 'Revenue dipped this period',
+      subtitle: 'Recurring subscription billing',
     },
     {
       label: ts('total'),
-      value: analytics?.summary?.total_tenants ?? tenantsData?.count ?? 0,
-      trend: stats?.tenant_growth_count || 0,
-      icon: Users,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-indigo-50 dark:bg-indigo-950/30',
+      value: totalTenants.toLocaleString(),
+      deltaLabel: `+${growthCount}`,
+      isPositive: growthCount >= 0,
+      headline: `${activeTenants} active organizations`,
+      subtitle: 'Registered merchant workspaces',
     },
     {
       label: 'Platform Health',
-      value: `${stats?.platform_health_score || 0}%`,
-      trend: (stats?.platform_health_score || 0) > 90 ? 0.5 : -1.2,
-      icon: Activity,
-      color: 'text-emerald-600 dark:text-emerald-400',
-      bg: 'bg-emerald-50 dark:bg-emerald-950/30',
+      value: `${healthScore}%`,
+      deltaLabel: healthScore >= 90 ? '+0.5%' : '-1.2%',
+      isPositive: healthScore >= 90,
+      headline: healthScore >= 90 ? 'Strong system reliability' : 'Degraded nodes detected',
+      subtitle: 'API & sync uptime score',
     },
     {
       label: 'Platform GMV',
       value: currencyFormatter.format(analytics?.summary?.total_gmv || 0),
-      trend: 12.5,
-      icon: Zap,
-      color: 'text-amber-600 dark:text-amber-400',
-      bg: 'bg-amber-50 dark:bg-amber-950/30',
+      deltaLabel: `${analytics?.summary?.paid_orders_count ?? 0} orders`,
+      isPositive: true,
+      headline: 'Processed merchant sales',
+      subtitle: 'Cumulative paid POS & order volume',
     },
   ];
 
@@ -124,16 +132,16 @@ export default function SystemAdminDashboardPage() {
       <PageHeader
         icon={LayoutDashboard}
         title={t('overview')}
-        description="System-wide analytics, revenue telemetry, and administrative oversight."
+        description="Platform-wide telemetry, revenue charts, and merchant operations."
         actions={
           <>
             <Button variant="outline" size="sm" onClick={handleRefresh} className="gap-2">
-              <RefreshCcw className="size-4" />
+              <RefreshCcw className="size-3.5" />
               Refresh
             </Button>
             <Link href="/system-admin/settings">
               <Button variant="default" size="sm" className="gap-2">
-                <Settings className="size-4" />
+                <Settings className="size-3.5" />
                 System Control
               </Button>
             </Link>
@@ -141,251 +149,145 @@ export default function SystemAdminDashboardPage() {
         }
       />
 
-      {/* KPI Stats */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {kpis.map((kpi, i) => (
-          <MetricCard
-            key={kpi.label}
-            icon={kpi.icon}
-            label={kpi.label}
-            value={kpi.value}
-            trend={kpi.trend}
-            color={kpi.color}
-            bg={kpi.bg}
-            index={i}
-          />
-        ))}
-      </div>
+      {/* 4 Reference-Style KPI Cards */}
+      <OverviewKpiCards items={kpiItems} />
 
-      {/* Interactive shadcn Area Charts */}
+      {/* Interactive Bar Chart + Step Area Chart */}
       <PlatformAreaCharts
         analytics={analytics}
         days={days}
         onDaysChange={setDays}
-        currency={stats?.revenue_currency || 'USD'}
+        currency={currency}
       />
 
-      {/* Status Narrative */}
+      {/* Reworked Minimalist Intelligence Strip -> /system-admin/analytics */}
       {stats?.status_narrative && (
-        <div className="rounded-xl border bg-card p-5">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                <Zap className="size-4 text-primary" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <Badge variant="secondary" className="text-[10px] font-bold uppercase tracking-wider">
-                    Intelligence
-                  </Badge>
-                  <span className="text-xs text-muted-foreground">Latest Platform Analysis</span>
-                </div>
-                <p className="max-w-2xl text-sm font-medium leading-relaxed text-foreground">
-                  {stats.status_narrative}
-                </p>
-              </div>
-            </div>
-            <Link href="/system-admin/system/health">
-              <Button variant="outline" size="sm" className="shrink-0 gap-2">
-                Detail Analytics <ArrowRight className="size-3.5" />
-              </Button>
-            </Link>
+        <div className="flex flex-col justify-between gap-3 rounded-xl border border-border/80 bg-card px-5 py-3.5 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3 min-w-0">
+            <Sparkles className="size-4 shrink-0 text-muted-foreground" />
+            <p className="truncate text-xs text-muted-foreground sm:text-sm">
+              <span className="font-medium text-foreground">Platform Intelligence: </span>
+              {stats.status_narrative}
+            </p>
           </div>
+          <Link href="/system-admin/analytics" className="shrink-0">
+            <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs">
+              Detail Analytics
+              <ArrowRight className="size-3.5" />
+            </Button>
+          </Link>
         </div>
       )}
 
+      {/* Reworked Platform Pulse + Plan Segmentation */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Action Stream / Pulse */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="space-y-3 lg:col-span-8">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Zap className="size-4 text-primary" />
-              Platform Pulse
-            </h2>
-            <Link href="/system-admin/system/logs">
-              <Button variant="ghost" size="sm" className="gap-1 text-xs text-muted-foreground">
-                View History <ChevronRight className="size-3.5" />
-              </Button>
+            <h2 className="text-sm font-semibold text-foreground">Platform Pulse</h2>
+            <Link
+              href="/system-admin/system/logs"
+              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+            >
+              View audit logs <ArrowUpRight className="size-3.5" />
             </Link>
           </div>
 
-          <Card className="overflow-hidden rounded-xl">
+          <Card className="overflow-hidden rounded-xl border-border/80">
             <CardContent className="p-0">
-              <div className="divide-y divide-border">
-                <AnimatePresence mode="popLayout">
-                  {pulseArray.length === 0 ? (
-                    <div className="space-y-3 py-16 text-center">
-                      <div className="mx-auto flex size-12 items-center justify-center rounded-xl border border-dashed border-border bg-muted/30">
-                        <Clock className="size-5 text-muted-foreground/50" />
-                      </div>
-                      <p className="text-sm text-muted-foreground">Ecosystem in Equilibrium</p>
-                    </div>
-                  ) : (
-                    pulseArray.map((event: PulseEvent) => {
-                      const targetHref = getNotificationHref(event.event_type);
-                      return (
-                        <motion.div
-                          key={event.id}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-muted/30"
-                        >
-                          <div className="flex items-center gap-4">
-                            <div
-                              className={cn(
-                                'flex size-9 shrink-0 items-center justify-center rounded-lg',
-                                event.priority === 'P0'
-                                  ? 'bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400'
-                                  : event.priority === 'P1'
-                                    ? 'bg-orange-50 text-orange-600 dark:bg-orange-950/30 dark:text-orange-400'
-                                    : 'bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400',
-                              )}
-                            >
-                              {event.event_type === 'UPGRADE' && <ArrowUpCircle className="size-4" />}
-                              {event.event_type === 'ALERT' && <ShieldAlert className="size-4" />}
-                              {event.event_type === 'REVENUE' && <Zap className="size-4" />}
-                              {event.event_type === 'TENANT' && <Activity className="size-4" />}
-                            </div>
-                            <div className="space-y-0.5">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                                  {event.source}
-                                </span>
-                                <span className="size-1 rounded-full bg-border" />
-                                <span className="text-[10px] text-muted-foreground">
-                                  {format(new Date(event.timestamp), 'HH:mm')}
-                                </span>
-                              </div>
-                              <p className="text-sm font-medium text-foreground transition-colors group-hover:text-primary">
-                                {event.message}
-                              </p>
-                            </div>
+              {pulseArray.length === 0 ? (
+                <div className="flex flex-col items-center gap-2 py-12 text-center">
+                  <Clock className="size-5 text-muted-foreground/50" />
+                  <p className="text-xs text-muted-foreground">No recent platform events</p>
+                </div>
+              ) : (
+                <div className="divide-y divide-border/60">
+                  {pulseArray.slice(0, 6).map((event: PulseEvent) => {
+                    const targetHref = getNotificationHref(event.event_type);
+                    const dotColor =
+                      event.priority === 'P0'
+                        ? 'bg-destructive'
+                        : event.priority === 'P1'
+                          ? 'bg-amber-500'
+                          : 'bg-emerald-500';
+                    return (
+                      <Link
+                        key={event.id}
+                        href={targetHref}
+                        className="group flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-muted/30"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className={cn('size-2 shrink-0 rounded-full', dotColor)} />
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-medium text-foreground group-hover:underline">
+                              {event.message}
+                            </p>
+                            <p className="text-[11px] text-muted-foreground">
+                              {event.source} · {format(new Date(event.timestamp), 'MMM d, HH:mm')}
+                            </p>
                           </div>
-                          <Link href={targetHref}>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100"
-                            >
-                              Open
-                            </Button>
-                          </Link>
-                        </motion.div>
-                      );
-                    })
-                  )}
-                </AnimatePresence>
-              </div>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] text-muted-foreground group-hover:text-foreground">
+                          {event.event_type === 'ALERT' && <ShieldAlert className="size-3" />}
+                          {event.event_type === 'TENANT' && <Activity className="size-3" />}
+                          {event.event_type === 'REVENUE' && <Zap className="size-3" />}
+                          Open
+                          <ArrowUpRight className="size-3" />
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
 
-        {/* Right Column: Top Merchants & Plan Segmentation */}
-        <div className="space-y-6 lg:col-span-4">
-          {/* Top Performing Merchants */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Store className="size-4 text-muted-foreground" />
-                Top Merchants
-              </h2>
-              <Link href="/system-admin/tenants">
-                <Button variant="ghost" size="sm" className="h-7 px-2 text-xs text-muted-foreground">
-                  All
-                </Button>
-              </Link>
-            </div>
-            <Card className="rounded-xl">
-              <CardContent className="p-4">
-                {analytics?.top_tenants?.length ? (
-                  <div className="space-y-3">
-                    {analytics.top_tenants.map((tenant, idx) => (
-                      <div key={tenant.id} className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-medium text-foreground">
-                            {idx + 1}. {tenant.name}
-                          </p>
-                          <p className="text-[10px] text-muted-foreground">
-                            {tenant.orders_count} paid orders
-                          </p>
-                        </div>
-                        <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-foreground">
-                          {currencyFormatter.format(tenant.revenue)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="py-4 text-center text-xs text-muted-foreground">
-                    No merchant sales recorded yet
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-          </div>
+        {/* Plan Segmentation */}
+        <div className="space-y-3 lg:col-span-4">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Database className="size-4 text-muted-foreground" />
+            Plan Segmentation
+          </h2>
 
-          {/* Plan Segmentation */}
-          <div className="space-y-3">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Database className="size-4 text-muted-foreground" />
-              Segmentation
-            </h2>
-
-            <Card className="rounded-xl">
-              <CardContent className="space-y-5 p-5">
-                {stats?.plan_distribution?.length ? (
-                  stats.plan_distribution.map((plan: any) => (
-                    <div key={plan.plan_id} className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="text-sm font-medium text-foreground">{plan.plan_name}</span>
-                          <p className="text-[10px] text-muted-foreground">{plan.count} tenants</p>
-                        </div>
-                        <span className="text-sm font-bold text-foreground">
-                          {Math.round((plan.count / (tenantsData?.count || 1)) * 100)}%
+          <Card className="rounded-xl border-border/80">
+            <CardContent className="space-y-4 p-5">
+              {stats?.plan_distribution?.length ? (
+                stats.plan_distribution.map((plan: any) => {
+                  const pct = Math.round((plan.count / (totalTenants || 1)) * 100);
+                  return (
+                    <div key={plan.plan_id} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-foreground">{plan.plan_name}</span>
+                        <span className="tabular-nums text-muted-foreground">
+                          {plan.count} ({pct}%)
                         </span>
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${(plan.count / (tenantsData?.count || 1)) * 100}%` }}
-                          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-                          className={cn(
-                            'h-full rounded-full',
-                            plan.plan_name.toLowerCase().includes('enterprise')
-                              ? 'bg-blue-500'
-                              : plan.plan_name.toLowerCase().includes('premium')
-                                ? 'bg-purple-500'
-                                : plan.plan_name.toLowerCase().includes('pro')
-                                  ? 'bg-indigo-500'
-                                  : 'bg-foreground/30',
-                          )}
+                        <div
+                          className="h-full rounded-full bg-primary transition-all duration-500"
+                          style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>
-                  ))
-                ) : (
-                  <div className="py-8 text-center">
-                    <p className="text-xs text-muted-foreground">No distribution data available</p>
-                  </div>
-                )}
-
-                <div className="border-t border-border pt-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground">Ecosystem Utilization</span>
-                    <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                      Optimized
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                    Resource allocation across regional nodes is within 15% of projected capacity.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  );
+                })
+              ) : (
+                <p className="py-6 text-center text-xs text-muted-foreground">
+                  No distribution data available
+                </p>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </div>
+
+      {/* Tabbed Platform Data Table (Screenshot 2) */}
+      <PlatformOverviewTable
+        tenants={tenantsData?.results ?? []}
+        topTenants={analytics?.top_tenants ?? []}
+        upgradeRequests={upgradeData?.results ?? []}
+        currency={currency}
+      />
     </div>
   );
 }
