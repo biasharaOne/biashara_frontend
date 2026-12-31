@@ -53,7 +53,7 @@ export function ReceiptModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && setLastCompletedSale(null)}>
-      <DialogContent className="max-w-md rounded-lg border bg-card p-6">
+      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border bg-card p-4 sm:max-w-md sm:p-6">
         <DialogHeader className="no-print text-center">
           <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
             <CheckCircle2 className="h-5 w-5" />
@@ -111,7 +111,13 @@ export function ReceiptModal() {
             </div>
             <div className="flex justify-between">
               <span>Cashier:</span>
-              <span>{user?.full_name || user?.username || 'Cashier'}</span>
+              <span>
+                {lastCompletedSale.cashier_name ||
+                  user?.full_name ||
+                  user?.name ||
+                  user?.username ||
+                  'Cashier'}
+              </span>
             </div>
             {lastCompletedSale.customer_name ? (
               <div className="flex justify-between">
@@ -203,11 +209,11 @@ export function ReceiptModal() {
           </div>
         </div>
 
-        <div className="no-print flex justify-end gap-2 pt-2">
-          <Button type="button" variant="outline" onClick={() => setLastCompletedSale(null)}>
+        <div className="no-print flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+          <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => setLastCompletedSale(null)}>
             New Sale
           </Button>
-          <Button type="button" onClick={handlePrint}>
+          <Button type="button" className="w-full sm:w-auto" onClick={handlePrint}>
             <Printer className="mr-1.5 h-3.5 w-3.5" />
             Print Receipt
           </Button>
